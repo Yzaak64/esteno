@@ -4,6 +4,7 @@
  "auto": false,
  "frases": false,
  "signos_libres": true,
+ "acento_grave": true,
  "nota": "JavaScript: las palabras del lenguaje y fragmentos listos. El resto sale del diccionario inglés.",
  "etiquetas": {
   "Q": "M",
@@ -31,7 +32,6 @@
   "U": "-tion",
   "Y": "-m",
   "H": "*",
-  "Z": "letras",
   ";": "-s",
   "'": "-d"
  },
@@ -542,12 +542,12 @@
    "hasta": 99
   },
   {
-   "t": "Deletrear con Z",
+   "t": "Tal cual con ~",
    "nuevas": "",
    "combos": [],
    "tipo": "deletrear",
    "teoria": [
-    "Para nombres propios de tu código: Z y luego las letras normales. Cierra con espacio."
+    "Para nombres propios de tu código: ~ (Shift y la tecla a la izquierda del 1) y luego las letras normales. Cierra con espacio."
    ],
    "lista": [
     "idx",

@@ -73,7 +73,7 @@ Se abre con **Meta+Ctrl+Shift** desde cualquier programa.
 - **Escribir en cualquier programa**, en Linux (X11 y Wayland), Windows y Mac. Copiar, pegar y los demás atajos funcionan igual.
 - **Cuatro idiomas:** español (78,094 palabras), inglés (48,879), Python y JavaScript. Cada uno con su teclado, lecciones y guía.
 - **Idiomas propios:** copia uno y cambia su teclado, palabras, lecciones o guía.
-- **Atajos** de 10 teclas o menos para todas las palabras.
+- **Atajos** para todas las palabras, en un solo acorde y con un dedo por tecla.
 - **Tres modos con las mismas teclas:** tecla por tecla, por sílabas (de 1 a 4 por golpe) y todo junto.
 - **Varios teclados a la vez**, cada uno con su propio modo (en Linux). Puedes conectarlos y desconectarlos en cualquier momento.
 - **Frases** en un golpe: `[ Q T` escribe "muchas gracias".
@@ -88,15 +88,15 @@ Descarga el archivo de tu sistema en [**Releases**](../../releases/latest).
 
 | Sistema | Archivo | Estado |
 |---|---|---|
-| Linux de 64 bits | `esteno-0.6.0-linux.tar.gz` | probado en CachyOS con KDE Plasma |
-| Windows de 64 bits | `esteno-0.6.0-windows.zip` | nuevo; probado solo con Wine |
-| Mac (Intel y Apple Silicon) | `esteno-0.6.0-mac.zip` | experimental; sin probar en una Mac |
+| Linux de 64 bits | `esteno-0.10.0-linux.tar.gz` | probado en CachyOS con KDE Plasma |
+| Windows de 64 bits | `esteno-0.10.0-windows.zip` | nuevo; probado solo con Wine |
+| Mac (Intel y Apple Silicon) | `esteno-0.10.0-mac.zip` | experimental; sin probar en una Mac |
 
 ### Linux
 
 ```sh
-tar xzf esteno-0.6.0-linux.tar.gz
-./esteno-0.6.0/instalar.sh
+tar xzf esteno-0.10.0-linux.tar.gz
+./esteno-0.10.0/instalar.sh
 ```
 
 ### Windows
@@ -119,7 +119,7 @@ Necesitas [Rust](https://rustup.rs) y, en Linux, un compilador de C (`base-devel
 | Windows | `./empaquetar-windows.ps1` |
 | Mac | `./empaquetar-mac.sh` |
 
-Al subir una etiqueta como `v0.6.0`, GitHub compila los tres y los publica en Releases (`.github/workflows/versiones.yml`).
+Al subir una etiqueta como `v0.10.0`, GitHub compila los tres y los publica en Releases (`.github/workflows/versiones.yml`).
 
 **Permiso de teclado en Linux:** para funcionar, el instalador da a tu usuario acceso para leer los teclados. Otros programas que
 abras también podrían leer lo que tecleas. `./desinstalar.sh` quita ese permiso.
@@ -150,14 +150,14 @@ Seis sonidos usan dos teclas: F = `E W`, J = `A S`, CH = `W A`, Ñ = `G Q`, LL/Y
 | trabajo | TRA-BA-JO | `W F C X C A S V` | `W F X A S` |
 | ventana | BEn-TA-NA | `X N K W C G C` | `X K W G` |
 
-El atajo quita las vocales y las teclas repetidas. La explicación completa está en [**COMO-FUNCIONA.md**](COMO-FUNCIONA.md).
+El atajo quita las vocales y las teclas repetidas, y siempre cabe en un acorde: una tecla por pulgar y hasta cuatro más por mano. La explicación completa está en [**COMO-FUNCIONA.md**](COMO-FUNCIONA.md).
 
 ## Tres maneras de presionar
 
 | Modo | "casa" | Tu teclado debe detectar |
 |---|---|---|
 | Tecla por tecla | S, C, A, C y espacio | una tecla a la vez |
-| Por sílabas | S C juntas, A C juntas y espacio | de 3 a 8 teclas, según las sílabas por golpe |
+| Por sílabas | S C juntas, A C juntas y espacio | de 3 a 6 teclas, según las sílabas por golpe |
 | Todo junto | S C A juntas, sin espacio | unas 10 teclas (NKRO) |
 
 La ruta para ganar velocidad:
@@ -177,12 +177,13 @@ La ruta para ganar velocidad:
 | espacio | cerrar la palabra |
 | `H` espacio | borrar la última palabra |
 | `HH` espacio | descartar la palabra a medias |
-| `Z` y letras normales | deletrear un nombre o una palabra que no está |
+| `~` texto `~` | escribir tal cual, tecla por tecla: números largos, nombres, correos |
+| `]` | cerrar sin espacio y unir lo que sigue; dos veces, todo pegado hasta otra `]` |
 | `[` e iniciales | escribir una frase |
 | Shift con la primera tecla | Mayúscula inicial |
 | Shift + espacio al cerrar | TODO EN MAYÚSCULAS |
 
-Los números y signos se escriben como siempre.
+Los números y signos se escriben como siempre. Junto a letras, un número es la vocal fuerte de la palabra: `1 2 3 4 5` = a e i o u, o en espejo `0 9 8 7 6`.
 
 ## Idiomas
 

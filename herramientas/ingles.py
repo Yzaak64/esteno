@@ -13,6 +13,9 @@ VOC = dict(AE='C', AA='V', AO='V', IH='B', EH='N', AH='M', UH='M', ER='MJ',
            EY='CN', IY='NB', AY='CB', OW='VM', UW='BM', AW='CM', OY='VB')
 INICIOS = {tuple(x.split()) for x in ('P L|P R|B L|B R|K L|K R|G L|G R|F L|F R|T R|D R|TH R|SH R|S P|S T|S K|S M|S N|S L|S W|T W|K W|D W|HH W|'
            'S P R|S T R|S K R|S K W|S P L|K Y|P Y|B Y|F Y|M Y|V Y|HH Y|T Y|D Y|N Y|S K Y|S P Y|G W|TH W').split('|')}
+def cabe(s):
+    izq = sum(c in 'QWERTASDFGXCV' for c in set(s))
+    return izq <= 5 and len(set(s)) - izq <= 5
 def golpes(fon):
     f = [re.sub(r'\d', '', x) for x in fon]
     shun = ''
@@ -36,7 +39,7 @@ def golpes(fon):
         g = [s]
         for x in t + ([shun] if shun and n + 1 == len(v) else []):
             for tecla in (FIN.get(x, x)):
-                if tecla in g[-1]: g.append(tecla)   # una tecla repetida empieza otro golpe
+                if tecla in g[-1] or not cabe(g[-1] + tecla): g.append(tecla)   # una tecla repetida, o la sexta de una mano, empieza otro golpe
                 else: g[-1] += tecla
         # un inicio con tecla repetida (raro) también se separa
         r = []

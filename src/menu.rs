@@ -4,7 +4,7 @@ use eframe::egui::{self, Color32, RichText};
 
 pub const MODOS: [(Modo, &str); 3] = [(Modo::Teclas, "Tecla por tecla, y espacio al final"), (Modo::Silabas, "Por sílabas, y espacio al final"), (Modo::Junto, "Todo junto, sin espacio (teclado NKRO)")];
 
-struct Menu { cfg: Config, ant: Config, dic: Diccionario, idiomas: Vec<String>, dist: Dist, estado: serde_json::Value, palabra: String, frase: String, busca: String, msg: String, prueba: String, perfil: String, perfiles: Vec<String>, nuevo: String, borrar: bool, propio: String, teclas: String, mirado: std::time::Instant,
+struct Menu { cfg: Config, ant: Config, dic: Diccionario, idiomas: Vec<String>, dist: Dist, estado: serde_json::Value, palabra: String, frase: String, busca: String, msg: String, prueba: String, perfil: String, perfiles: Vec<String>, acordes: std::collections::HashMap<String, String>, nuevo: String, borrar: bool, propio: String, teclas: String, mirado: std::time::Instant,
     #[cfg(not(target_os = "linux"))]
     inicio: bool }
 fn estado() -> serde_json::Value { pedir("estado").and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default() }
@@ -12,7 +12,7 @@ fn separa(s: &str) -> String { s.chars().map(|c| c.to_string()).collect::<Vec<_>
 
 pub fn abrir() -> Result<(), String> {
     let cfg = Config::leer();
-    let m = Menu { dic: config::diccionario(&cfg), idiomas: idioma::lista(), dist: distribucion(&cfg), estado: estado(), ant: cfg.clone(), cfg, palabra: String::new(), frase: String::new(), busca: String::new(), msg: String::new(), prueba: String::new(), perfil: config::perfil(), perfiles: config::perfiles(), nuevo: String::new(), borrar: false, propio: String::new(), teclas: String::new(), mirado: std::time::Instant::now(),
+    let m = Menu { dic: config::diccionario(&cfg), idiomas: idioma::lista(), dist: distribucion(&cfg), estado: estado(), ant: cfg.clone(), cfg, palabra: String::new(), frase: String::new(), busca: String::new(), msg: String::new(), prueba: String::new(), perfil: config::perfil(), perfiles: config::perfiles(), acordes: Default::default(), nuevo: String::new(), borrar: false, propio: String::new(), teclas: String::new(), mirado: std::time::Instant::now(),
         #[cfg(not(target_os = "linux"))]
         inicio: crate::inicio::activo() };
     let op = eframe::NativeOptions { viewport: egui::ViewportBuilder::default().with_inner_size([540.0, 700.0]).with_min_inner_size([400.0, 420.0]).with_title("Esteno").with_app_id("esteno"), ..Default::default() };
@@ -112,7 +112,34 @@ impl Menu {
                 ui.label(RichText::new(if v.is_empty() { "Esas teclas están libres.".to_string() } else { format!("Ahora escriben: {}. Tu atajo las reemplaza en este perfil.", v.into_iter().collect::<Vec<_>>().join(", ")) }).weak()); }
         } }
     }
-    fn recarga(&mut self) { self.dic = config::diccionario(&self.cfg); self.dist = distribucion(&self.cfg); pedir("recargar"); self.estado = estado(); }
+    fn recarga(&mut self) { self.acordes.clear(); self.dic = config::diccionario(&self.cfg); self.dist = distribucion(&self.cfg); pedir("recargar"); self.estado = estado(); }
+    /// Palabras deletreadas con ~ que todavía no tienen teclas.
+    fn sin_acorde(&mut self, ui: &mut egui::Ui) {
+        let mut v: Vec<(String, u32)> = config::sugerencias(&self.cfg.idioma).into_iter().filter(|x| x.0.contains(char::is_alphabetic) && !self.dic.contiene(&x.0) && !self.dic.propios.iter().any(|p| p.1 == x.0)).collect();
+        if v.is_empty() { return; }
+        v.sort_by_key(|x| std::cmp::Reverse(x.1));
+        egui::CollapsingHeader::new(format!("Palabras sin acorde ({})", v.len())).id_salt("sin").default_open(true).show(ui, |ui| {
+            ui.label(RichText::new("Lo que escribiste entre ~. Deja las teclas propuestas o escribe otras, y guarda. No escribas contraseñas con ~: quedarían aquí sin cifrar.").weak());
+            for (w, n) in v.into_iter().take(30) {
+                if !self.acordes.contains_key(&w) { let a = self.dic.proponer(&w).unwrap_or_default(); self.acordes.insert(w.clone(), a); }
+                let t = self.acordes.get_mut(&w).unwrap();
+                let (mut si, mut no) = (false, false);
+                ui.horizontal_wrapped(|ui| {
+                    ui.label(RichText::new(&w).strong()); ui.label(RichText::new(if n == 1 { "1 vez".into() } else { format!("{n} veces") }).weak());
+                    ui.add(egui::TextEdit::singleline(t).id_salt(("acorde", &w)).hint_text("teclas").desired_width(110.0));
+                    si = ui.small_button("Guardar").clicked(); no = ui.small_button("Descartar").clicked();
+                });
+                let r = codigo_propio(t).and_then(|c| match self.dic.ocupante(&c) { Some(x) => Err(format!("{} ya escribe \"{x}\". Elige otras.", separa(&c))), None => Ok(c) });
+                match &r { Err(e) => { ui.colored_label(ui.visuals().warn_fg_color, e); } Ok(c) => { ui.label(RichText::new(format!("{}: libres", separa(c))).weak()); } }
+                if si { match &r { Ok(c) => // Lo que no es una palabra (correos, mezclas con números) se guarda como atajo personal
+                    match if w.chars().all(char::is_alphabetic) { config::anexar(&config::propio("mis_palabras.csv", &self.cfg.idioma), &format!("{w},{c}")) } else { config::anexar(&config::propio("mis_atajos.csv", &self.cfg.idioma), &format!("{w} | {c}")) } {
+                    Ok(_) => { self.recarga(); no = true; self.msg = match self.dic.info(&w).map(|p| p.atajo.clone()).or_else(|| self.dic.propios.iter().find(|p| p.1 == w).map(|p| p.0.clone())) { Some(p) => format!("Guardada: {} escribe \"{w}\".", separa(&p)), None => format!("No pude sacar los sonidos de \"{w}\". Guárdala como atajo personal.") }; }
+                    Err(e) => self.msg = format!("No pude guardar: {e}"),
+                }, Err(e) => self.msg = e.clone() } }
+                if no { let mut s = config::sugerencias(&self.cfg.idioma); s.remove(&w); let _ = config::guardar_sugerencias(&self.cfg.idioma, &s); }
+            }
+        });
+    }
     fn agrega_palabra(&mut self, w: &str) {
         let w = w.trim().to_string();
         if w.is_empty() || !w.chars().all(char::is_alphabetic) { self.msg = "Escribe una sola palabra, solo con letras.".into(); return; }
@@ -159,7 +186,7 @@ impl eframe::App for Menu {
             #[cfg(not(target_os = "linux"))]
             if ui.checkbox(&mut self.inicio, "Abrir Esteno al iniciar sesión").changed() && !crate::inicio::poner(self.inicio) { self.inicio = !self.inicio; self.msg = "No pude cambiar el inicio automático.".into(); }
             ui.checkbox(&mut self.cfg.avisos, "Avisar al entrar y salir");
-            ui.checkbox(&mut self.cfg.sugerir, "Sugerir palabras que deletreo con Z");
+            ui.checkbox(&mut self.cfg.sugerir, "Anotar lo que deletreo con ~ en \"Palabras sin acorde\"").on_hover_text("Todo lo que lleve alguna letra; los números solos no. Se guardan como texto sin cifrar: escribe tus contraseñas fuera del steno.");
             ui.separator();
             ui.horizontal_wrapped(|ui| { ui.label("Distribución del teclado");
                 egui::ComboBox::from_id_salt("dist").width(260.0).selected_text(if self.cfg.distribucion == "auto" { "Automática".to_string() } else { self.dist.nombre().to_string() }).show_ui(ui, |ui| {
@@ -183,7 +210,7 @@ impl eframe::App for Menu {
             let q = self.busca.trim();
             if !q.is_empty() { match self.dic.info(q) {
                 Some(p) => { egui::Grid::new("como").show(ui, |ui| { ui.label("Como suena"); ui.monospace(separa(&p.sonido)); ui.end_row(); if p.media != p.sonido { ui.label("Con terminación"); ui.monospace(separa(&p.media)); ui.end_row(); } ui.label("Atajo"); ui.monospace(separa(&p.atajo)); ui.end_row(); }); }
-                None => { let f: Vec<_> = self.dic.lista_frases.iter().filter(|x| x.0.starts_with(q)).take(5).collect(); if f.is_empty() { ui.label("No está. Agrégala abajo o deletréala con Z."); } for (t, c) in f { ui.monospace(format!("[ {}   {t}", separa(c))); } }
+                None => { let f: Vec<_> = self.dic.lista_frases.iter().filter(|x| x.0.starts_with(q)).take(5).collect(); if f.is_empty() { ui.label("No está. Agrégala abajo o deletréala con ~."); } for (t, c) in f { ui.monospace(format!("[ {}   {t}", separa(c))); } }
             } }
             ui.separator();
             ui.label(RichText::new("Agregar").strong());
@@ -193,16 +220,9 @@ impl eframe::App for Menu {
                 if !f.is_empty() { match config::anexar(&config::propio("mis_frases.csv", &self.cfg.idioma), &f) { Ok(_) => { self.recarga(); self.msg = self.dic.lista_frases.iter().find(|x| x.0 == f).map(|x| format!("Agregada \"{f}\": [ {}", separa(&x.1))).unwrap_or("No pude sacar teclas de esa frase.".into()); self.frase.clear(); } Err(e) => self.msg = format!("No pude guardar: {e}") } }
             } });
             self.atajo_personal(ui);
-            let sug: Vec<(String, u32)> = config::sugerencias().into_iter().filter(|x| x.1 >= 2).collect();
-            if !sug.is_empty() { ui.label("Has deletreado estas palabras. ¿Las agrego?"); }
-            for (w, n) in sug { ui.horizontal(|ui| {
-                ui.label(format!("{w} ({n} veces)"));
-                let (si, no) = (ui.small_button("Agregar").clicked(), ui.small_button("Descartar").clicked());
-                if si { self.agrega_palabra(&w); }
-                if si || no { let mut s = config::sugerencias(); s.remove(&w); let _ = config::guardar_sugerencias(&s); }
-            }); }
+            self.sin_acorde(ui);
             let mias = [("mis_atajos.csv", "Mis atajos"), ("mis_palabras.csv", "Mis palabras"), ("mis_frases.csv", "Mis frases")];
-            for (f, t) in mias { let f = &config::propio(f, &self.cfg.idioma); let l = config::lineas(f); if l.is_empty() { continue; } egui::CollapsingHeader::new(format!("{t} ({})", l.len())).show(ui, |ui| for w in l { ui.horizontal(|ui| { ui.label(&w); if ui.small_button("Quitar").clicked() { let _ = config::quitar(f, &w); self.recarga(); } }); }); }
+            for (f, t) in mias { let f = &config::propio(f, &self.cfg.idioma); let l = config::lineas(f); if l.is_empty() { continue; } egui::CollapsingHeader::new(format!("{t} ({})", l.len())).show(ui, |ui| for w in l { ui.horizontal(|ui| { ui.label(&w); if t != "Mis frases" { if let Some(p) = self.dic.propios.iter().find(|p| p.1 == w).map(|p| p.0.clone()).or_else(|| self.dic.info(&w).map(|p| p.atajo.clone())) { ui.monospace(separa(&p)); } if ui.small_button("Cambiar teclas").clicked() { let _ = config::quitar(f, &w); let mut s = config::sugerencias(&self.cfg.idioma); s.entry(w.clone()).or_insert(1); let _ = config::guardar_sugerencias(&self.cfg.idioma, &s); self.recarga(); self.msg = format!("\"{w}\" volvió a Palabras sin acorde."); } } if ui.small_button("Quitar").clicked() { let _ = config::quitar(f, &w); self.recarga(); } }); }); }
             if !self.msg.is_empty() { ui.colored_label(Color32::from_rgb(31, 120, 255), &self.msg); }
             ui.separator();
             ui.horizontal_wrapped(|ui| {

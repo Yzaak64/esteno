@@ -4,7 +4,66 @@ use std::{collections::{HashMap, HashSet}, hash::{DefaultHasher, Hash, Hasher}};
 
 const DOBLES: [(char, &str); 6] = [('F', "PT"), ('J', "SK"), ('C', "TS"), ('Y', "LM"), ('Ñ', "NM"), ('W', "RM")];
 const FINALES: [(&str, &str); 4] = [("SIONEs", "1s"), ("SIOn", "1"), ("EnTE", "2"), ("DO", "3")];
-pub const MAX_TECLAS: usize = 10;
+/// Un dedo, una tecla: cada pulgar presiona una de las suyas (X C V o B N M) y cada mano hasta cuatro más.
+pub fn cabe(s: &str) -> bool {
+    let (mut pulgar, mut dedos) = ([0; 2], [0; 2]);
+    for c in unicas(s).chars() {
+        match c { 'X' | 'C' | 'V' => pulgar[0] += 1, 'B' | 'N' | 'M' => pulgar[1] += 1, c if "QWERTASDFGZ12345".contains(c) => dedos[0] += 1, _ => dedos[1] += 1 }
+    }
+    pulgar.iter().all(|&n| n <= 1) && dedos.iter().all(|&n| n <= 4)
+}
+/// Parte un golpe que no cabe en los dedos: "ba" son dos teclas del mismo pulgar, así que va en dos.
+pub fn corta(g: &str) -> Vec<String> {
+    let mut o: Vec<String> = vec![];
+    for c in g.chars() { match o.last_mut() { Some(u) if !u.contains(c) && cabe(&format!("{u}{c}")) => u.push(c), _ => o.push(c.into()) } }
+    o
+}
+/// Dedo que alcanza de forma natural cada tecla: 0 a 4 izquierda, 5 a 9 derecha. Los pulgares: X C V y B N M.
+fn dedo(c: char) -> usize {
+    match c { 'Q' | 'A' | '1' => 0, 'W' | 'S' | 'Z' | '2' => 1, 'E' | 'D' | '3' => 2, 'R' | 'F' | 'T' | 'G' | '4' | '5' => 3, 'X' | 'C' | 'V' => 4,
+        'B' | 'N' | 'M' => 5, 'Y' | 'H' | 'U' | 'J' | '6' | '7' => 6, 'I' | 'K' | '8' => 7, 'O' | 'L' | '9' => 8, _ => 9 }
+}
+/// Los dos números de una vocal: 1 2 3 4 5 = a e i o u, y en espejo 0 9 8 7 6. Primero el de la mano con menos teclas y dedo libre.
+fn pares(s: &str, vocal: usize) -> [char; 2] {
+    let t: Vec<usize> = s.chars().map(dedo).collect();
+    let (a, b) = (b"12345"[vocal] as char, b"09876"[vocal] as char);
+    let peso = |n: char| { let d = dedo(n); (t.contains(&d), t.iter().filter(|&&x| (x < 5) == (d < 5)).count()) };
+    if peso(a) < peso(b) { [a, b] } else { [b, a] }
+}
+/// El mismo número en la otra mano.
+fn espejo(n: char) -> Option<char> { "1234567890".find(n).map(|i| b"0987654321"[i] as char) }
+/// Vocal fuerte de una palabra en español: 0 a 4 = a e i o u.
+pub fn tonica(p: &str) -> Option<usize> {
+    let p = p.to_lowercase();
+    if let Some(i) = ['á', 'é', 'í', 'ó', 'ú'].iter().position(|&c| p.contains(c)) { return Some(i); }
+    let mut w = p.clone();
+    for (de, a, sig) in [("qu", "k", "ei"), ("gu", "g", "ei"), ("ü", "u", ""), ("h", "", "")] { w = rep(&w, de, a, sig); }
+    let v: Vec<char> = w.chars().collect();
+    let (abierta, vocal) = (|c: char| "aeo".contains(c), |c: char| "aeiou".contains(c));
+    let v: Vec<char> = (0..v.len()).map(|i| if v[i] == 'y' && !v.get(i + 1).is_some_and(|&c| vocal(c)) { 'i' } else { v[i] }).collect();
+    let mut n: Vec<(char, usize)> = vec![]; // núcleos: vocal que suena más y dónde termina
+    for (i, &c) in v.iter().enumerate().filter(|x| vocal(*x.1)) {
+        match n.last_mut() {
+            Some(u) if u.1 + 1 == i && !(abierta(v[i - 1]) && abierta(c)) => { u.1 = i; if abierta(c) || (!abierta(u.0) && !(p.ends_with('y') && i + 1 == v.len())) { u.0 = c; } }
+            _ => n.push((c, i)),
+        }
+    }
+    let llana = n.len() > 1 && !p.ends_with('y') && v.last().is_some_and(|&c| "aeiouns".contains(c));
+    n.len().checked_sub(if llana { 2 } else { 1 }).and_then(|i| "aeiou".find(n[i].0))
+}
+/// Con uno o dos números junto a letras, no importa dónde vayan ni en qué orden.
+pub fn numero_al_final(s: &str) -> String {
+    let mut n: Vec<char> = s.chars().filter(char::is_ascii_digit).collect();
+    if n.is_empty() || n.len() > 2 || s.len() == n.len() { return s.into(); }
+    n.sort();
+    s.chars().filter(|c| !c.is_ascii_digit()).chain(n).collect()
+}
+/// Teclas que caben junto con `marca`, en su orden. Las consonantes se eligen primero: si la X ocupa el pulgar, se quita la A u O.
+fn ajusta(s: &str, marca: &str) -> String {
+    let mut si = String::new();
+    for vocal in [false, true] { for c in s.chars().filter(|c| "CVBNM".contains(*c) == vocal) { if cabe(&format!("{si}{c}{marca}")) { si.push(c); } } }
+    s.chars().filter(|c| si.contains(*c)).collect::<String>() + marca
+}
 
 pub fn es_vocal(c: char) -> bool { "AEIOU".contains(c) }
 
@@ -135,6 +194,16 @@ impl Tecleo {
     pub fn vacio(&self) -> bool { self.teclas.is_empty() }
     pub fn golpes(&self) -> Vec<&str> { self.inicios.iter().enumerate().map(|(j, &i)| &self.teclas[i..self.inicios.get(j + 1).copied().unwrap_or(self.teclas.len())]).collect() }
 }
+impl Tecleo {
+    /// Separa los números del principio y del final: 3, SCAC, 25.
+    pub fn sin_numeros(&self) -> (String, Tecleo, String) {
+        let num = |c: char| c.is_ascii_digit();
+        let a = self.teclas.len() - self.teclas.trim_start_matches(num).len(); let z = self.teclas.trim_end_matches(num).len().max(a);
+        let mut m = Tecleo { teclas: self.teclas[a..z].into(), inicios: self.inicios.iter().filter(|&&i| i >= a && i < z).map(|i| i - a).collect() };
+        if !m.teclas.is_empty() && m.inicios.first() != Some(&0) { m.inicios.insert(0, 0); }
+        (self.teclas[..a].into(), m, self.teclas[z..].into())
+    }
+}
 /// Ordena un golpe: inicio, vocales, final. Las vocales tienen varios órdenes posibles (ia, ai, iu, ui).
 fn ordenes(g: &str) -> Vec<String> {
     let mut o: Vec<String> = vec![];
@@ -159,16 +228,21 @@ pub fn golpes(u: &[char]) -> Vec<String> {
     if !act.is_empty() { o.push(act); }
     o.iter().map(|g| teclas(g)).collect()
 }
+/// Trozos que caben en un golpe, con el número de su sílaba.
+fn trozos(g: &[String]) -> Vec<(String, usize)> { g.iter().enumerate().flat_map(|(i, x)| corta(x).into_iter().map(move |y| (y, i))).collect() }
 fn clave(v: &[u64]) -> u64 { let mut h = DefaultHasher::new(); v.hash(&mut h); h.finish() }
-/// Revisa las teclas de un atajo personal.
+/// Revisa las teclas de un atajo personal nuevo.
 pub fn codigo_propio(c: &str) -> Result<String, String> {
+    let c = codigo(c)?;
+    if cabe(&c) { Ok(c) } else { Err("No cabe en un acorde: usa una tecla por pulgar (X C V y B N M) y hasta 4 más por mano.".into()) }
+}
+fn codigo(c: &str) -> Result<String, String> {
     let c = unicas(&c.to_uppercase().chars().filter(|c| !c.is_whitespace()).collect::<String>());
     if c.is_empty() { return Err("Escribe las teclas del atajo.".into()); }
-    if let Some(x) = c.chars().find(|x| !(x.is_ascii_alphanumeric() || ";'".contains(*x)) || *x == 'Z') { return Err(format!("La tecla {x} no se puede usar en un atajo.")); }
-    if c.starts_with(|x: char| x.is_ascii_digit()) { return Err("Un atajo no puede empezar con número.".into()); }
-    if c.contains(|x: char| x.is_ascii_digit()) && !c.contains('H') { return Err("Los números solo se usan después de H.".into()); }
+    if let Some(x) = c.chars().find(|x| !(x.is_ascii_alphanumeric() || ";'".contains(*x))) { return Err(format!("La tecla {x} no se puede usar en un atajo.")); }
+    if c.chars().all(|x| x.is_ascii_digit()) { return Err("Agrega una letra: los números solos escriben un número.".into()); }
+    let c = numero_al_final(&c);
     if c == "H" { return Err("H sola ya sirve para borrar.".into()); }
-    if c.len() > MAX_TECLAS { return Err("Usa 10 teclas o menos.".into()); }
     Ok(c)
 }
 fn normal(s: &str) -> String { s.replace("GG", "GQ").replace("RR", "RQ").replace("FF", "FQ") }
@@ -198,6 +272,8 @@ pub struct Diccionario {
     pub propios: Vec<(String, String)>,
     /// Al calcular atajos: teclas completas de todas las palabras, para no pisar las que vienen después.
     pub reserva: HashMap<u64, String>,
+    /// Atajos ya publicados de otras palabras, que uno nuevo no debe quitar.
+    apartados: HashMap<u64, String>,
     frases: HashMap<u64, String>,
     pub lista_frases: Vec<(String, String)>,
 }
@@ -220,34 +296,57 @@ impl Diccionario {
     pub fn cargar_mias(&mut self, t: &str) {
         for l in t.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) { let (w, a) = l.split_once(',').unwrap_or((l, "")); self.agregar(w.trim(), Some(a.trim()).filter(|a| !a.is_empty()), None); }
     }
+    /// Aparta los atajos que ya trae un palabras.tsv, para que un atajo nuevo no los quite.
+    pub fn apartar(&mut self, tsv: &str) {
+        for l in tsv.lines().skip(1) { let mut c = l.split('\t'); if let (Some(w), Some(a)) = (c.next(), c.next()) { if !a.is_empty() && cabe(a) { self.apartados.entry(conjunto(a)).or_insert(w.into()); } } }
+    }
     /// Anota las teclas de todas las palabras de `otro` para que ningún atajo nuevo las use.
     pub fn reservar(&mut self, otro: &Diccionario) { for p in &otro.palabras { for k in [&p.sonido, &p.media] { self.reserva.entry(hash(k)).or_insert(p.texto.clone()); } } }
-    pub fn agregar(&mut self, w: &str, atajo: Option<&str>, golpes_dados: Option<&str>) -> bool {
-        if w.is_empty() || self.por_texto(w).is_some() { return false; }
+    /// Teclas de una palabra que aún no está: (como suena, con terminación, cortes, unidades).
+    fn formas(&self, w: &str, golpes_dados: Option<&str>) -> Option<(String, String, String, Vec<(bool, String)>)> {
         let (full, media, cortes, unid): (String, String, String, Vec<(bool, String)>) = if self.paquete.espanol() && golpes_dados.is_none() {
             let u = unidades(w);
             let uf = con_final(&u);
             (teclas(&u), teclas(&uf), String::new(), uf.iter().map(|&c| (es_vocal(c), teclas(&[c]))).collect())
         } else {
-            let Some(g) = golpes_dados.map(str::to_uppercase).or_else(|| self.paquete.deducir(w)) else { return false };
+            let g = golpes_dados.map(str::to_uppercase).or_else(|| self.paquete.deducir(w))?;
             let mut u: Vec<(bool, String)> = vec![];
             for x in g.split('/') { let mut antes = false; for c in x.chars() { let v = "CVBNM".contains(c); match u.last_mut() { Some(p) if v && antes => p.1.push(c), _ => u.push((v, c.to_string())) } antes = v; } }
             let f = g.replace('/', "");
             (f.clone(), f, g, u)
         };
-        if full.is_empty() { return false; }
+        if full.is_empty() { return None; }
         let ocupa = |m: &str| self.por_seq(&format!("{full}{m}")).is_some_and(|i| self.palabras[i as usize].sonido.strip_suffix(m) == Some(full.as_str()));
         let marca = [String::new(), "H".into()].into_iter().chain((3..).map(|k| format!("H{k}"))).find(|m| !ocupa(m)).unwrap();
+        Some((full + &marca, media + &marca, cortes, unid))
+    }
+    /// Ninguna otra palabra usa esas teclas, ni juntas ni en ese orden.
+    fn libre(&self, c: &str, w: &str) -> bool {
+        // una posición que todavía no existe es la de la palabra que se está agregando
+        let suya = |i: u32| self.palabras.get(i as usize).is_none_or(|p| p.texto == w);
+        self.set.get(&conjunto(c)).is_none_or(|&i| suya(i)) && self.por_seq(c).is_none_or(suya) && self.reserva.get(&hash(c)).is_none_or(|t| t == w)
+    }
+    fn elige(&self, w: &str, unid: &[(bool, String)]) -> String {
+        [false, true].into_iter().find_map(|resto| self.candidatos(w, unid, resto).into_iter().find(|c| cabe(c) && c != "H" && self.apartados.get(&conjunto(c)).is_none_or(|t| t == w) && !(self.paquete.signos_libres && c.starts_with([';', '\''])) && self.libre(c, w))).unwrap_or_default()
+    }
+    /// Atajo libre para algo que no está, sin agregarlo. De un correo usa el nombre; de una mezcla, las letras.
+    pub fn proponer(&self, w: &str) -> Option<String> {
+        let l: String = w.split('@').find(|x| x.contains(char::is_alphabetic))?.chars().filter(|c| c.is_alphabetic()).collect();
+        let (.., u) = self.formas(&l, None)?;
+        [false, true].into_iter().find_map(|resto| self.candidatos(&l, &u, resto).into_iter().find(|c| codigo_propio(c).as_ref() == Ok(c) && self.ocupante(c).is_none()))
+    }
+    /// Qué escriben ya esas teclas.
+    pub fn ocupante(&self, c: &str) -> Option<String> {
+        self.propios.iter().rev().find(|p| conjunto(&p.0) == conjunto(c)).map(|p| p.1.clone()).or_else(|| self.set.get(&conjunto(c)).copied().or_else(|| self.por_seq(c)).map(|i| self.palabras[i as usize].texto.clone()))
+    }
+    pub fn agregar(&mut self, w: &str, atajo: Option<&str>, golpes_dados: Option<&str>) -> bool {
+        if w.is_empty() || self.por_texto(w).is_some() { return false; }
+        let Some((full, media, cortes, unid)) = self.formas(w, golpes_dados) else { return false };
         let i = self.palabras.len() as u32;
-        let (full, media) = (full + &marca, media + &marca);
         for k in [&full, &media] { self.seq.entry(hash(k)).or_insert(i); }
         // La palabra completa, toda junta: la gana la más usada
-        for k in [&media, &full] { if unicas(k).len() <= MAX_TECLAS { self.set.entry(conjunto(k)).or_insert(i); } }
-        let libre = |c: &str| self.set.get(&conjunto(c)).is_none_or(|&j| j == i) && self.por_seq(c).is_none_or(|j| j == i) && self.reserva.get(&hash(c)).is_none_or(|t| t == w);
-        let atajo = match atajo.filter(|a| libre(a)) {
-            Some(a) => a.to_string(),
-            None => self.candidatos(&unid).into_iter().find(|c| c.len() <= MAX_TECLAS && c != "H" && !(self.paquete.signos_libres && c.starts_with([';', '\''])) && libre(c)).unwrap_or_default(),
-        };
+        for k in [&media, &full] { if cabe(k) { self.set.entry(conjunto(k)).or_insert(i); } }
+        let atajo = match atajo.filter(|a| self.libre(a, w)) { Some(a) => a.to_string(), None => self.elige(w, &unid) };
         if !atajo.is_empty() { self.set.entry(conjunto(&atajo)).or_insert(i); }
         self.indice.insert(hash(w), i);
         let (mut sonido, mut media) = (full, media);
@@ -263,20 +362,41 @@ impl Diccionario {
     }
     /// Entradas cuyo texto contiene lo buscado, para idiomas con fragmentos.
     pub fn parecidas(&self, q: &str) -> Vec<&Palabra> { let q = q.to_lowercase(); let mut v: Vec<&Palabra> = self.palabras.iter().filter(|p| p.texto.to_lowercase().contains(&q)).take(400).collect(); v.sort_by_key(|p| !p.texto.to_lowercase().starts_with(&q)); v.truncate(6); v }
-    fn candidatos(&self, u: &[(bool, String)]) -> Vec<String> {
+    /// Vocal que da su número a la palabra: la fuerte en español, la primera en los demás idiomas.
+    fn vocal(&self, w: &str, u: &[(bool, String)]) -> Option<usize> {
+        if self.paquete.espanol() { tonica(w) } else { u.iter().find(|x| x.0).and_then(|x| "CNBVM".find(x.1.chars().next()?)) }
+    }
+    /// Atajos posibles, del más fácil de deducir al menos. Con `resto`, los pocos que no siguen las reglas de la guía.
+    fn candidatos(&self, w: &str, u: &[(bool, String)], resto: bool) -> Vec<String> {
         let voc: Vec<usize> = (0..u.len()).filter(|&i| u[i].0).collect();
         let con = |k: &[usize]| unicas(&u.iter().enumerate().filter(|(i, x)| !x.0 || k.contains(i)).map(|x| x.1 .1.as_str()).collect::<String>());
         let mut b = vec![con(&[])];
         if let (Some(&p), Some(&q)) = (voc.first(), voc.last()) { b.extend([con(&[p]), con(&[q]), con(&[p, q]), con(&voc)]); }
         b.retain(|x| !x.is_empty());
-        let cortas: Vec<String> = b.iter().map(|x| if x.len() > 9 { format!("{}{}", &x[..8], &x[x.len() - 1..]) } else { x.clone() }).collect();
-        let mut base: Vec<String> = vec![];
-        for x in b.iter().chain(&cortas) { if !base.contains(x) { base.push(x.clone()); } }
         let mut o: Vec<String> = vec![];
-        for m in ["", "H", "H2", "H3", "H4", "H5", "H6", "H7", "H8", "H9"] { o.extend(base.iter().map(|x| format!("{x}{m}"))); }
-        for i in 2..9 { for j in i + 1..=9 { o.extend(cortas.iter().map(|x| format!("{}H{i}{j}", &x[..x.len().min(7)]))); } }
+        for m in ["", "H"] { o.extend(b.iter().map(|x| ajusta(x, m))); }
+        let v = self.vocal(w, u);
+        if let (Some(v), false) = (v, resto) {
+            for i in 0..2 { o.extend(b.iter().map(|x| ajusta(x, &pares(x, v)[i].to_string()))); }
+            for x in &b { o.extend(pares(x, v).map(|n| ajusta(x, &format!("H{n}")))); }
+            // Dos números: la vocal fuerte y otra de sus vocales
+            let mut otras: Vec<usize> = vec![];
+            for z in u.iter().filter(|x| x.0).filter_map(|x| "CNBVM".find(x.1.chars().next()?)) { if z != v && !otras.contains(&z) { otras.push(z); } }
+            for m in ["", "H"] { for &z in &otras { for x in &b { for n in pares(x, v) { o.extend(pares(&format!("{x}{n}"), z).map(|k| ajusta(x, &numero_al_final(&format!("{m}{n}{k}")))).into_iter().filter(|y| y.len() > m.len() + 2)); } } } }
+        }
+        if !resto { return o; }
+        o.clear();
+        // Muy pocas palabras llegan aquí: sin una tecla de en medio o con otro número
+        let mut q: Vec<String> = vec![];
+        for x in b.iter().rev().filter(|x| x.len() > 2) { for i in (1..x.len()).rev() { q.push(format!("{}{}", &x[..i], &x[i + 1..])); } }
+        if let Some(v) = v { for m in ["", "H"] { for y in &q { o.extend(pares(y, v).map(|n| ajusta(y, &format!("{m}{n}")))); } } }
+        for y in &q { for m in ["", "H"] { o.push(ajusta(y, m)); } }
+        for x in b.iter().chain(&q) { for n in "1234567890".chars() { for m in ["", "H"] { o.push(ajusta(x, &format!("{m}{n}"))); } } }
+        for x in &b { for n in "1234567890".chars() { for k in "1234567890".chars().filter(|&k| k > n) { for m in ["", "H"] { o.push(ajusta(x, &format!("{m}{n}{k}"))); } } } }
         o
     }
+    /// ¿El atajo se puede deducir con las reglas de la guía?
+    pub fn sigue_reglas(&self, w: &str, atajo: &str, golpes: Option<&str>) -> bool { self.formas(w, golpes).is_some_and(|x| { self.candidatos(w, &x.3, false).iter().any(|y| y == atajo) }) }
     pub fn contiene(&self, w: &str) -> bool { self.info(w).is_some() }
     pub fn info(&self, w: &str) -> Option<&Palabra> {
         let min = w.to_lowercase();
@@ -286,36 +406,47 @@ impl Diccionario {
     pub fn buscar(&self, crudo: &str, acorde: bool) -> Option<(String, Via)> {
         let t = |i: &u32| self.palabras[*i as usize].texto.clone();
         if acorde { return self.set.get(&conjunto(crudo)).map(|i| (t(i), Via::Atajo)); }
-        let s = self.normal(crudo);
+        let s = self.normal(&numero_al_final(crudo));
         if let Some(i) = self.por_seq(&s) { return Some((t(&i), Via::Sonido)); }
-        if let Some(i) = self.set.get(&conjunto(&s)) { let (p, u) = (&self.palabras[*i as usize], unicas(&s)); if p.atajo == u || unicas(&p.media) == u || unicas(&p.sonido) == u { return Some((t(i), Via::Atajo)); } }
+        if let Some(i) = self.set.get(&conjunto(&s)) { let (p, u) = (&self.palabras[*i as usize], unicas(&s)); if (p.atajo == u && (u.len() == s.len() || !p.atajo.contains(|c: char| c.is_ascii_digit()))) || unicas(&p.media) == u || unicas(&p.sonido) == u { return Some((t(i), Via::Atajo)); } }
         if self.paquete.espanol() { adivinar(&s).map(|w| (w, Via::Deducida)) } else { None }
     }
     fn normal(&self, s: &str) -> String { if self.paquete.espanol() { normal(s) } else { s.to_string() } }
     /// Teclas para escribir la palabra completa de un solo golpe, si ninguna más usada las tiene.
     pub fn junta(&self, p: &Palabra) -> Option<String> {
-        [&p.media, &p.sonido].into_iter().map(|k| unicas(k)).find(|k| k.len() <= MAX_TECLAS && self.set.get(&conjunto(k)).is_some_and(|&i| self.palabras[i as usize].texto == p.texto))
+        [&p.media, &p.sonido].into_iter().map(|k| unicas(k)).find(|k| cabe(k) && self.set.get(&conjunto(k)).is_some_and(|&i| self.palabras[i as usize].texto == p.texto))
     }
     pub fn cargar_propios(&mut self, t: &str) {
-        for (w, c) in t.lines().filter_map(|l| l.rsplit_once('|')) { if let (w, Ok(c)) = (w.trim(), codigo_propio(c)) { if !w.is_empty() { self.propios.push((c, w.into())); } } }
+        for (w, c) in t.lines().filter_map(|l| l.rsplit_once('|')) { if let (w, Ok(c)) = (w.trim(), codigo(c)) { if !w.is_empty() { self.propios.push((c, w.into())); } } }
     }
-    fn propio(&self, t: &Tecleo, f: Forma) -> Option<(String, Via)> {
+    pub fn propio(&self, t: &Tecleo, f: Forma) -> Option<(String, Via)> {
         let un_golpe = f.modo == Modo::Junto || (f.modo == Modo::Silabas && t.golpes().len() == 1);
-        self.propios.iter().rev().find(|p| p.0 == t.teclas || (un_golpe && conjunto(&p.0) == conjunto(&t.teclas))).map(|p| (p.1.clone(), Via::Atajo))
+        let k = numero_al_final(&t.teclas);
+        self.propios.iter().rev().find(|p| p.0 == t.teclas || p.0 == k || (un_golpe && conjunto(&p.0) == conjunto(&t.teclas))).map(|p| (p.1.clone(), Via::Atajo))
     }
     /// Prepara la búsqueda con golpes de hasta `s` sílabas.
     pub fn preparar(&mut self, s: u8) {
         if (s < 2 && self.paquete.espanol()) || self.grupos.contains_key(&s) { return; }
-        fn partir(g: &[String], s: usize, v: &mut Vec<u64>, o: &mut Vec<u64>) {
+        // g: (trozo, sílaba a la que pertenece). Un golpe lleva hasta `s` sílabas y debe caber en los dedos.
+        fn partir(g: &[(String, usize)], s: usize, v: &mut Vec<u64>, o: &mut Vec<u64>) {
             if g.is_empty() { o.push(clave(v)); return; }
-            for n in 1..=s.min(g.len()) { v.push(conjunto(&g[..n].concat())); partir(&g[n..], s, v, o); v.pop(); }
+            let mut u = String::new();
+            for n in 1..=g.len() {
+                if g[n - 1].1 - g[0].1 >= s { break; }
+                u += &g[n - 1].0;
+                if n > 1 && !cabe(&u) { break; }
+                v.push(conjunto(&u)); partir(&g[n..], s, v, o); v.pop();
+            }
         }
         let mut m = HashMap::new();
         for (i, p) in self.palabras.iter().enumerate() {
-            let (mut g, marca) = self.partes(p);
-            if let Some(x) = g.last_mut() { x.push_str(&marca); }
-            let mut o = vec![];
-            partir(&g, s as usize, &mut vec![], &mut o);
+            let (g, marca) = self.partes(p);
+            let mut t = trozos(&g);
+            let mut enteras: Vec<u64> = g.iter().map(|x| conjunto(x)).collect(); // quien sí puede con dos teclas en un pulgar
+            if let Some(x) = t.last_mut() { x.0.push_str(&marca); }
+            if let Some(x) = enteras.last_mut() { *x |= conjunto(&marca); }
+            let mut o = vec![clave(&enteras)];
+            partir(&t, s as usize, &mut vec![], &mut o);
             for h in o { m.entry(h).or_insert(i as u32); }
         }
         m.shrink_to_fit();
@@ -324,8 +455,10 @@ impl Diccionario {
     /// Golpes para escribir una palabra con hasta `s` sílabas cada uno. Si así saldría otra más usada, los hace más cortos.
     pub fn golpes_de(&self, p: &Palabra, s: u8) -> Vec<String> {
         let (base, marca) = self.partes(p);
-        let arma = |n: usize| { let mut g: Vec<String> = base.chunks(n).map(|x| unicas(&x.concat())).collect::<Vec<_>>(); if !marca.is_empty() { g.push(marca.clone()); } g };
-        (1..=s as usize).rev().map(arma).find(|g| {
+        let arma = |n: usize| { let mut g: Vec<String> = vec![]; let mut van = 0;
+            for (x, i) in trozos(&base) { match g.last_mut() { Some(u) if i - van < n && cabe(&format!("{u}{x}")) && (n > 1 || i > van) => { *u = unicas(&format!("{u}{x}")); } _ => { g.push(x); van = i; } } } if !marca.is_empty() { g.push(marca.clone()); } g };
+        // Si ni de una en una sale, queda el atajo
+        (1..=s as usize).rev().map(arma).chain(std::iter::once(vec![p.atajo.clone()])).find(|g| {
             let mut t = Tecleo::default();
             for x in g { for (j, k) in x.chars().enumerate() { t.agrega(k, j == 0); } }
             self.buscar_comun(&t, Forma { modo: Modo::Silabas, silabas: s }).is_some_and(|r| r.0 == p.texto)
@@ -334,6 +467,15 @@ impl Diccionario {
     pub fn buscar_modo(&self, t: &Tecleo, f: Forma) -> Option<(String, Via)> { self.propio(t, f).or_else(|| self.buscar_comun(t, f)) }
     /// Busca sin los atajos personales. Por sílabas no importa el orden dentro de cada golpe.
     pub fn buscar_comun(&self, t: &Tecleo, f: Forma) -> Option<(String, Via)> {
+        let r = self.buscar_exacto(t, f);
+        if r.as_ref().is_some_and(|x| x.1 != Via::Deducida) { return r; }
+        // El número de la otra mano dice la misma vocal
+        let mut n = t.teclas.chars().filter(char::is_ascii_digit);
+        let (Some(c), None) = (n.next(), n.next()) else { return r };
+        let x = Tecleo { teclas: t.teclas.replace(c, &espejo(c).unwrap().to_string()), inicios: t.inicios.clone() };
+        self.buscar_exacto(&x, f).filter(|y| self.info(&y.0).is_some_and(|p| p.texto == y.0 && conjunto(&p.atajo) == conjunto(&x.teclas))).or(r)
+    }
+    fn buscar_exacto(&self, t: &Tecleo, f: Forma) -> Option<(String, Via)> {
         if f.modo != Modo::Silabas { return self.buscar(&t.teclas, f.modo == Modo::Junto); }
         let palabra = |i: u32, v| Some((self.palabras[i as usize].texto.clone(), v));
         let g = t.golpes();
@@ -381,7 +523,7 @@ impl Diccionario {
     pub fn agregar_frase(&mut self, f: &str, codigo: Option<String>) -> Option<String> {
         let base = codigo.filter(|c| !c.is_empty()).unwrap_or_else(|| {
             let ini: String = f.split_whitespace().map(|w| self.primer_sonido(w)).collect();
-            unicas(&ini)
+            ajusta(&unicas(&ini), "[H").trim_end_matches("[H").to_string()
         });
         if base.is_empty() { return None; }
         let c = std::iter::once(base.clone()).chain(std::iter::once(format!("{base}H"))).chain((2..10).map(|n| format!("{base}H{n}"))).find(|c| !self.frases.contains_key(&conjunto(c)))?;

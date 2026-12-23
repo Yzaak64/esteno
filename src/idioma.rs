@@ -31,6 +31,8 @@ pub struct Paquete {
     pub frases: bool,
     /// [ ; y ' escriben su signo cuando no hay palabra a medias.
     pub signos_libres: bool,
+    /// ` es un signo del lenguaje: para escribir tal cual se usa Shift.
+    pub acento_grave: bool,
     pub nota: String,
     /// Tecla -> sonido que se dibuja.
     pub etiquetas: BTreeMap<String, String>,
@@ -48,7 +50,7 @@ pub struct Paquete {
 }
 impl Default for Paquete {
     fn default() -> Self {
-        Paquete { nombre: String::new(), reglas: "tabla".into(), base: String::new(), auto: true, frases: true, signos_libres: false, nota: String::new(), etiquetas: BTreeMap::new(), dobles: vec![], grafias: vec![], terminaciones: vec![], veto: vec![], lecciones: vec![], guia: String::new() }
+        Paquete { nombre: String::new(), reglas: "tabla".into(), base: String::new(), auto: true, frases: true, signos_libres: false, acento_grave: false, nota: String::new(), etiquetas: BTreeMap::new(), dobles: vec![], grafias: vec![], terminaciones: vec![], veto: vec![], lecciones: vec![], guia: String::new() }
     }
 }
 macro_rules! incluidos { ($($n:literal),*) => { &[$(($n, include_str!(concat!("../idiomas/", $n, "/idioma.json")), include_str!(concat!("../idiomas/", $n, "/guia.md")), include_str!(concat!("../idiomas/", $n, "/palabras.tsv")), include_str!(concat!("../idiomas/", $n, "/frases.txt")))),*] } }
@@ -79,7 +81,7 @@ impl Paquete {
         Ok(p)
     }
     pub fn espanol(&self) -> bool { self.reglas == "español" }
-    pub fn etiqueta(&self, k: char) -> String { if k == '[' { return if self.frases { "frase".into() } else { "[".into() }; } self.etiquetas.get(&k.to_string()).cloned().unwrap_or_else(|| k.to_string()) }
+    pub fn etiqueta(&self, k: char) -> String { if k == '~' { return "letras".into(); } if k == '[' { return if self.frases { "frase".into() } else { "[".into() }; } self.etiquetas.get(&k.to_string()).cloned().unwrap_or_else(|| k.to_string()) }
     /// Separa teclas en sonidos: [(etiqueta, teclas)], reconociendo los de varias teclas.
     pub fn sonidos(&self, golpe: &str) -> Vec<(String, String)> {
         let mut o = vec![];

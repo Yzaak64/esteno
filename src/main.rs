@@ -52,9 +52,12 @@ fn main() {
                 d.paquete = p.clone();
                 let mut todo = motor::Diccionario::default();
                 todo.paquete = p.clone();
-                let t = idioma::archivo(i, "palabras.tsv").unwrap_or_default();
+                // Se conservan los atajos que siguen las reglas; los demás y los que llevan número se vuelven a calcular
+                let t: String = idioma::archivo(i, "palabras.tsv").unwrap_or_default().lines().map(|l| { let c: Vec<&str> = l.split('\t').collect(); if c.len() < 3 || c[0] == "texto" || !c[1].contains(|c: char| c.is_ascii_digit()) && d.sigue_reglas(c[0], c[1], Some(c[2])) { format!("{l}\n") } else { format!("{}\t\t{}\n", c[0], c[2]) } }).collect();
+                let base = if p.base.is_empty() { String::new() } else { idioma::archivo(&p.base, "palabras.tsv").unwrap_or_default() };
+                for x in [&t, &base] { todo.apartar(x); d.apartar(x); }
                 todo.cargar(&t);
-                if !p.base.is_empty() { todo.cargar(&idioma::archivo(&p.base, "palabras.tsv").unwrap_or_default()); }
+                todo.cargar(&base);
                 d.reservar(&todo);
                 d.cargar(&t);
                 let g: std::collections::HashMap<&str, &str> = t.lines().filter_map(|l| { let mut c = l.split('\t'); Some((c.next()?, c.nth(1)?)) }).collect();

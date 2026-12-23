@@ -52,7 +52,7 @@ pub fn guardar_maximo(teclado: &str, n: u8) {
     if m.get(teclado).copied().unwrap_or(0) < n { m.insert(teclado.into(), n); let _ = fs::create_dir_all(dir_config()).and_then(|_| fs::write(dir_config().join("teclados.json"), serde_json::to_string_pretty(&m).unwrap())); }
 }
 /// Sílabas por golpe que caben casi siempre (al menos 9 de cada 10 golpes) con ese número de teclas.
-pub fn silabas_para(teclas: u8) -> u8 { match teclas { 0..=2 => 0, 3 | 4 => 1, 5 | 6 => 2, 7 => 3, _ => 4 } }
+pub fn silabas_para(teclas: u8) -> u8 { match teclas { 0..=2 => 0, 3 | 4 => 1, 5 => 2, 6 => 3, _ => 4 } }
 
 pub fn dir_datos() -> PathBuf { if cfg!(any(windows, target_os = "macos")) { dir_config() } else { base("XDG_DATA_HOME", ".local/share").join("esteno") } }
 
@@ -115,14 +115,17 @@ pub fn anexar(nombre: &str, linea: &str) -> std::io::Result<()> {
     if !t.is_empty() && !t.ends_with('\n') { t.push('\n'); }
     escribir(nombre, &format!("{t}{linea}\n"))
 }
+/// Texto de una línea personal. En los atajos el texto puede llevar comas.
+fn texto_de<'a>(nombre: &str, l: &'a str) -> &'a str { if nombre.starts_with("mis_atajos") { l.rsplit_once('|').map_or(l, |x| x.0).trim() } else { l.split([',', '|']).next().unwrap_or("").trim() } }
 pub fn quitar(nombre: &str, dato: &str) -> std::io::Result<()> {
     let t = fs::read_to_string(dir_perfil().join(nombre)).unwrap_or_default();
-    let v: Vec<&str> = t.lines().filter(|l| l.split([',', '|']).next().unwrap_or("").trim() != dato).collect();
+    let v: Vec<&str> = t.lines().filter(|l| texto_de(nombre, l) != dato).collect();
     escribir(nombre, &(v.join("\n") + "\n"))
 }
 pub fn lineas(nombre: &str) -> Vec<String> {
-    fs::read_to_string(dir_perfil().join(nombre)).unwrap_or_default().lines().map(|l| l.split([',', '|']).next().unwrap_or("").trim().to_string()).filter(|l| !l.is_empty() && !l.starts_with('#')).collect()
+    fs::read_to_string(dir_perfil().join(nombre)).unwrap_or_default().lines().map(|l| texto_de(nombre, l).to_string()).filter(|l| !l.is_empty() && !l.starts_with('#')).collect()
 }
 pub type Sugerencias = BTreeMap<String, u32>;
-pub fn sugerencias() -> Sugerencias { fs::read_to_string(dir_perfil().join("sugerencias.json")).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default() }
-pub fn guardar_sugerencias(s: &Sugerencias) -> std::io::Result<()> { escribir("sugerencias.json", &serde_json::to_string_pretty(s).unwrap()) }
+/// Lo escrito con ~ que todavía no tiene teclas, por idioma.
+pub fn sugerencias(idioma: &str) -> Sugerencias { fs::read_to_string(dir_perfil().join(propio("sugerencias.json", idioma))).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default() }
+pub fn guardar_sugerencias(idioma: &str, s: &Sugerencias) -> std::io::Result<()> { escribir(&propio("sugerencias.json", idioma), &serde_json::to_string_pretty(s).unwrap()) }

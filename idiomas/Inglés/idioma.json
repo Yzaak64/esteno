@@ -27,7 +27,16 @@
   "U": "-tion",
   "Y": "-m",
   "H": "*",
-  "Z": "letras",
+  "1": "a",
+  "0": "a",
+  "2": "e",
+  "9": "e",
+  "3": "i",
+  "8": "i",
+  "4": "o",
+  "7": "o",
+  "5": "u",
+  "6": "u",
   ";": "-s",
   "'": "-d"
  },
@@ -781,6 +790,17 @@
    "hasta": 300
   },
   {
+   "t": "Shortcuts with a number",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "numeros",
+   "teoria": [
+    "Cuando ni las vocales ni el * alcanzan, el atajo lleva el número de su primera vocal.",
+    "Izquierda: 1 A, 2 E, 3 I, 4 O, 5 U. Derecha, en espejo: 0 A, 9 E, 8 I, 7 O, 6 U.",
+    "Puede ir antes o después de las letras."
+   ]
+  },
+  {
    "t": "Deducir",
    "nuevas": "",
    "combos": [],
@@ -794,15 +814,16 @@
    ]
   },
   {
-   "t": "Deletrear con Z",
+   "t": "Tal cual con ~",
    "nuevas": "",
    "combos": [],
    "tipo": "deletrear",
    "teoria": [
-    "Para nombres o palabras que no están: Z y luego las letras normales. Cierra con espacio."
+    "La tecla ~, a la izquierda del 1, abre y cierra lo que va tal cual, letra por letra: nombres, correos o números largos. También cierras con espacio."
    ],
    "lista": [
     "Kevin",
+    "5512345678",
     "wifi",
     "Xbox",
     "github"

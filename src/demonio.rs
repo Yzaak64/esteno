@@ -134,13 +134,14 @@ pub fn correr() -> Result<(), String> {
                         Accion::Izquierda(k) => { let l: Vec<_> = (0..k).flat_map(|_| [(105, 1), (105, 0)]).collect(); sal.lista(&l); }
                         Accion::Escribir(t) => { let l = eventos(n.dist, &t); sal.lista(&l); }
                         Accion::Entrar => { if n.cfg.distribucion == "auto" { n.dist = distribucion(&n.cfg); } avisar(n.cfg.avisos, &{ let p = config::perfil(); if p == config::PRINCIPAL { format!("Steno activado: {}", n.cfg.idioma) } else { format!("Steno activado: {}, perfil {p}", n.cfg.idioma) } }); }
+                        Accion::Pegado(si) => avisar(n.cfg.avisos, if si { "Todo pegado, sin espacios. Presiona ] para volver." } else { "Espacios normales" }),
                         Accion::Salir => avisar(n.cfg.avisos, "Teclado normal"),
                         Accion::Bloqueado => avisar(true, "Steno bloqueado. Desbloquéalo con Meta+Ctrl+Shift."),
                         Accion::Menu => match menu.take() {
                             Some(mut c) => { let _ = c.kill(); let _ = c.wait(); n.reiniciar(); }
                             None => menu = std::env::current_exe().ok().and_then(|x| Command::new(x).arg("menu").spawn().ok()),
                         },
-                        Accion::Deletreada(w) => if n.cfg.sugerir { let mut s = config::sugerencias(); *s.entry(w).or_insert(0) += 1; let _ = config::guardar_sugerencias(&s); }
+                        Accion::Deletreada(w) => if n.cfg.sugerir { let mut s = config::sugerencias(&n.cfg.idioma); *s.entry(w).or_insert(0) += 1; let _ = config::guardar_sugerencias(&n.cfg.idioma, &s); }
                     }
                 }
             }

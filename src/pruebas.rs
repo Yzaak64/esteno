@@ -6,7 +6,7 @@ fn de(idioma: &str) -> Diccionario {
 fn dic() -> Diccionario { de("Español") }
 fn cod(k: char) -> (u16, bool) {
     if let Some(c) = (1..60).find(|&c| fisica(c) == Some(k.to_ascii_uppercase())) { return (c, k.is_ascii_uppercase() ); }
-    match k { ' ' => (57, false), '[' => (26, false), ']' => (27, false), ',' => (51, false), '.' => (52, false), '/' => (53, false), '?' => (53, true), ':' => (39, true), '!' => (2, true), '$' => (5, true), '<' => (14, false), '\n' => (28, false), '_' => (57, true), '^' => (58, false), _ => panic!("{k}") }
+    match k { '~' => (41, false), '=' => (13, false), '`' => (41, false), '|' => (41, true), ' ' => (57, false), '[' => (26, false), ']' => (27, false), ',' => (51, false), '.' => (52, false), '/' => (53, false), '?' => (53, true), ':' => (39, true), '!' => (2, true), '$' => (5, true), '<' => (14, false), '\n' => (28, false), '@' => (3, true), '-' => (12, false), '\t' => (15, false), '_' => (57, true), '^' => (58, false), _ => panic!("{k}") }
 }
 /// Minúscula = tecla sola; mayúscula = con Shift. '_' = Shift+espacio, '<' = Borrar, '^' = Bloq Mayús.
 struct Mesa { n: Nucleo, t: String, extra: Vec<Accion> }
@@ -25,7 +25,7 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
 
 #[test] fn igual_que_el_simulador() {
     let d = dic(); let Ok(j) = std::fs::read_to_string("herramientas/salida/comparar.tsv") else { return }; let mut n = 0;
-    for l in j.lines() { let v: Vec<&str> = l.split('\t').collect(); let p = d.info(v[0]).unwrap(); assert_eq!((p.texto.as_str(), p.sonido.as_str(), p.media.as_str(), p.atajo.as_str(), d.junta(p).unwrap_or_default().as_str()), (v[0], v[1], v[2], v[3], v[4])); n += 1; }
+    for l in j.lines() { let v: Vec<&str> = l.split('\t').collect(); let p = d.info(v[0]).unwrap(); assert_eq!((p.texto.as_str(), p.sonido.as_str(), p.media.as_str(), p.atajo.as_str(), d.junta(p).unwrap_or_default().as_str()), (v[0], v[1], v[2], v[3], v[4])); assert_eq!(tonica(v[0]).map_or(-1, |x| x as i32).to_string(), v[5], "{}", v[0]); n += 1; }
     assert_eq!(n, 78094); assert_eq!(repetidos(&d), 0);
 }
 #[test] fn todas_las_palabras_en_los_dos_modos() {
@@ -39,7 +39,7 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
 #[test] fn texto() {
     for (a, b) in [("scac scach ", "casa caza "), ("1,2,34,546", "1,2,34,546"), ("3.5 ", "3.5 "), ("10:30 ", "10:30 "), ("22/12/2026 ", "22/12/2026 "), ("$150 ", "$150 "), ("scac 3.scac ", "casa 3. Casa "),
         ("Vrc mnb,scach h scac ", "Hola wey, casa "), ("vrc_", "HOLA "), ("^vrc scac ^scac ", "HOLA CASA casa "), ("vrc.scac ", "hola. Casa "), ("scvhh scac ", "casa "), ("scv<<cac ", "casa "),
-        ("znin'o ", "niño "), ("zKevin ", "Kevin "), ("[qt ", "muchas gracias "), ("[ew ", "por favor "), ("[ws ", "tengo que "), ("[rsen ", "lo que pasa es que "), ("scac \n", "casa\n"), ("scac scac h h h ", ""),
+        ("~nin'o ", "niño "), ("~Kevin ", "Kevin "), ("[qt ", "muchas gracias "), ("[ew ", "por favor "), ("[ws ", "tengo que "), ("[rsen ", "lo que pasa es que "), ("scac \n", "casa\n"), ("scac scac h h h ", ""),
         ("vrc?", "hola? "), ("mn ", "we "), ("scac\nscac ", "casa\ncasa ")] {
         assert_eq!(sale(a).replace("Hola wey, casa casa", "Hola wey, casa"), b, "{a}");
     }
@@ -59,7 +59,7 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
     assert!(m.n.nada_presionado());
     m.ev(1, 29, 1); assert_eq!(m.n.desconectado(1), [Accion::Pasar(29, 0)]); assert!(m.n.nada_presionado());
 }
-#[test] fn deletreadas() { let mut m = Mesa::nueva(|_| {}); m.escribe("zpozolero zcasa "); assert_eq!(m.extra, [Accion::Deletreada("pozolero".into())]); }
+#[test] fn deletreadas() { let mut m = Mesa::nueva(|_| {}); m.escribe("~pozolero ~casa "); assert_eq!(m.extra, [Accion::Deletreada("pozolero".into())]); }
 #[cfg(target_os = "linux")]
 #[test] fn volcar_eventos() {
     use crate::demonio::eventos; // lo revisa xkb.py contra libxkbcommon
@@ -133,11 +133,11 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
     // espacio mientras se sueltan las teclas, y la palabra siguiente sin esperar
     m.t.clear(); m.n.reiniciar(); m.acorde("sc"); for (k, v) in [('a', 1), ('c', 1), (' ', 1), ('a', 0), ('c', 0), (' ', 0)] { m.ev(0, cod(k).0, v); } m.acorde("gb"); m.acorde("gqv"); m.escribe(" "); assert_eq!(m.t, "casa niño ");
     m.escribe("h "); assert_eq!(m.t, "casa "); m.acorde("q["); assert_eq!(m.n.pendiente().len(), 2); m.escribe("hh "); assert_eq!(m.t, "casa ");
-    m.acorde("t[q"); m.escribe(" "); assert_eq!(m.t, "casa muchas gracias "); m.escribe("25 zkevin "); assert_eq!(m.t, "casa muchas gracias 25 kevin ");
+    m.acorde("t[q"); m.escribe(" "); assert_eq!(m.t, "casa muchas gracias "); m.escribe("25 ~kevin "); assert_eq!(m.t, "casa muchas gracias 25 kevin ");
 }
 #[test] fn todo_junto() {
     let mut m = Mesa::nueva(|c| c.modo = Modo::Junto);
-    for g in ["cas", "vsac", "sva", "q[t", "h", "z"] { m.acorde(g); }
+    for g in ["cas", "sa0", "sva", "q[t", "h", "~"] { m.acorde(g); }
     m.escribe("wifi "); assert_eq!(m.t, "casa caso cosa wifi ");
 }
 #[test] fn windows_y_mac() { // la parte común: qué teclas pasan, cuáles se bloquean y qué se escribe
@@ -180,7 +180,7 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
 #[test] fn personales_y_perfiles() {
     let t = std::env::temp_dir().join(format!("esteno-prueba-{}", std::process::id())); std::env::set_var("XDG_CONFIG_HOME", &t); std::env::set_var("XDG_DATA_HOME", &t);
     assert_eq!(config::perfil(), "Principal"); let mut c = Config::default(); c.modo = Modo::Silabas; c.teclados.insert("Externo".into(), Forma { modo: Modo::Silabas, silabas: 3 }); c.guardar().unwrap();
-    config::anexar("mis_atajos.csv", "Daniel Pérez | QG").unwrap();
+    config::anexar("mis_atajos.csv", "Daniel Pérez | QG").unwrap(); config::anexar("mis_atajos.csv", "a, b 7x | QT").unwrap(); assert_eq!(config::lineas("mis_atajos.csv"), ["Daniel Pérez", "a, b 7x"]); config::quitar("mis_atajos.csv", "a, b 7x").unwrap();
     assert_eq!(config::diccionario(&Config::leer()).propios.len(), 1);
     config::crear_perfil("María").unwrap(); assert_eq!(config::perfil(), "María"); assert!(config::crear_perfil("maría").is_err()); assert!(config::crear_perfil("../x").is_err()); assert!(config::crear_perfil("..").is_err());
     assert_eq!(Config::leer().forma(Some("Externo")).silabas, 3); assert_eq!(Config::leer().forma(Some("Otro")), Forma::de(Modo::Silabas));
@@ -192,7 +192,7 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
     assert_eq!(config::perfiles(), ["Principal", "María"]); config::borrar_perfil("María").unwrap(); assert_eq!(config::perfil(), "Principal"); assert!(config::borrar_perfil("Principal").is_err());
     assert_eq!(config::diccionario(&Config::leer()).propios[0].1, "Daniel Pérez");
     config::guardar_maximo("Externo", 6); config::guardar_maximo("Externo", 4); assert_eq!(config::maximos()["Externo"], 6);
-    assert!(codigo_propio("Z").is_err() && codigo_propio("H").is_err() && codigo_propio("1A").is_err() && codigo_propio("").is_err()); assert_eq!(codigo_propio("s c a c").unwrap(), "SCA");
+    assert!(codigo_propio("Z").is_ok() && codigo_propio("H").is_err() && codigo_propio("1A").as_deref() == Ok("A1") && codigo_propio("12").is_err() && codigo_propio("A1").is_ok() && codigo_propio("").is_err()); assert_eq!(codigo_propio("s c a c").unwrap(), "SCA");
     std::fs::remove_dir_all(t).unwrap();
 }
 
@@ -219,4 +219,107 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
     assert_eq!(escribe("JavaScript", &|c| c.modo = Modo::Silabas, &["fb", "wmjk", " ", ";"]).0, "return ;");
     // palabras nuevas en inglés: deduce teclas por las letras
     let mut d = de("Inglés"); for w in ["blorfing", "zashnik", "quibbleton"] { assert!(d.agregar(w, None, None), "{w}"); let p = d.info(w).unwrap(); println!("{w} {} {}", p.sonido, p.atajo); }
+}
+#[test] fn un_dedo_por_tecla() { // todo lo que el programa enseña a presionar junto debe caber en las manos
+    assert!(cabe("GTF") && cabe("WFXASJ;") && cabe("ASDFXBJKL;") && !cabe("ASDFG") && !cabe("XC") && !cabe("BN") && !cabe("ASDF1") && !cabe("JKL;0") && cabe("[JKL") && !cabe("[JKL;"));
+    assert!(codigo_propio("ASDFGR").is_err() && codigo_propio("ASDFX").is_ok() && codigo_propio("CV").is_err());
+    for (idioma, ..) in INCLUIDOS {
+        let mut d = de(idioma); let mut sil = vec![]; for s in 1..=MAX_SILABAS { d.preparar(s); }
+        for p in &d.palabras { assert!(p.atajo.is_empty() || cabe(&p.atajo), "{idioma} {} {}", p.texto, p.atajo); if let Some(j) = d.junta(p) { assert!(cabe(&j), "{} {j}", p.texto); }
+            for s in 1..=MAX_SILABAS { for g in d.golpes_de(p, s) { if !cabe(&g) { sil.push(format!("{} {g}", p.texto)); } } } }
+        for (f, c) in &d.lista_frases { assert!(cabe(&format!("[{c}")), "{f} {c}"); }
+        println!("{idioma}: golpes por sílabas que no caben {}: {:?}", sil.len(), &sil[..sil.len().min(20)]); assert!(sil.is_empty());
+    }
+}
+#[test] fn numeros_en_los_tres_modos() {
+    let dic8 = dic(); let con = |w: &str| dic8.info(w).unwrap().atajo.to_lowercase(); let (se, haya) = (con("sé"), con("haya"));
+    assert_eq!((se.as_str(), haya.as_str()), ("a9", "rq0"));
+    for m in [Modo::Teclas, Modo::Silabas, Modo::Junto] {
+        let mut x = Mesa::nueva(|c| c.modo = m);
+        assert_eq!(x.escribe("1321312345973856693"), "1321312345973856693", "{m:?}"); // solo números: sin límite
+        // rodando: cada número se presiona antes de soltar el anterior
+        x.t.clear(); x.n.reiniciar(); let n: Vec<char> = "132131234597385694930".chars().collect(); for (i, k) in n.iter().enumerate() { if i > 1 && n[i - 2] != *k { x.ev(0, cod(n[i - 2]).0, 0); } x.ev(0, cod(*k).0, 1); } for k in "0123456789".chars() { x.ev(0, cod(k).0, 0); } assert_eq!(x.t, "132131234597385694930");
+        x.escribe(" "); x.t.clear(); x.n.reiniciar(); x.escribe("3.5 10:30 22/12/2026 "); assert_eq!(x.t, "3.5 10:30 22/12/2026 ");
+    }
+    // letra y número: palabra. Si ninguna los usa, el número queda pegado
+    assert_eq!(sale("a9 rq0 scac25 scach7 25scac scac 25 "), "sé haya casa25 caza7 25casa casa 25 "); assert_eq!(sale("a88 "), format!("{}88 ", dic8.buscar("A", false).unwrap().0));
+    for m in [Modo::Silabas, Modo::Junto] { // el número puede llegar primero, en medio o al final
+        for g in ["rq0", "0rq", "r0q", "q0r"] { let mut x = Mesa::nueva(|c| c.modo = m); x.acorde("sca"); x.escribe(if m == Modo::Junto { "" } else { " " }); x.acorde(g); if m == Modo::Silabas { x.escribe(" "); } assert_eq!(x.t, "casa haya ", "{m:?} {g}"); x.escribe(if m == Modo::Junto { "h" } else { "h " }); assert_eq!(x.t, "casa "); }
+        let mut x = Mesa::nueva(|c| c.modo = m); x.acorde("25sca"); x.escribe(if m == Modo::Junto { "" } else { " " }); assert_eq!(x.t, "25casa "); // nada se pierde
+        x.escribe("7 "); x.acorde("sca"); if m == Modo::Silabas { x.escribe(" "); } assert_eq!(x.t, "25casa 7 casa ");
+        let mut x = Mesa::nueva(|c| c.modo = m); x.acorde("sca"); x.escribe("25 "); assert_eq!(x.t, if m == Modo::Junto { "casa 25 " } else { "casa25 " });
+    }
+    // todos los atajos con número, con el número primero
+    let mut x = Mesa::nueva(|c| c.modo = Modo::Junto); for p in dic8.palabras.iter().filter(|p| p.atajo.contains(|c: char| c.is_ascii_digit())) { let a = p.atajo.to_lowercase(); let (l, n) = a.split_at(a.find(|c: char| c.is_ascii_digit()).unwrap()); assert!(n.len() <= 2); x.t.clear(); x.n.reiniciar(); x.n.cfg.mayus_auto = false; x.acorde(&format!("{n}{l}")); assert_eq!(x.t, format!("{} ", p.texto), "{a}"); }
+    let mut x = Mesa::nueva(|_| {}); x.n.dic = de("Python"); assert_eq!(x.escribe("gcny2 "), "name2");
+}
+#[test] fn deletrear() {
+    for m in [Modo::Teclas, Modo::Silabas, Modo::Junto] { let mut x = Mesa::nueva(|c| c.modo = m); x.escribe("~zona ~pizza ~zz "); assert_eq!(x.t, "zona pizza zz ", "{m:?}"); }
+    assert_eq!(sale("scac~zeta "), "casa zeta "); assert_eq!(sale("|kevin "), "kevin "); // con o sin Shift
+    let mut x = Mesa::nueva(|_| {}); x.n.dic = de("JavaScript"); assert_eq!(x.escribe("`"), "`"); assert_eq!(x.escribe("|zeta "), "`zeta"); // en código, ` escribe su signo
+}
+#[test] fn pegar() {
+    // Borrar quita letra por letra y lo que sigue queda unido
+    assert_eq!(sale("scac <<scac "), "cascasa "); assert_eq!(sale("scac <scac "), "casacasa ");
+    // ] cierra sin espacio; lo demás sigue normal
+    assert_eq!(sale("scac]scac scac "), "casacasa casa "); assert_eq!(sale("scac ]scac scac "), "casacasa casa "); assert_eq!(sale("scac],scac "), "casa, casa ");
+    assert_eq!(sale("scac]]scac scac 25 "), "casacasacasa25 "); assert_eq!(sale("scac]]scac scac]scac scac "), "casacasacasa casa casa "); assert_eq!(sale("]]scac.scac]25 "), "casa.casa 25 ");
+    assert_eq!(sale("scac]]scac \nscac scac "), "casacasa\ncasa casa "); // Enter vuelve a lo normal
+    // correo con ~, en los tres modos y sin espacio al final
+    for m in [Modo::Teclas, Modo::Silabas, Modo::Junto] { let mut x = Mesa::nueva(|c| c.modo = m); x.escribe("~ana.lopez24@correo.com]"); assert_eq!(x.t, "ana.lopez24@correo.com", "{m:?}"); assert_eq!(x.extra, [Accion::Deletreada("ana.lopez24@correo.com".into())]); }
+    // Todo junto: ] dentro del golpe, en cualquier orden, o suelta
+    for g in ["sca]", "]sca", "s]ca"] { let mut x = Mesa::nueva(|c| c.modo = Modo::Junto); x.acorde("sca"); x.acorde(g); x.acorde("sca"); assert_eq!(x.t, "casa casacasa ", "{g}"); }
+    let mut x = Mesa::nueva(|c| c.modo = Modo::Junto); x.acorde("sca"); x.escribe("]]"); x.acorde("sca"); x.acorde("sca"); x.escribe("]"); x.acorde("sca"); assert_eq!(x.t, "casacasacasa casa ");
+    assert_eq!(x.extra, [Accion::Pegado(true), Accion::Pegado(false)]);
+    let mut x = Mesa::nueva(|c| c.modo = Modo::Silabas); x.acorde("sc"); x.acorde("ac"); x.escribe("]"); x.acorde("sc"); x.acorde("ac"); x.escribe(" "); assert_eq!(x.t, "casacasa ");
+    let mut x = Mesa::nueva(|_| {}); x.n.dic = de("JavaScript"); assert_eq!(x.escribe("[1]"), "[1]"); // en código, ] escribe su signo
+}
+#[test] fn golpes_ensenados() { // con 2 a 4 sílabas, los golpes que se enseñan escriben esa palabra
+    for (idioma, ..) in INCLUIDOS { let mut d = de(idioma); for s in 2..=MAX_SILABAS { d.preparar(s); let mal: Vec<_> = d.palabras.iter().filter(|p| { let mut t = Tecleo::default(); for x in d.golpes_de(p, s) { for (j, k) in x.chars().enumerate() { t.agrega(k, j == 0); } } d.buscar_comun(&t, Forma { modo: Modo::Silabas, silabas: s }).map(|x| x.0).as_deref() != Some(&p.texto) }).map(|p| p.texto.clone()).collect(); println!("{idioma} {s}: {} {:?}", mal.len(), &mal[..mal.len().min(10)]); assert!(mal.is_empty() || !d.paquete.base.is_empty()); } }
+}
+#[test] fn palabras_sin_acorde() {
+    let mut d = dic(); let nuevas = ["pozolero", "Kevin", "wifi", "Yzaak", "chilaquil", "gmail"];
+    for w in nuevas { if d.contiene(w) { continue; }
+        let a = d.proponer(w).unwrap(); assert!(cabe(&a) && d.ocupante(&a).is_none(), "{w} {a}"); assert_eq!(codigo_propio(&a).as_deref(), Ok(a.as_str()));
+        d.cargar_mias(&format!("{w},{a}")); assert_eq!(d.info(w).unwrap().atajo, a); assert_eq!(d.ocupante(&a).as_deref(), Some(w)); assert_eq!(d.buscar(&a, true).unwrap().0, w); assert_eq!(d.buscar(&a, false).unwrap().0, w); }
+    assert_eq!(d.ocupante("AS").as_deref(), Some("casa")); // elegir las de otra palabra se detecta, en cualquier orden
+    d.cargar_mias("tlacoyo,QP9"); assert_eq!(d.buscar("9PQ", true).unwrap().0, "tlacoyo"); // teclas elegidas a mano
+}
+#[test] fn tal_cual_con_acento_grave() { // ` abre y cierra: dentro todo va tecla por tecla
+    for m in [Modo::Teclas, Modo::Silabas, Modo::Junto] {
+        let e = |t: &str| { let mut x = Mesa::nueva(|c| c.modo = m); x.escribe(t); x.t };
+        assert_eq!(e("`1234567890987766554`"), "1234567890987766554 ", "{m:?}");
+        assert_eq!(e("`123` `456` "), "123 456 "); // el espacio después de cerrar no se repite
+        assert_eq!(e("`123]"), "123"); assert_eq!(e("``"), ""); assert_eq!(e("`1qw`"), "1qw ");
+        assert_eq!(e("`hola`.`ana24@correo.com`"), "hola. ana24@correo.com "); // sin mayúscula automática
+    }
+    let mut x = Mesa::nueva(|c| c.espacio_auto = false); assert_eq!(x.escribe("`12` `34`"), "12 34");
+    let mut x = Mesa::nueva(|_| {}); x.n.dic = de("Python"); assert_eq!(x.escribe("`userId`=`x1`"), "userId=x1");
+}
+#[test] fn numero_como_vocal() {
+    for (w, v) in [("haya", 0), ("sé", 1), ("está", 0), ("término", 1), ("terminó", 3), ("quien", 1), ("guitarra", 0), ("país", 2), ("reloj", 3), ("viuda", 4), ("ruido", 2), ("peine", 1), ("muy", 4), ("hoy", 3), ("ciudad", 0), ("también", 1), ("aéreo", 1)] { assert_eq!(tonica(w), Some(v), "{w}"); }
+    let d = dic(); let mut raras = 0;
+    for p in &d.palabras { if let Some(n) = p.atajo.chars().find(char::is_ascii_digit) { let _ = n; let vocal = |n: char| "12345".find(n).or("09876".find(n)).unwrap(); let suyas: Vec<usize> = p.sonido.chars().filter_map(|c| "CNBVM".find(c)).collect(); let v = tonica(&p.texto).unwrap(); let ns: Vec<usize> = p.atajo.chars().filter(char::is_ascii_digit).map(vocal).collect(); if !ns.contains(&v) || !ns.iter().all(|x| *x == v || suyas.contains(x)) { raras += 1; } } }
+    assert!(raras < 150, "{raras}");
+    // tecla por tecla, el número puede ir primero, en medio o al final, y con cualquier mano si nadie más lo usa
+    assert_eq!(sale("9a rq0 0rq r0q ^0rq "), "sé haya haya haya HAYA "); assert_eq!(sale("0Rq "), "Haya "); 
+    assert_eq!(sale("25 scac 3.5 1,250 "), "25 casa 3.5 1,250 "); assert_eq!(sale("25scac "), "25casa ");
+    let otra = |c: char| "0987654321".chars().nth("1234567890".find(c).unwrap()).unwrap(); let mut probadas = 0;
+    for p in d.palabras.iter().filter(|p| p.atajo.chars().filter(char::is_ascii_digit).count() == 1) { let (l, n) = p.atajo.split_at(p.atajo.len() - 1); let x = format!("{l}{}", otra(n.chars().next().unwrap())); if d.ocupante(&x).is_some() { continue; }
+        for m in [Modo::Teclas, Modo::Silabas, Modo::Junto] { let mut t = Tecleo::default(); for (i, k) in x.chars().enumerate() { t.agrega(k, i == 0 || m == Modo::Teclas); } assert_eq!(d.buscar_modo(&t, Forma::de(m)).unwrap().0, p.texto, "{x} {m:?}"); } probadas += 1; }
+    assert!(probadas > 1000, "{probadas}");
+    let mut a = Mesa::nueva(|c| c.mayus_auto = false); for p in d.palabras.iter().filter(|p| p.atajo.contains(|c: char| c.is_ascii_digit())) { let x = p.atajo.to_lowercase(); let (l, n) = x.split_at(x.find(|c: char| c.is_ascii_digit()).unwrap()); if l.starts_with(['h']) { continue; } a.t.clear(); a.n.reiniciar(); assert_eq!(a.escribe(&format!("{n}{l} ")), format!("{} ", p.texto), "{x}"); }
+}
+#[test] fn lo_escrito_tal_cual_se_anota() { // todo lo que lleve una letra; los números solos no
+    let nuevas = ["1qw", "ana24", "ana@correo.com", "pozolero"];
+    for m in [Modo::Teclas, Modo::Silabas, Modo::Junto] {
+        let mut x = Mesa::nueva(|c| c.modo = m); x.escribe("`1234567890123` `2026` `3.1416` `55-1234` `a` `casa` `1qw` `ana24` `ana@correo.com` `pozolero` ");
+        assert_eq!(x.extra, nuevas.map(|w| Accion::Deletreada(w.into())), "{m:?}");
+        // con las teclas propuestas ya salen en steno, y no se vuelven a anotar
+        for w in nuevas { let a = x.n.dic.proponer(w).unwrap(); assert!(x.n.dic.ocupante(&a).is_none() && cabe(&a), "{w} {a}"); x.n.dic.cargar_propios(&format!("{w} | {a}")); assert_eq!(x.n.dic.ocupante(&a).as_deref(), Some(w));
+            x.t.clear(); x.n.reiniciar(); x.acorde(&a.to_lowercase()); if m != Modo::Junto { x.escribe(" "); } assert_eq!(x.t, format!("{w} "), "{m:?} {a}"); }
+        x.extra.clear(); x.escribe("`ana24` `ana@correo.com` "); assert!(x.extra.is_empty());
+        let a = x.n.dic.propios.iter().find(|p| p.1.contains('@')).unwrap().0.to_lowercase(); x.t.clear(); x.n.reiniciar(); x.escribe("`fin`."); x.acorde(&a); if m != Modo::Junto { x.escribe(" "); } assert_eq!(x.t, "fin. ana@correo.com "); // sin mayúscula
+    }
+    for i in ["Inglés", "Python", "JavaScript"] { let mut x = Mesa::nueva(|_| {}); x.n.dic = de(i); x.escribe("|userId24| |2026| "); assert_eq!(x.extra, [Accion::Deletreada("userId24".into())], "{i}"); assert!(x.n.dic.proponer("userId24").is_some()); }
 }

@@ -5,12 +5,13 @@ use serde::{Deserialize, Serialize};
 use std::time::{Duration, Instant};
 
 const INI: Color32 = Color32::from_rgb(31, 94, 255);
-const VOC: Color32 = Color32::from_rgb(214, 58, 27);
+const PULGAR_IZQ: Color32 = Color32::from_rgb(38, 198, 190);
+const PULGAR_DER: Color32 = Color32::from_rgb(255, 122, 48);
 const FIN: Color32 = Color32::from_rgb(255, 194, 26);
 const GRIS: Color32 = Color32::from_rgb(90, 90, 100);
-const FILAS: [(&str, f32); 3] = [("QWERTYUIOP[", 0.0), ("ASDFGHJKL;'", 0.25), ("ZXCVBNM", 0.75)];
+const FILAS: [(&str, f32); 4] = [("~1234567890", -1.4), ("QWERTYUIOP[", 0.0), ("ASDFGHJKL;'", 0.25), ("XCVBNM", 1.75)];
 /// Golpes más usados de 2, 3 y 4 teclas, para probar el teclado.
-const COMBOS: [&str; 16] = ["DN", "RC", "SN", "NK", "N;", "GV", "WC", "SVK", "RV;", "EVJ", "DNO", "WFC", "WCK", "XBNK", "QBNK", "EWMN"];
+const COMBOS: [&str; 16] = ["DN", "RC", "SN", "NK", "N;", "GV", "WC", "SVK", "RV;", "EVJ", "DNO", "WFC", "WCK", "SCK;", "QNK;", "WFNK"];
 
 #[derive(Serialize, Deserialize, Default, Clone, PartialEq)]
 #[serde(default)]
@@ -22,8 +23,9 @@ pub enum T { Silaba, Palabra, Atajo, Letras, Frase }
 #[derive(Clone, Debug)]
 pub struct Item { pub w: String, pub cod: String, pub t: T, pub oracion: Option<(usize, usize)> }
 
+/// Un color por mano y otro por pulgar: fríos a la izquierda, cálidos a la derecha.
 fn color(k: char) -> (Color32, Color32) {
-    if "CVBNM".contains(k) { (VOC, Color32::WHITE) } else if "YUIOPJKL;'".contains(k) { (FIN, Color32::BLACK) } else if "HZ[".contains(k) || k.is_ascii_digit() { (GRIS, Color32::WHITE) } else { (INI, Color32::WHITE) }
+    if "XCV".contains(k) { (PULGAR_IZQ, Color32::BLACK) } else if "BNM".contains(k) { (PULGAR_DER, Color32::BLACK) } else if "YUIOPJKL;'67890".contains(k) { (FIN, Color32::BLACK) } else if "HZ[~]".contains(k) { (GRIS, Color32::WHITE) } else { (INI, Color32::WHITE) }
 }
 pub fn silabas(w: &str) -> String {
     let (mut o, mut p) = (String::new(), ' ');
@@ -91,7 +93,8 @@ pub fn crear(d: &Diccionario, n: usize, az: &mut Azar) -> Vec<Item> {
         "silabas" => az.mezcla(l.lista.iter().map(|s| { let (w, c) = s.split_once('=').map(|(a, b)| (a.to_string(), b.to_string())).unwrap_or((s.clone(), teclas(&unidades(s)))); Item { w, cod: c, t: T::Silaba, oracion: None } }).collect()),
         "lista" => l.lista.iter().filter_map(|w| d.info(w)).map(|p| it(p, &p.sonido, T::Palabra)).collect(),
         "atajos" => { let mut v = az.mezcla(d.palabras.iter().take(l.hasta).skip(l.desde).filter(|p| !p.atajo.is_empty() && !d.paquete.veto.contains(&p.texto)).collect()); v.truncate(15); v.iter().map(|p| it(p, &p.atajo, T::Atajo)).collect() }
-        "deletrear" => l.lista.iter().map(|w| Item { w: w.clone(), cod: format!("Z{}", w.chars().map(|c| if sin_acento(c) != c { format!("{}'", sin_acento(c)) } else { c.to_string() }).collect::<String>().to_uppercase()), t: T::Letras, oracion: None }).collect(),
+        "deletrear" => l.lista.iter().map(|w| Item { w: w.clone(), cod: format!("~{}", w.chars().map(|c| if sin_acento(c) != c { format!("{}'", sin_acento(c)) } else { c.to_string() }).collect::<String>().to_uppercase()), t: T::Letras, oracion: None }).collect(),
+        "numeros" => { let mut v = az.mezcla(d.palabras.iter().filter(limpia).filter(|p| p.atajo.contains(|c: char| c.is_ascii_digit())).take(60).collect()); v.truncate(14); v.iter().map(|p| it(p, &p.atajo, T::Atajo)).collect() }
         "frases" => { let mut v = az.mezcla(d.lista_frases.iter().take(40).collect()); v.truncate(12); v.iter().map(|f| Item { w: f.0.clone(), cod: format!("[{}", f.1), t: T::Frase, oracion: None }).collect() }
         "oraciones" => { let mut v = az.mezcla((0..l.lista.len()).collect()); v.truncate(3); v.iter().flat_map(|&i| l.lista[i].split(' ').enumerate().filter_map(move |(j, w)| d.info(w).map(|p| Item { w: p.texto.clone(), cod: p.atajo.clone(), t: T::Atajo, oracion: Some((i, j)) }))).collect() }
         "deducir" => { let mut v = az.mezcla(d.palabras.iter().filter(limpia).skip(2500).take(6500).filter(|p| p.texto.chars().count() > 5).collect()); v.truncate(10); v.iter().map(|p| it(p, &p.media, T::Palabra)).collect() }
@@ -122,23 +125,27 @@ pub fn objetivo(d: &Diccionario, i: &Item, f: Forma) -> String {
     if f.modo != Modo::Junto { return i.cod.clone(); }
     match i.t { T::Letras | T::Frase | T::Atajo => i.cod.clone(), T::Silaba => unicas(&i.cod), T::Palabra => d.info(&i.w).map_or(i.cod.clone(), |p| d.junta(p).unwrap_or(p.atajo.clone())) }
 }
+/// Una sílaba que pide dos teclas al mismo pulgar se practica en dos golpes, también en Todo junto.
+pub fn forma_de(i: &Item, f: Forma) -> Forma { if f.modo == Modo::Junto && i.t == T::Silaba && !cabe(&i.cod) { Forma::de(Modo::Silabas) } else { f } }
 /// Golpes de un ejercicio: qué teclas van a la vez.
 pub fn en_golpes(d: &Diccionario, i: &Item, f: Forma) -> Vec<String> {
     let m = f.modo;
     let c = objetivo(d, i, f);
     if i.t == T::Letras || m == Modo::Teclas { return c.chars().map(String::from).collect(); }
+    if i.t == T::Silaba { return corta(&unicas(&c)); }
     if m == Modo::Junto || matches!(i.t, T::Atajo | T::Frase) { return vec![c]; }
     if f.silabas > 1 && i.t == T::Palabra { if let Some(p) = d.info(&i.w) { return d.golpes_de(p, f.silabas); } }
     if !d.paquete.espanol() {
         let Some(p) = d.info(&i.w).filter(|_| i.t == T::Palabra) else { return vec![unicas(&c)] };
-        let (mut g, m) = d.partes(p);
+        let (g, m) = d.partes(p);
+        let mut g: Vec<String> = g.iter().flat_map(|x| corta(x)).collect();
         if !m.is_empty() { g.push(m); }
         return g;
     }
     let u = unidades(&i.w);
     let mut g = if c.starts_with(&teclas(&u)) { golpes(&u) } else { golpes(&con_final(&u)) };
     let n: usize = g.iter().map(String::len).sum();
-    if f.silabas > 1 { g = g.chunks(f.silabas as usize).map(|x| unicas(&x.concat())).collect(); }
+    g = g.iter().flat_map(|x| corta(x)).collect();
     if n < c.len() { g.push(c[n..].to_string()); } // el * va al final, en su propio golpe
     g
 }
@@ -147,7 +154,7 @@ pub fn revisar(d: &Diccionario, i: &Item, t: &Tecleo, f: Forma) -> (bool, Option
     let cod = &t.teclas;
     let ord = |s: &str| { let mut v: Vec<char> = unicas(s).chars().collect(); v.sort(); v };
     match i.t {
-        T::Letras => (cod.strip_prefix('Z').is_some_and(|l| letras(l).to_lowercase() == i.w.to_lowercase()), None),
+        T::Letras => (cod.strip_prefix('~').is_some_and(|l| letras(l).to_lowercase() == i.w.to_lowercase()), None),
         T::Silaba => (if f.modo == Modo::Teclas { *cod == i.cod } else { ord(cod) == ord(&i.cod) }, None),
         T::Frase => { let f = cod.contains('[').then(|| d.frase(&cod.replace('[', ""))).flatten().cloned(); (f.as_ref() == Some(&i.w), f) }
         _ => { let r = d.buscar_comun(t, f).map(|x| x.0); let p = d.buscar_modo(t, f).map(|x| x.0); (r.as_ref() == Some(&i.w) || p.as_ref() == Some(&i.w), p) }
@@ -235,9 +242,9 @@ impl Practica {
         let cod = tec.teclas.clone();
         let Some(it) = self.items.get(self.i).cloned() else { return };
         if cod.is_empty() || cod == "H" { return; }
-        if !cod.starts_with('Z') && cod.ends_with("HH") { self.msg = ("Descartado.".into(), true); return; }
+        if !cod.starts_with('~') && cod.ends_with("HH") { self.msg = ("Descartado.".into(), true); return; }
         self.t0.get_or_insert_with(Instant::now);
-        let (ok, salio) = revisar(&self.n.dic, &it, &tec, self.n.forma);
+        let (ok, salio) = revisar(&self.n.dic, &it, &tec, forma_de(&it, self.n.forma));
         if ok {
             if !self.fallo && self.nivel == 0 { self.bien += 1; } else if !self.fallo { self.malas += 1; }
             self.largo += it.w.chars().count() + 1;
@@ -268,20 +275,21 @@ impl Practica {
             } }
             return;
         }
-        let k = if cod == 26 { Some('[') } else { fisica(cod) };
-        let z = self.buf.teclas.starts_with('Z');
-        let junto = self.n.forma.modo == Modo::Junto;
+        let k = match cod { 26 => Some('['), 41 => Some('~'), _ => fisica(cod) };
+        let z = self.buf.teclas.starts_with('~');
+        let junto = self.items.get(self.i).map_or(self.n.forma, |i| forma_de(i, self.n.forma)).modo == Modo::Junto;
         if !baja {
-            if self.en.contains(&cod) { self.en.retain(|&c| c != cod); if self.en.is_empty() && junto && self.buf.teclas != "Z" && !z { let t = std::mem::take(&mut self.buf); self.revisa(t); } }
+            if self.en.contains(&cod) { self.en.retain(|&c| c != cod); if self.en.is_empty() && junto && !z { let t = std::mem::take(&mut self.buf); self.revisa(t); } }
             return;
         }
         match cod {
-            57 => if !junto || self.en.is_empty() { let c = std::mem::take(&mut self.buf); self.revisa(c); },
+            41 if z && self.buf.teclas.len() > 1 => { let c = std::mem::take(&mut self.buf); self.revisa(c); }
+            57 | 27 => if !junto || self.en.is_empty() { let c = std::mem::take(&mut self.buf); self.revisa(c); },
             14 => { self.buf.quita(); }
             28 => if self.fin && self.av.leccion + 1 < self.total() { self.abre(self.av.leccion + 1); },
             _ => if let (Some(k), false) = (k, self.fin) {
                 if z { self.buf.agrega(if shift { k } else { k.to_ascii_lowercase() }, true); }
-                else if !k.is_ascii_digit() || junto || self.buf.teclas.contains('H') { let nuevo = self.en.is_empty() || self.n.forma.modo == Modo::Teclas; self.en.push(cod); self.buf.agrega(k, nuevo); }
+                else if !k.is_ascii_digit() || self.n.forma.modo != Modo::Teclas || !self.buf.vacio() { let nuevo = self.en.is_empty() || self.n.forma.modo == Modo::Teclas; self.en.push(cod); self.buf.agrega(k, nuevo); }
             }
         }
     }
@@ -289,10 +297,10 @@ impl Practica {
 
     fn teclado(&self, ui: &mut Ui, guia: &[char], espacio: bool) {
         let an = ui.available_width().min(900.0);
-        let u = an / 11.4;
-        let al = (u * 0.86).min(64.0);
-        let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), al * 3.0 + 48.0), egui::Sense::hover());
-        let (x0, p) = (r.left() + (r.width() - an) / 2.0, ui.painter());
+        let u = an / 12.8;
+        let al = (u * 0.8).min(55.0); let total = al * 4.0;
+        let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), total + 48.0), egui::Sense::hover());
+        let (x0, p) = (r.left() + (r.width() - an) / 2.0 + 1.4 * u, ui.painter());
         let ink = ui.visuals().strong_text_color();
         for (f, (fila, des)) in FILAS.iter().enumerate() {
             for (i, k) in fila.chars().enumerate() {
@@ -300,21 +308,28 @@ impl Practica {
                 let (mut bg, fg) = color(k);
                 let es = guia.contains(&k);
                 if (!guia.is_empty() || espacio) && !es { bg = bg.gamma_multiply(0.45); }
-                if self.abajo.iter().any(|&c| fisica(c) == Some(k) || (c == 26 && k == '[')) { bg = bg.gamma_multiply(0.7); }
-                p.rect(q, Rounding::same(7.0), bg, if es { Stroke::new(3.5_f32, ink) } else { Stroke::NONE });
+                let baja = self.abajo.iter().any(|&c| fisica(c) == Some(k) || (c == 26 && k == '[') || (c == 41 && k == '~'));
+                if baja { bg = color(k).0.lerp_to_gamma(Color32::WHITE, 0.35); }
+                p.rect(q, Rounding::same(7.0), bg, if es || baja { Stroke::new(3.5_f32, ink) } else { Stroke::NONE });
                 let n = self.n.dic.paquete.etiqueta(k); let t = if n.chars().count() > 3 { u * 0.2 } else { u * 0.29 };
                 p.text(q.center() - vec2(0.0, al * 0.14), Align2::CENTER_CENTER, n, FontId::proportional(t), fg);
                 p.text(q.center() + vec2(0.0, al * 0.22), Align2::CENTER_CENTER, k, FontId::proportional(u * 0.17), fg);
             }
         }
-        let q = Rect::from_min_size(pos2(x0 + u * 2.6, r.top() + al * 3.0), vec2(u * 5.4, 36.0));
+        // Junto a la M: qué color es cada pulgar
+        for (i, (t, c)) in [("pulgar izquierdo", PULGAR_IZQ), ("pulgar derecho", PULGAR_DER)].into_iter().enumerate() {
+            let y = r.top() + total - al * (0.72 - 0.42 * i as f32);
+            p.circle_filled(pos2(x0 + u * 8.05, y), 5.0, c);
+            p.text(pos2(x0 + u * 8.05 + 12.0, y), Align2::LEFT_CENTER, t, FontId::proportional(13.0), ui.visuals().text_color());
+        }
+        let q = Rect::from_min_size(pos2(x0 + u * 2.6, r.top() + total), vec2(u * 5.4, 36.0));
         p.rect(q, Rounding::same(7.0), ui.visuals().widgets.inactive.bg_fill, if espacio { Stroke::new(3.5_f32, ink) } else { Stroke::NONE });
         p.text(q.center(), Align2::CENTER_CENTER, if self.n.forma.modo == Modo::Junto { "suelta las teclas para escribir" } else { "espacio: cerrar palabra" }, FontId::proportional(14.0), ui.visuals().text_color());
     }
     fn leccion(&mut self, ui: &mut Ui) {
         let l = self.lec().clone();
         ui.heading(&l.t);
-        egui::ScrollArea::vertical().id_salt("teoria").max_height((ui.available_height() - 480.0).clamp(130.0, 270.0)).auto_shrink([false, true]).show(ui, |ui| for x in &l.teoria {
+        egui::ScrollArea::vertical().id_salt("teoria").max_height((ui.available_height() - 510.0).clamp(130.0, 270.0)).auto_shrink([false, true]).show(ui, |ui| for x in &l.teoria {
             if let Some(f) = x.strip_prefix("| ") {
                 let c: Vec<&str> = f.split('|').map(str::trim).collect();
                 ui.horizontal(|ui| { ui.allocate_ui_with_layout(vec2(215.0, 30.0), egui::Layout::left_to_right(egui::Align::Center), |ui| { ui.set_min_width(215.0); ui.spacing_mut().item_spacing.x = 4.0; for k in c[0].split(' ') { ficha(ui, "", k, false); } });
@@ -331,7 +346,7 @@ impl Practica {
             if let Some((o, j)) = it.oracion { ui.horizontal_wrapped(|ui| for (n, w) in l.lista[o].split(' ').enumerate() { ui.label(if n == j { RichText::new(w).strong().underline() } else { RichText::new(w).weak() }); }); }
             else { ui.label(RichText::new(format!("{} de {}", self.i + 1, self.items.len())).weak()); }
             ui.label(RichText::new(&it.w).size(40.0).strong());
-            let modo = self.n.forma.modo;
+            let modo = forma_de(&it, self.n.forma).modo;
             let varias = modo == Modo::Silabas && self.n.forma.silabas > 1;
             let gs = en_golpes(&self.n.dic, &it, self.n.forma);
             let c = gs.concat();
@@ -354,6 +369,8 @@ impl Practica {
                         ficha(ui, &s, &separa(&k), va && j == act && modo != Modo::Junto); p += k.chars().count();
                     }
                     if va { match gs.get(act) { Some(g) => guia = g.chars().filter(|&k| !escrito.chars().skip(n).any(|x| x == k)).collect(), None => esp = modo != Modo::Junto || it.t == T::Letras } }
+                    // La misma palabra, de un solo golpe
+                    if it.t == T::Palabra && gs.len() > 1 { if let Some(p) = self.n.dic.info(&it.w) { let a = self.n.dic.junta(p).unwrap_or(p.atajo.clone()); if !a.is_empty() { ui.add_space(24.0); ui.label(RichText::new("En un solo acorde:").weak()); for k in a.chars() { ficha(ui, &self.n.dic.paquete.etiqueta(k), &k.to_string(), false); } } } }
                 } else if self.nivel == 1 { ui.label(RichText::new(format!("Suena {}. {}", suena(&self.n.dic, &it.w), pista(&self.n.dic, &it.w))).size(18.0)); }
             }); });
             ui.label(RichText::new(if self.buf.vacio() { " ".into() } else { format!("Llevas: {}{}", separa(&escrito), if self.teclas_visibles() && !va { "    Para corregir: tecla Borrar" } else { "" }) }).monospace());
@@ -377,7 +394,7 @@ impl Practica {
         let fila = |ui: &mut Ui, t: &str, w: &str, c: &str| { ui.add_space(8.0); ui.label(RichText::new(t).strong()); ui.horizontal_wrapped(|ui| for (s, k) in fichas(d, w, c) { ficha(ui, &s, &separa(&k), false); }); };
         if !d.paquete.auto {
             let v = d.parecidas(&q);
-            if v.is_empty() { ui.label("No está. Deletréala con Z o agrégala como atajo personal en el menú."); }
+            if v.is_empty() { ui.label("No está. Deletréala con ~ o agrégala como atajo personal en el menú."); }
             for p in v { ui.add_space(8.0); ui.label(RichText::new(&p.texto).monospace().size(20.0)); ui.horizontal_wrapped(|ui| { for (s, k) in fichas(d, &p.texto, &p.sonido) { ficha(ui, &s, &separa(&k), false); } if p.atajo != p.sonido { ui.label("   atajo"); for k in p.atajo.chars() { ficha(ui, "", &k.to_string(), false); } } }); }
         } else if q.contains(' ') {
             let f: Vec<_> = d.lista_frases.iter().filter(|x| x.0.starts_with(&q)).take(8).collect();
@@ -392,11 +409,11 @@ impl Practica {
             let sil = self.n.forma.silabas;
             let g = d.golpes_de(p, sil);
             if g.len() > 1 || sil > 1 { ui.add_space(8.0); ui.label(RichText::new(if sil > 1 { format!("Hasta {sil} sílabas por golpe, cada grupo a la vez") } else { "Por sílabas, cada grupo a la vez".into() }).strong()); ui.horizontal_wrapped(|ui| for (i, x) in g.iter().enumerate() { if i > 0 { ui.label("+"); } for k in x.chars() { ficha(ui, &self.n.dic.paquete.etiqueta(k), &k.to_string(), false); } }); }
-            match d.junta(p) { Some(j) if j != p.atajo => { ui.add_space(8.0); ui.label(RichText::new("Todo junto (NKRO)").strong()); ui.horizontal_wrapped(|ui| for k in j.chars() { ficha(ui, &self.n.dic.paquete.etiqueta(k), &k.to_string(), false); }); } Some(_) => {} None => { ui.label("Todo junto (NKRO): usa el atajo, porque sus teclas completas dan otra palabra más usada o son más de 10."); } }
+            match d.junta(p) { Some(j) if j != p.atajo => { ui.add_space(8.0); ui.label(RichText::new("Todo junto (NKRO)").strong()); ui.horizontal_wrapped(|ui| for k in j.chars() { ficha(ui, &self.n.dic.paquete.etiqueta(k), &k.to_string(), false); }); } Some(_) => {} None => { ui.label("Todo junto (NKRO): usa el atajo, porque sus teclas completas dan otra palabra más usada o no caben: es una tecla por pulgar y hasta 4 más por mano."); } }
             if p.media != p.sonido { fila(ui, "Con terminación de una tecla", &p.texto, &p.media); }
             if p.atajo != p.media { fila(ui, "Atajo: sirve en los tres modos", &p.texto, &p.atajo); }
-        } else if !d.paquete.espanol() { ui.label("No está en el diccionario. Deletréala con Z o agrégala en el menú de Esteno."); }
-        else { let c = teclas(&unidades(&q)); ui.label("No está en el diccionario. Por sonido sería:"); fila(ui, "", &q, &c); if let Some(x) = d.buscar(&c, false) { ui.label(format!("Eso escribe \"{}\". Si no es lo que quieres, deletréala con Z.", x.0)); } }
+        } else if !d.paquete.espanol() { ui.label("No está en el diccionario. Deletréala con ~ o agrégala en el menú de Esteno."); }
+        else { let c = teclas(&unidades(&q)); ui.label("No está en el diccionario. Por sonido sería:"); fila(ui, "", &q, &c); if let Some(x) = d.buscar(&c, false) { ui.label(format!("Eso escribe \"{}\". Si no es lo que quieres, deletréala con ~.", x.0)); } }
     }
     fn prueba(&mut self, ui: &mut Ui) {
         ui.heading("Probar teclado");
@@ -421,7 +438,7 @@ impl Practica {
         }
         ui.add_space(8.0);
         ui.label(format!("Teclas presionadas ahora: {}. Máximo detectado: {}.", self.abajo.len(), self.maximo));
-        ui.label(RichText::new("Para buscar el máximo, apoya los diez dedos en el teclado. 3 teclas alcanzan para 1 sílaba por golpe, 5 para 2, 7 para 3, 8 para 4 y 10 para todo junto.").weak());
+        ui.label(RichText::new("Para buscar el máximo, apoya los diez dedos en el teclado. 3 teclas alcanzan para 1 sílaba por golpe, 5 para 2, 6 para 3 o 4, y 10 para todo junto.").weak());
         if ui.button("Empezar otra vez").clicked() { self.pru = vec![None; COMBOS.len()]; self.maximo = 0; }
         ui.add_space(8.0);
         self.teclado(ui, &guia, false);
@@ -429,10 +446,10 @@ impl Practica {
     fn libre(&mut self, ui: &mut Ui) {
         ui.heading("Escribir libre");
         ui.label("Funciona igual que Esteno en los demás programas: atajos, frases, números, H para borrar.");
-        egui::Frame::none().fill(ui.visuals().extreme_bg_color).rounding(8.0).inner_margin(14.0).show(ui, |ui| egui::ScrollArea::vertical().stick_to_bottom(true).max_height((ui.available_height() - 330.0).max(80.0)).min_scrolled_height(80.0).auto_shrink([false, false]).show(ui, |ui| ui.label(RichText::new({ let i = self.pos(0); format!("{}|{}", &self.hoja[..i], &self.hoja[i..]) }).size(22.0))));
+        egui::Frame::none().fill(ui.visuals().extreme_bg_color).rounding(8.0).inner_margin(14.0).show(ui, |ui| egui::ScrollArea::vertical().stick_to_bottom(true).max_height((ui.available_height() - 360.0).max(80.0)).min_scrolled_height(80.0).auto_shrink([false, false]).show(ui, |ui| ui.label(RichText::new({ let i = self.pos(0); format!("{}|{}", &self.hoja[..i], &self.hoja[i..]) }).size(22.0))));
         let pend = self.n.pendiente();
         let t = if pend.is_empty() { " ".to_string() } else {
-            let sale = if let Some(l) = pend.strip_prefix("Z") { Some(l.to_string()) } else if pend.contains('[') { self.n.dic.frase(&pend.replace('[', "")).cloned() } else { self.n.sale() };
+            let sale = if let Some(l) = pend.strip_prefix('~') { Some(l.to_string()) } else if pend.contains('[') { self.n.dic.frase(&pend.replace('[', "")).cloned() } else { self.n.sale() };
             format!("{}   =   {}", separa(&pend), sale.map(|x| x.replace(CURSOR, "")).unwrap_or("sin palabra todavía".into()))
         };
         ui.label(RichText::new(t).size(18.0).strong());

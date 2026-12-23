@@ -30,7 +30,7 @@ raise 	F;	FCN;
 pass	E;	EC;
 while 	FQO	FQCBO
 break	XFL	XFCNL
-continue	SKWGRQ	SMK/WB/GRQBM
+continue	SKWGR	SMK/WB/GRQBM
 lambda 	RYD	RCY/DM
 yield 	RQO'	RQNBO'
 assert 	AJP	M/AMJP
@@ -86,7 +86,7 @@ KeyError	SFJ	SNB/N/FMJ
 **kwargs	SFQJL';	SFQVJL';
 f"▮"	EWJY	EWVJY
 """▮"""	DL	DVL
-import os	VMN;	VM/N;
+import os	N;4	VM/N;
 import sys	A;	AB;
 import json	DTAK	DTCN/AMK
 import re	F	FNB

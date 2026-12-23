@@ -33,7 +33,7 @@ throw new Error(▮)	WDF	WDFVM
 switch (▮) {}	AFQUJ	AFQBUJ
 case 	S;	SCN;
 break	XFL	XFCNL
-continue	SKWGRQ	SMK/WB/GRQBM
+continue	SKWGR	SMK/WB/GRQBM
 typeof 	WI	WCBI
 instanceof 	KAW;	BK/AWMK;
 of 	IY	MIY
@@ -71,7 +71,7 @@ fetch(▮)	EWUJ	EWNUJ
 .classList.	SRA;P	SRC/ARB;P
 JSON.parse(▮)	EJ;	EVJ;
 JSON.stringify(▮)	DTAK	DTCN/AMK
-Object.keys(▮)	SNB;	SNB;
+Object.keys(▮)	SN;2	SNB;
 Object.values(▮)	XQOR;	XQCO/RQBM;
 Object.entries(▮)	KWF;	NK/WFNB;
 Array.isArray(▮)	J	MJ/CN

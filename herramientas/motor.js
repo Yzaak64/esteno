@@ -49,6 +49,24 @@ const conFinal = u => {
 const teclas = u => u.map(c => (DOBLE[c] || c).split('').map(x => TECLA[x]).join('')).join('');
 const unicas = s => [...new Set(s)].join('');
 const conj = s => [...new Set(s)].sort().join('');
+// Un dedo, una tecla: cada pulgar una de las suyas (X C V o B N M) y cada mano hasta cuatro más
+const cabe = s => { const u = [...new Set(s)], n = t => u.filter(c => t.includes(c)).length, i = n('XCV'), d = n('BNM'), z = n('QWERTASDFGZ12345'); return i <= 1 && d <= 1 && z <= 4 && u.length - i - d - z <= 4; };
+// Las consonantes se eligen primero: si la X ocupa el pulgar, se quita la A u O
+const ajusta = (s, m) => { let si = ''; for (const v of [false, true]) for (const c of s) if ('CVBNM'.includes(c) === v && cabe(si + c + m)) si += c; return [...s].filter(c => si.includes(c)).join('') + m; };
+// Dedo natural de cada tecla (0-4 izquierda, 5-9 derecha) y números del más cómodo al menos
+const DEDO = {}; ['QA1', 'WSZ2', 'ED3', 'RFTG45', 'XCV', 'BNM', 'YHUJ67', 'IK8', 'OL9', "P;'0"].forEach((t, i) => { for (const c of t) DEDO[c] = i; });
+// 1 2 3 4 5 = a e i o u, y en espejo 0 9 8 7 6: primero el de la mano con menos teclas y dedo libre
+const pares = (s, v) => { const t = [...s].map(c => DEDO[c]), a = '12345'[v], b = '09876'[v]; const p = n => { const d = DEDO[n]; return (t.includes(d) ? 100 : 0) + t.filter(x => (x < 5) === (d < 5)).length; }; return p(a) < p(b) ? [a, b] : [b, a]; };
+// Vocal fuerte: 0 a 4 = a e i o u, o -1
+function tonica(p) {
+  p = p.toLowerCase(); const ac = [...'áéíóú'].findIndex(c => p.includes(c)); if (ac >= 0) return ac;
+  const w = p.replace(/qu(?=[ei])/g, 'k').replace(/gu(?=[ei])/g, 'g').replace(/ü/g, 'u').replace(/h/g, '').replace(/y(?![aeiou])/g, 'i');
+  const n = [], ab = c => 'aeo'.includes(c);
+  for (let i = 0; i < w.length; i++) { const c = w[i]; if (!'aeiou'.includes(c)) continue; const u = n[n.length - 1];
+    if (u && u.f === i - 1 && !(ab(w[i - 1]) && ab(c))) { u.f = i; if (ab(c) || (!ab(u.v) && !(p.endsWith('y') && i === w.length - 1))) u.v = c; } else n.push({ v: c, f: i }); }
+  if (!n.length) return -1;
+  return 'aeiou'.indexOf(n[n.length - (n.length > 1 && !p.endsWith('y') && /[aeiouns]$/.test(w) ? 2 : 1)].v);
+}
 const normal = s => s.replace(/GG/g, 'GQ').replace(/RR/g, 'RQ').replace(/FF/g, 'FQ');
 
 function construir(lineas) { // [[palabra, corta?]] en orden de uso
@@ -60,7 +78,7 @@ function construir(lineas) { // [[palabra, corta?]] en orden de uso
     info.set(w, { w, u, uf, full: full + m, med: med + m, marca: m, corta });
     for (const k of [full + m, med + m]) if (!seq.has(k)) seq.set(k, w);
     // La palabra completa, toda junta: la gana la más usada
-    for (const k of [med + m, full + m]) if (unicas(k).length <= 10 && !set.has(conj(k))) set.set(conj(k), w);
+    for (const k of [med + m, full + m]) if (cabe(k) && !set.has(conj(k))) set.set(conj(k), w);
     if (corta && !set.has(conj(corta))) set.set(conj(corta), w);
   }
   return { seq, set, info };
@@ -70,9 +88,23 @@ function candidatos(it) {
   const con = keep => unicas(teclas(u.filter((x, i) => !esV(x) || keep.includes(i))));
   const p = voc[0], q = voc[voc.length - 1];
   const b = [...new Set([con([]), con([p]), con([q]), con([p, q]), con(voc)])].filter(Boolean);
-  const largas = b.map(x => x.length > 9 ? x.slice(0, 8) + x.slice(-1) : x);
-  for (const m of ['', 'H', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7', 'H8', 'H9']) for (const x of new Set([...b, ...largas])) c.push(x + m);
-  for (let i = 2; i < 9; i++) for (let j = i + 1; j <= 9; j++) for (const x of largas) c.push(x.slice(0, 7) + 'H' + i + j);
+  for (const m of ['', 'H']) for (const x of b) c.push(ajusta(x, m));
+  const v = tonica(it.w);
+  if (v >= 0) {
+    for (const i of [0, 1]) for (const x of b) c.push(ajusta(x, pares(x, v)[i]));
+    for (const x of b) for (const n of pares(x, v)) c.push(ajusta(x, 'H' + n));
+    // Dos números: la vocal fuerte y otra de sus vocales
+    const otras = [...new Set(it.uf.filter(esV).map(x => 'AEIOU'.indexOf(x)))].filter(z => z !== v);
+    for (const m of ['', 'H']) for (const z of otras) for (const x of b) for (const n of pares(x, v)) for (const k of pares(x + n, z)) { const y = ajusta(x, m + [n, k].sort().join('')); if (y.length > m.length + 2) c.push(y); }
+  }
+  c.reglas = c.length;
+  // Muy pocas palabras llegan aquí: sin una tecla de en medio o con otro número
+  const men = [];
+  for (const x of [...b].reverse()) if (x.length > 2) for (let i = x.length - 1; i > 0; i--) men.push(x.slice(0, i) + x.slice(i + 1));
+  if (v >= 0) for (const m of ['', 'H']) for (const y of men) for (const n of pares(y, v)) c.push(ajusta(y, m + n));
+  for (const y of men) for (const m of ['', 'H']) c.push(ajusta(y, m));
+  for (const x of [...b, ...men]) for (const n of '1234567890') for (const m of ['', 'H']) c.push(ajusta(x, m + n));
+  for (const x of b) for (const n of '1234567890') for (const k of '1234567890') if (k > n) for (const m of ['', 'H']) c.push(ajusta(x, m + n + k));
   return c;
 }
 // Adivina la ortografía más simple de una secuencia que no está en el diccionario
@@ -99,6 +131,6 @@ function buscar(dic, raw, acorde) {
   w = dic.set.get(conj(s)); if (w && dic.info.get(w).corta === unicas(s)) return { w, por: 'atajo' };
   w = adivinar(s); return w ? { w, por: 'deducida' } : null;
 }
-root.Motor = { TECLA, DOBLE, NOMFIN, sonidos, unidades, conFinal, teclas, unicas, conj, normal, construir, candidatos, adivinar, buscar, esV };
+root.Motor = { TECLA, DOBLE, NOMFIN, sonidos, unidades, conFinal, teclas, unicas, conj, cabe, tonica, normal, construir, candidatos, adivinar, buscar, esV };
 if (typeof module !== 'undefined') module.exports = root.Motor;
 })(typeof self !== 'undefined' ? self : globalThis);

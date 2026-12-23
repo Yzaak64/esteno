@@ -90,7 +90,7 @@ La terminación -tion o -sion es U:
 
 ## 6. Atajos y palabras que suenan igual
 
-El atajo quita las vocales y las teclas repetidas, igual que en español. Si dos palabras suenan igual, la más usada va normal y la otra lleva H:
+El atajo quita las vocales y las teclas repetidas, y cabe en un acorde: una tecla por pulgar y hasta cuatro más por mano, igual que en español. Si dos palabras suenan igual, la más usada va normal y la otra lleva H:
 
 | Palabra | Teclas |
 |---|---|
@@ -98,4 +98,6 @@ El atajo quita las vocales y las teclas repetidas, igual que en español. Si dos
 | two | `W B M H` |
 | too | `W B M H 3` |
 
-Los modos, los perfiles, borrar con H, deletrear con Z y las frases con [ funcionan igual que en español.
+Si las vocales y H no alcanzan, el atajo lleva el número de su primera vocal: 1 A, 2 E, 3 I, 4 O, 5 U, o en espejo 0 A, 9 E, 8 I, 7 O, 6 U.
+
+Los modos, los perfiles, borrar con H, los números, pegar con ], escribir tal cual con ~ y las frases con [ funcionan igual que en español.

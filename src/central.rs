@@ -38,10 +38,11 @@ impl Central {
         for a in self.n.evento(0, cod, val, tomado) {
             match a {
                 Accion::Entrar => { if self.n.cfg.distribucion == "auto" { self.n.dist = (self.s.dist)(&self.n.cfg); } let p = config::perfil(); self.avisar(false, &if p == config::PRINCIPAL { format!("Steno activado: {}", self.n.cfg.idioma) } else { format!("Steno activado: {}, perfil {p}", self.n.cfg.idioma) }); }
+                Accion::Pegado(si) => self.avisar(false, if si { "Todo pegado, sin espacios. Presiona ] para volver." } else { "Espacios normales" }),
                 Accion::Salir => self.avisar(false, "Teclado normal"),
                 Accion::Bloqueado => self.avisar(true, "Steno bloqueado. Desbloquéalo en el menú."),
                 Accion::Menu => self.alternar_menu(),
-                Accion::Deletreada(w) => if self.n.cfg.sugerir { let mut s = config::sugerencias(); *s.entry(w).or_insert(0) += 1; let _ = config::guardar_sugerencias(&s); },
+                Accion::Deletreada(w) => if self.n.cfg.sugerir { let mut s = config::sugerencias(&self.n.cfg.idioma); *s.entry(w).or_insert(0) += 1; let _ = config::guardar_sugerencias(&self.n.cfg.idioma, &s); },
                 a => o.push(a),
             }
         }

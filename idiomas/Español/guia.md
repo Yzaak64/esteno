@@ -41,7 +41,7 @@ Inicio de sílaba, mano izquierda:
 | G | `T` | suave: gato, guitarra |
 | B | `X` | también V: vaca |
 
-Vocales, pulgares:
+Vocales. El pulgar izquierdo tiene `X` `C` `V` y el derecho `B` `N` `M`, tres teclas cada uno:
 
 | Sonido | Tecla |
 |---|---|
@@ -120,7 +120,22 @@ Un atajo tiene menos teclas que la palabra completa. Escribe las consonantes, si
 | ventana | B-n-T-N | `X K W G` |
 | amigo | M-G | `Q T` |
 
-Si esas teclas ya dan otra palabra más usada, se busca una forma libre: con la primera vocal, la última, las dos, todas y, al final, el *.
+Si esas teclas ya dan otra palabra más usada, se busca una forma libre: con la primera vocal, la última, las dos, todas o con el *. Si aún choca, lleva el número de su vocal fuerte, la que suena más:
+
+| Vocal fuerte | a | e | i | o | u |
+|---|---|---|---|---|---|
+| Mano izquierda | `1` | `2` | `3` | `4` | `5` |
+| Mano derecha, en espejo | `0` | `9` | `8` | `7` | `6` |
+
+| Palabra | Atajo | Por qué |
+|---|---|---|
+| sé | `A 9` | S y la e fuerte |
+| haya | `R Q 0` | LL y la a fuerte |
+| prensa | `E F K A 9` | P, R, -n, S y la e fuerte |
+
+Usa el número de la mano con menos teclas. El de la otra mano también sirve si no es de otra palabra. Puede ir antes, en medio o después de las letras.
+
+Si con un número todavía choca, lleva dos: la vocal fuerte y otra de sus vocales. "Boza" es `X A H 1 7`: B, S, *, a y o. Son muy pocas palabras.
 
 Estas cuatro tienen las mismas consonantes, K-S:
 
@@ -129,9 +144,17 @@ Estas cuatro tienen las mismas consonantes, K-S:
 | casa | `S A` | es la más usada |
 | cosa | `S V A` | agrega la O |
 | queso | `S N A` | agrega la E |
-| caso | `S C A V` | S C A ya es "casa" completa, así que lleva A y O |
+| caso | `S A 0` | S C A ya es "casa" completa, así que lleva el número de la a fuerte |
 
-Ningún atajo pasa de 10 teclas, una por dedo.
+Todos los atajos se pueden presionar en un solo acorde, con un dedo por tecla:
+
+| Dedo | Teclas a la vez |
+|---|---|
+| pulgar izquierdo | una de X C V |
+| pulgar derecho | una de B N M |
+| los otros cuatro de cada mano | hasta cuatro |
+
+Si a un pulgar le tocan dos teclas, se queda la consonante: "haber" es `X J 9`, sin A.
 
 ## 8. Palabras que suenan igual
 
@@ -153,7 +176,44 @@ Una frase es [ y el primer sonido de cada palabra:
 | muchas gracias | `[ Q T` |
 | por favor | `[ E W` |
 
-Para un nombre o una palabra que no está en el diccionario, presiona Z y escríbela con las letras normales de tu teclado.
+## Escribir tal cual
+
+La tecla ~, a la izquierda del 1, abre y cierra lo que va exactamente como lo tecleas, una tecla tras otra, en los tres modos. No hace falta Shift:
+
+| Quieres | Qué presionas |
+|---|---|
+| un número largo | ~ 1 2 3 4 5 6 7 8 9 0 1 2 ~ |
+| un nombre o una palabra que no está | ~ z o n a ~ escribe "zona", con su Z |
+| un correo, sin espacio al final | ~ el correo ] |
+
+También puedes cerrar con espacio.
+
+Lo que escribes con ~ y no está en el diccionario queda en "Palabras sin acorde", en el menú: palabras, correos o mezclas como ana24. Los números solos no se anotan. Tampoco escribas ahí contraseñas, porque se guardan sin cifrar. Ahí cada una trae unas teclas libres propuestas; puedes cambiarlas, y el menú avisa si ya son de otra palabra. Al guardarla ya se escribe en steno.
+
+## Números
+
+- Un número solo sale como número, aunque no uses ~. Presiona las cifras una tras otra. Con ~ nunca se confunde con una palabra.
+- Un número junto a letras es parte de un atajo, si alguna palabra usa esas teclas. No importa si va antes o después.
+- Si ninguna palabra las usa, queda pegado: `S C A C 2 5` y espacio escribe "casa25".
+- Para "casa 25" o "25 casa", pon un espacio entre los dos.
+
+En un golpe, el número puede verse un instante antes de cambiar por la palabra.
+
+## Escribir pegado
+
+La tecla ] cierra la palabra sin espacio y une lo que sigue:
+
+| Quieres | Qué presionas |
+|---|---|
+| unir dos palabras | la primera, ] y la segunda |
+| todo pegado | ] dos veces; otra vez ] para volver a los espacios |
+
+- Tecla por tecla y por sílabas: presiona ] en lugar del espacio.
+- Todo junto: presiona ] con el golpe o justo después.
+- Enter, Tab y Esc también regresan a los espacios normales.
+- Borrar quita letra por letra. Si quitas el espacio, la palabra que sigue queda unida.
+
+Un correo que usas mucho conviene guardarlo como atajo personal: sale en un golpe, y con ] sale sin espacio.
 
 ## 10. Tres maneras de presionar
 
@@ -165,22 +225,24 @@ Las teclas son siempre las mismas. Solo cambia cuántas presionas a la vez:
 | Por sílabas | S C a la vez, A C a la vez y espacio | que detecte 3 o 4 teclas juntas |
 | Todo junto | S C A a la vez, sin espacio | NKRO, unas 10 teclas juntas |
 
-Por sílabas puedes elegir cuántas van en cada golpe, de 1 a 4. Con 2, "computadora" se escribe en tres golpes en lugar de cinco. Es un máximo: siempre puedes presionar menos.
+Por sílabas puedes elegir cuántas van en cada golpe, de 1 a 4. Con 2, "computadora" se escribe en cuatro golpes en lugar de cinco. Es un máximo: siempre puedes presionar menos.
+
+Una sílaba que pide dos teclas al mismo pulgar va en dos golpes: "ba" es X y luego C; "bien" es X B y luego N K. Pasa en unas 6 de cada 100 sílabas. Para escribir esas palabras de una sola vez, usa su atajo: "bien" es `X K`.
 
 | Sílabas por golpe | Teclas que debe detectar el teclado | Golpes por palabra, en promedio |
 |---|---|---|
-| 1 | 3 | 1.8 |
-| 2 | 5 | 1.25 |
-| 3 | 7 | 1.1 |
-| 4 | 8 | 1.0 |
+| 1 | 3 | 2.0 |
+| 2 | 5 | 1.5 |
+| 3 | 6 | 1.5 |
+| 4 | 6 | 1.5 |
 
-Con esas teclas caben al menos 9 de cada 10 golpes. Mientras más sílabas juntas, más palabras comparten las mismas teclas: gana la más usada y la otra se escribe con golpes más cortos o con su atajo.
+Con esas teclas caben al menos 9 de cada 10 golpes. Pasar de 2 sílabas casi no ahorra, porque los pulgares se ocupan. Mientras más sílabas juntas, más palabras comparten las mismas teclas: gana la más usada y la otra se escribe con golpes más cortos o con su atajo.
 
-Todo junto, la tecla que se repite se presiona una sola vez. Así sale cerca del 91% de lo que se escribe. Si dos palabras tienen las mismas teclas, gana la más usada y la otra se escribe con su atajo:
+Todo junto, la tecla que se repite se presiona una sola vez. Así sale cerca del 66% de lo que se escribe; el resto usa su atajo, que también es un solo acorde. Si dos palabras tienen las mismas teclas, gana la más usada y la otra se escribe con su atajo:
 
 | Palabra | Todo junto |
 |---|---|
-| caso | `S C A V` |
+| todo | `W V '` |
 | cosa | `S V A` |
 
 Por sílabas, el orden dentro de cada golpe casi nunca importa. Si sale otra palabra parecida, como "dio" y "doy", presiona esas teclas una tras otra, en orden. Puedes presionar el espacio mientras sueltas la última sílaba.

@@ -10,7 +10,7 @@ En steno
   espacio         cierra la palabra
   H espacio       borra la última palabra
   HH espacio      descarta la palabra a medias
-  Z letras        deletrear con letras normales
+  ~ texto ~        deletrear con letras normales
   [ iniciales     frase: [ Q T es "muchas gracias"
   Shift           con la primera tecla: Hola. Con el espacio: HOLA
 

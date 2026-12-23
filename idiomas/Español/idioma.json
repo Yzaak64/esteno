@@ -27,7 +27,16 @@
   "U": "-ción",
   "Y": "-ente",
   "H": "*",
-  "Z": "letras",
+  "1": "á",
+  "0": "á",
+  "2": "é",
+  "9": "é",
+  "3": "í",
+  "8": "í",
+  "4": "ó",
+  "7": "ó",
+  "5": "ú",
+  "6": "ú",
   ";": "-s",
   "'": "-do"
  },
@@ -90,9 +99,9 @@
     "Elige arriba cómo presionar: tecla por tecla para empezar.",
     "Los pulgares escriben las vocales, en la fila de abajo.",
     "| C V | A, O | pulgar izquierdo",
-    "| B | I | cualquiera de los dos",
+    "| B | I | pulgar derecho",
     "| N M | E, U | pulgar derecho",
-    "Dos vocales seguidas se escriben tal cual: \"ue\" es M y luego N.",
+    "Dos vocales seguidas se escriben en orden: \"ue\" es M y luego N. Cada pulgar presiona una tecla a la vez.",
     "Cierra siempre con espacio."
    ],
    "lista": [
@@ -322,10 +331,24 @@
    "combos": [],
    "tipo": "atajos",
    "teoria": [
-    "Palabras 121 a 300. Ningún atajo pasa de 10 teclas, así que todos se pueden presionar juntos con un teclado que lo permita."
+    "Palabras 121 a 300. Todos los atajos caben en un solo acorde: una tecla por pulgar y hasta cuatro más por mano."
    ],
    "desde": 120,
    "hasta": 300
+  },
+  {
+   "t": "Atajos con número",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "numeros",
+   "teoria": [
+    "Cuando ni las vocales ni el * alcanzan, el atajo lleva un número: la vocal fuerte, la que suena más.",
+    "Izquierda: 1 a, 2 e, 3 i, 4 o, 5 u. Derecha, en espejo: 0 a, 9 e, 8 i, 7 o, 6 u.",
+    "Usa el de la mano que tenga menos teclas. Si el de la otra mano no es de otra palabra, también sirve.",
+    "| A 9 | sé | S y la e fuerte",
+    "| R Q 0 | haya | LL y la a fuerte",
+    "Puede ir antes o después de las letras."
+   ]
   },
   {
    "t": "Deducir",
@@ -343,18 +366,22 @@
    ]
   },
   {
-   "t": "Deletrear con Z",
+   "t": "Tal cual con ~",
    "nuevas": "",
    "combos": [],
    "tipo": "deletrear",
    "teoria": [
-    "Para nombres o palabras que no están en el diccionario: Z y luego las letras normales de tu teclado. Cierra con espacio.",
+    "La tecla ~, a la izquierda del 1, abre y cierra lo que va tal cual, letra por letra: nombres, correos o números largos. No hace falta Shift.",
+    "| ~ 5 5 1 2 3 4 5 6 7 8 9 0 | 551234567890 |",
+    "También cierras con espacio.",
+    "Si cierras con ] no queda espacio al final. Sirve para correos: ~, el correo y ].",
     "Después de una letra, ' le pone acento o la vuelve Ñ.",
-    "| Z E ' | é |",
-    "| Z N ' | ñ |"
+    "| ~ E ' | é |",
+    "| ~ N ' | ñ |"
    ],
    "lista": [
     "Kevin",
+    "5512345678",
     "wifi",
     "Xbox",
     "hash",
