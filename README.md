@@ -287,3 +287,9 @@ Una donación ayuda a mantener y actualizar el proyecto. ¡Gracias!
   diccionarios Hunspell es_MX, es_ES y en_US. Esos datos conservan su licencia CC BY-SA 4.0.
 - [CMUdict](https://github.com/cmusphinx/cmudict), de Carnegie Mellon University: la pronunciación del inglés. Copyright (C) 1993-2015
   Carnegie Mellon University, licencia BSD de 2 cláusulas.
+
+## Licencia y contacto
+
+El código se distribuye con la licencia [GPL-3.0](LICENSE). Las listas de palabras conservan las suyas, indicadas arriba.
+
+Contacto: daniel32472487@gmail.com
