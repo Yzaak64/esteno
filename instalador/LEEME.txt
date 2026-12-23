@@ -1,0 +1,33 @@
+ESTENO 0.5
+
+Instalar:      ./instalar.sh      (sin sudo; te pedirá la contraseña)
+Desinstalar:   ./desinstalar.sh
+
+Meta+Ctrl+Alt     entrar y salir del steno
+Meta+Ctrl+Shift   abrir o cerrar el menú
+
+En steno
+  espacio         cierra la palabra
+  H espacio       borra la última palabra
+  HH espacio      descarta la palabra a medias
+  Z letras        deletrear con letras normales
+  [ iniciales     frase: [ Q T es "muchas gracias"
+  Shift           con la primera tecla: Hola. Con el espacio: HOLA
+
+Cómo funciona el sistema:  COMO-FUNCIONA.md, o el botón del mismo nombre en el menú
+Practicar:                 menú de Esteno, botón "Practicar"
+Si algo falla:             ~/.local/bin/esteno diagnostico
+Si el teclado se atora:    desconéctalo y conéctalo, o cierra Esteno desde otra
+                           computadora o consola con: pkill esteno
+Hyprland, Sway y similares: agrega "esteno" a los programas de inicio.
+
+Archivos
+  ~/.config/esteno/perfiles/NOMBRE/   cada perfil; "Principal" usa ~/.config/esteno
+  ~/.config/esteno/mis_atajos.csv     un atajo por línea: texto | TECLAS
+  ~/.config/esteno/mis_palabras.csv   una palabra por línea (o palabra,TECLAS)
+  ~/.config/esteno/mis_frases.csv     una frase por línea (o frase | TECLAS)
+  ~/.local/share/esteno/idiomas/      cada idioma: NOMBRE.csv con palabra,ATAJO,TECLAS
+Después de editarlos: esteno recargar
+
+Código fuente en la carpeta "fuente" (cargo build --release).
+Palabras: wordfreq (datos CC BY-SA 4.0), revisadas con los diccionarios Hunspell es_MX y es_ES.
