@@ -51,6 +51,16 @@ impl Dist {
         let min = c.to_lowercase().next().unwrap_or(c);
         if let Some(t) = letra(min) { return Some(vec![g(t, may, false)]); }
         if let Some(x) = self.simbolos().iter().find(|x| x.0 == c) { return Some(vec![g(x.1, x.2, false)]); }
+        // Esperanto: acento muerto y letra. Si la distribución no lo tiene, la x de siempre: cx, sx, ux
+        if let Some(i) = "ĉĝĥĵŝŭ".chars().position(|x| x == min) {
+            let l = g(letra("cghjsu".chars().nth(i)?)?, may, false);
+            let muerta = match (self, i == 5) {
+                (Dist::UsAltgr, false) => g(7, false, true), (Dist::UsIntl, false) => g(7, true, false), (Dist::UsAltgr | Dist::UsIntl, true) => g(10, true, true),
+                (Dist::Latam, false) => g(40, false, true), (Dist::Es, false) => g(26, true, false), (Dist::Es, true) => g(43, true, true),
+                _ => return Some(vec![l, g(45, false, false)]),
+            };
+            return Some(vec![muerta, l]);
+        }
         let base = match min { 'á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'ü', 'ñ' => 'n', _ => '\0' };
         match self {
             Dist::UsAltgr | Dist::UsIntl => Some(vec![match (min, self) {

@@ -1,0 +1,1648 @@
+{
+ "reglas": "tabla",
+ "nota": "Esperanto: se escribe como suena. Las terminaciones -o, -a, -as y -j tienen su propia tecla.",
+ "etiquetas": {
+  "E": "P",
+  "W": "T",
+  "S": "K",
+  "A": "S",
+  "D": "D",
+  "F": "R",
+  "R": "L",
+  "T": "G",
+  "G": "N",
+  "Q": "M",
+  "X": "E",
+  "C": "A",
+  "V": "O",
+  "B": "I",
+  "N": "E",
+  "M": "U",
+  "J": "-r",
+  "K": "-n",
+  ";": "-s",
+  "L": "-k",
+  "O": "-l",
+  "P": "-t",
+  "H": "*",
+  "U": "-o",
+  "Y": "-a",
+  "I": "-as",
+  "'": "-j",
+  "1": "a",
+  "2": "e",
+  "3": "i",
+  "4": "o",
+  "5": "u",
+  "6": "u",
+  "7": "o",
+  "8": "i",
+  "9": "e",
+  "0": "a"
+ },
+ "dobles": [
+  [
+   "B",
+   "ES"
+  ],
+  [
+   "F",
+   "EW"
+  ],
+  [
+   "V",
+   "EQ"
+  ],
+  [
+   "Ĉ",
+   "WA"
+  ],
+  [
+   "C",
+   "WS"
+  ],
+  [
+   "Ĝ",
+   "DT"
+  ],
+  [
+   "J",
+   "RQ"
+  ],
+  [
+   "Ŝ",
+   "AD"
+  ],
+  [
+   "Z",
+   "AT"
+  ],
+  [
+   "H",
+   "SD"
+  ],
+  [
+   "Ĥ",
+   "AS"
+  ],
+  [
+   "Ĵ",
+   "ADT"
+  ],
+  [
+   "Ŭ",
+   "FQ"
+  ],
+  [
+   "-b",
+   "PLO"
+  ],
+  [
+   "-p",
+   "PL"
+  ],
+  [
+   "-d",
+   "PO"
+  ],
+  [
+   "-g",
+   "LO"
+  ],
+  [
+   "-z",
+   ";O"
+  ],
+  [
+   "-m",
+   "KO"
+  ],
+  [
+   "-v",
+   "J;O"
+  ],
+  [
+   "-f",
+   "J;"
+  ],
+  [
+   "-ĝ",
+   "P;O"
+  ],
+  [
+   "-ĉ",
+   "P;L"
+  ],
+  [
+   "-c",
+   "P;"
+  ],
+  [
+   "-ĵ",
+   ";LO"
+  ],
+  [
+   "-ŝ",
+   ";L"
+  ],
+  [
+   "-h",
+   "JL"
+  ],
+  [
+   "-ojn",
+   "U'K"
+  ],
+  [
+   "-oj",
+   "U'"
+  ],
+  [
+   "-ajn",
+   "Y'K"
+  ],
+  [
+   "-aj",
+   "Y'"
+  ],
+  [
+   "-us",
+   "IU'"
+  ],
+  [
+   "-uj",
+   "IY'"
+  ],
+  [
+   "-is",
+   "I'"
+  ],
+  [
+   "-os",
+   "IU"
+  ],
+  [
+   "-u",
+   "IY"
+  ],
+  [
+   "-e",
+   "UY"
+  ]
+ ],
+ "grafias": [
+  [
+   "a",
+   "C"
+  ],
+  [
+   "e",
+   "N"
+  ],
+  [
+   "i",
+   "B"
+  ],
+  [
+   "o",
+   "V"
+  ],
+  [
+   "u",
+   "M"
+  ],
+  [
+   "p",
+   "E",
+   "PL"
+  ],
+  [
+   "t",
+   "W",
+   "P"
+  ],
+  [
+   "k",
+   "S",
+   "L"
+  ],
+  [
+   "s",
+   "A",
+   ";"
+  ],
+  [
+   "d",
+   "D",
+   "PO"
+  ],
+  [
+   "r",
+   "F",
+   "J"
+  ],
+  [
+   "l",
+   "R",
+   "O"
+  ],
+  [
+   "g",
+   "T",
+   "LO"
+  ],
+  [
+   "n",
+   "G",
+   "K"
+  ],
+  [
+   "m",
+   "Q",
+   "KO"
+  ],
+  [
+   "b",
+   "ES",
+   "PLO"
+  ],
+  [
+   "f",
+   "EW",
+   "J;"
+  ],
+  [
+   "v",
+   "EQ",
+   "J;O"
+  ],
+  [
+   "ĉ",
+   "WA",
+   "P;L"
+  ],
+  [
+   "c",
+   "WS",
+   "P;"
+  ],
+  [
+   "ĝ",
+   "DT",
+   "P;O"
+  ],
+  [
+   "j",
+   "RQ",
+   "B"
+  ],
+  [
+   "ŝ",
+   "AD",
+   ";L"
+  ],
+  [
+   "z",
+   "AT",
+   ";O"
+  ],
+  [
+   "h",
+   "SD",
+   "JL"
+  ],
+  [
+   "ĥ",
+   "AS",
+   "JL"
+  ],
+  [
+   "ĵ",
+   "ADT",
+   ";LO"
+  ],
+  [
+   "ŭ",
+   "FQ",
+   "M"
+  ]
+ ],
+ "terminaciones": [
+  "U",
+  "Y",
+  "I"
+ ],
+ "finales": [
+  [
+   "ojn",
+   "U'K"
+  ],
+  [
+   "ajn",
+   "Y'K"
+  ],
+  [
+   "ujn",
+   "IY'K"
+  ],
+  [
+   "oj",
+   "U'"
+  ],
+  [
+   "aj",
+   "Y'"
+  ],
+  [
+   "uj",
+   "IY'"
+  ],
+  [
+   "on",
+   "UK"
+  ],
+  [
+   "an",
+   "YK"
+  ],
+  [
+   "en",
+   "UYK"
+  ],
+  [
+   "un",
+   "IYK"
+  ],
+  [
+   "as",
+   "I"
+  ],
+  [
+   "is",
+   "I'"
+  ],
+  [
+   "os",
+   "IU"
+  ],
+  [
+   "us",
+   "IU'"
+  ],
+  [
+   "o",
+   "U"
+  ],
+  [
+   "a",
+   "Y"
+  ],
+  [
+   "e",
+   "UY"
+  ],
+  [
+   "i",
+   "'"
+  ],
+  [
+   "u",
+   "IY"
+  ]
+ ],
+ "veto": [
+  "mort",
+  "mortig",
+  "kristn",
+  "merd",
+  "fek",
+  "putin",
+  "diabl",
+  "murd",
+  "seks"
+ ],
+ "significados": {
+  "la": "el, la, los, las",
+  "mi": "yo",
+  "vi": "tú, usted, ustedes",
+  "li": "él",
+  "ŝi": "ella",
+  "ĝi": "eso, ello",
+  "ni": "nosotros",
+  "ili": "ellos, ellas",
+  "oni": "uno, la gente",
+  "si": "sí mismo",
+  "min": "me, a mí",
+  "vin": "te, a ti",
+  "lin": "lo, a él",
+  "ŝin": "la, a ella",
+  "ĝin": "lo (cosa)",
+  "nin": "nos",
+  "ilin": "los, las",
+  "mia": "mi, mío",
+  "via": "tu, su",
+  "lia": "su (de él)",
+  "ŝia": "su (de ella)",
+  "nia": "nuestro",
+  "ilia": "su (de ellos)",
+  "sia": "su propio",
+  "ĝia": "su (de eso)",
+  "kaj": "y",
+  "aŭ": "o",
+  "sed": "pero",
+  "ne": "no",
+  "jes": "sí",
+  "ke": "que",
+  "se": "si",
+  "ĉar": "porque",
+  "do": "entonces, pues",
+  "ja": "en efecto",
+  "jen": "he aquí",
+  "nek": "ni",
+  "tamen": "sin embargo",
+  "kvankam": "aunque",
+  "ĉu": "¿acaso...? (pregunta de sí o no)",
+  "en": "en",
+  "al": "a, hacia",
+  "de": "de",
+  "da": "de (cantidad)",
+  "el": "de, desde dentro de",
+  "kun": "con",
+  "sen": "sin",
+  "por": "para",
+  "per": "por medio de",
+  "pri": "sobre, acerca de",
+  "pro": "a causa de",
+  "sur": "encima de",
+  "sub": "debajo de",
+  "super": "por encima de",
+  "inter": "entre",
+  "antaŭ": "antes de, delante de",
+  "post": "después de",
+  "ĝis": "hasta",
+  "dum": "durante",
+  "tra": "a través de",
+  "trans": "al otro lado de",
+  "ĉe": "junto a, en casa de",
+  "kontraŭ": "contra",
+  "laŭ": "según",
+  "ĉirkaŭ": "alrededor de",
+  "ekster": "fuera de",
+  "krom": "además de, excepto",
+  "anstataŭ": "en lugar de",
+  "apud": "al lado de",
+  "preter": "más allá de",
+  "malgraŭ": "a pesar de",
+  "je": "preposición sin significado fijo",
+  "kio": "qué",
+  "kiu": "quién, cuál",
+  "kia": "qué clase de",
+  "kie": "dónde",
+  "kien": "adónde",
+  "kiam": "cuándo",
+  "kial": "por qué",
+  "kiel": "cómo",
+  "kiom": "cuánto",
+  "kies": "de quién",
+  "tio": "eso",
+  "tiu": "ese, esa",
+  "tia": "tal, de esa clase",
+  "tie": "ahí",
+  "tiam": "entonces",
+  "tial": "por eso",
+  "tiel": "así",
+  "tiom": "tanto",
+  "ties": "de ese",
+  "io": "algo",
+  "iu": "alguien",
+  "ia": "de alguna clase",
+  "ie": "en alguna parte",
+  "iam": "alguna vez",
+  "ial": "por alguna razón",
+  "iel": "de algún modo",
+  "iom": "un poco",
+  "ĉio": "todo",
+  "ĉiu": "cada uno",
+  "ĉia": "de toda clase",
+  "ĉie": "en todas partes",
+  "ĉiam": "siempre",
+  "ĉiel": "de todas formas",
+  "nenio": "nada",
+  "neniu": "nadie",
+  "nenie": "en ninguna parte",
+  "neniam": "nunca",
+  "neniel": "de ningún modo",
+  "ĉi": "aquí, cercano (tiu ĉi = este)",
+  "nun": "ahora",
+  "jam": "ya",
+  "ankoraŭ": "todavía",
+  "hodiaŭ": "hoy",
+  "hieraŭ": "ayer",
+  "morgaŭ": "mañana (día)",
+  "baldaŭ": "pronto",
+  "ĵus": "recién",
+  "tuj": "enseguida",
+  "tre": "muy",
+  "tro": "demasiado",
+  "pli": "más",
+  "plej": "el más",
+  "plu": "más, en adelante",
+  "malpli": "menos",
+  "nur": "solo, solamente",
+  "ankaŭ": "también",
+  "eĉ": "incluso",
+  "preskaŭ": "casi",
+  "almenaŭ": "al menos",
+  "apenaŭ": "apenas",
+  "eble": "quizá",
+  "certe": "ciertamente",
+  "vere": "de verdad",
+  "bone": "bien",
+  "for": "lejos, fuera",
+  "kune": "juntos",
+  "denove": "de nuevo",
+  "ofte": "a menudo",
+  "multe": "mucho",
+  "kvazaŭ": "como si",
+  "ajn": "cualquiera que sea",
+  "ho": "oh",
+  "adiaŭ": "adiós",
+  "unu": "uno",
+  "du": "dos",
+  "tri": "tres",
+  "kvar": "cuatro",
+  "kvin": "cinco",
+  "ses": "seis",
+  "sep": "siete",
+  "ok": "ocho",
+  "naŭ": "nueve",
+  "dek": "diez",
+  "cent": "cien",
+  "mil": "mil",
+  "nul": "cero",
+  "esti": "ser, estar",
+  "havi": "tener",
+  "povi": "poder",
+  "devi": "deber",
+  "voli": "querer",
+  "fari": "hacer",
+  "diri": "decir",
+  "vidi": "ver",
+  "scii": "saber",
+  "veni": "venir",
+  "iri": "ir",
+  "doni": "dar",
+  "preni": "tomar",
+  "paroli": "hablar",
+  "pensi": "pensar",
+  "kredi": "creer",
+  "trovi": "encontrar",
+  "serĉi": "buscar",
+  "ami": "amar",
+  "ŝati": "gustar",
+  "labori": "trabajar",
+  "vivi": "vivir",
+  "morti": "morir",
+  "manĝi": "comer",
+  "trinki": "beber",
+  "dormi": "dormir",
+  "skribi": "escribir",
+  "legi": "leer",
+  "lerni": "aprender",
+  "instrui": "enseñar",
+  "kompreni": "comprender",
+  "aŭdi": "oír",
+  "aŭskulti": "escuchar",
+  "respondi": "responder",
+  "demandi": "preguntar",
+  "peti": "pedir",
+  "helpi": "ayudar",
+  "ludi": "jugar",
+  "kanti": "cantar",
+  "danci": "bailar",
+  "kuri": "correr",
+  "marŝi": "marchar",
+  "resti": "quedarse",
+  "loĝi": "habitar, vivir en",
+  "atendi": "esperar (a alguien)",
+  "esperi": "tener esperanza",
+  "komenci": "empezar",
+  "fini": "terminar",
+  "malfermi": "abrir",
+  "fermi": "cerrar",
+  "aĉeti": "comprar",
+  "vendi": "vender",
+  "pagi": "pagar",
+  "porti": "llevar",
+  "meti": "poner",
+  "lasi": "dejar",
+  "teni": "sostener",
+  "sendi": "enviar",
+  "ricevi": "recibir",
+  "perdi": "perder",
+  "gajni": "ganar",
+  "uzi": "usar",
+  "montri": "mostrar",
+  "rigardi": "mirar",
+  "ridi": "reír",
+  "plori": "llorar",
+  "voki": "llamar",
+  "nomi": "nombrar",
+  "koni": "conocer",
+  "memori": "recordar",
+  "forgesi": "olvidar",
+  "timi": "temer",
+  "bezoni": "necesitar",
+  "provi": "intentar",
+  "okazi": "suceder",
+  "ŝajni": "parecer",
+  "danki": "agradecer",
+  "pardoni": "perdonar",
+  "saluti": "saludar",
+  "sidi": "estar sentado",
+  "stari": "estar de pie",
+  "kuŝi": "estar acostado",
+  "veturi": "viajar en vehículo",
+  "vojaĝi": "viajar",
+  "reveni": "regresar",
+  "eniri": "entrar",
+  "foriri": "irse",
+  "eliri": "salir",
+  "batali": "luchar",
+  "mortigi": "matar",
+  "savi": "salvar",
+  "kreski": "crecer",
+  "naskiĝi": "nacer",
+  "ŝanĝi": "cambiar",
+  "permesi": "permitir",
+  "decidi": "decidir",
+  "elekti": "elegir",
+  "proponi": "proponer",
+  "klarigi": "explicar",
+  "rakonti": "contar, narrar",
+  "farti": "estar (de salud)",
+  "fariĝi": "volverse",
+  "kapabli": "ser capaz",
+  "homo": "ser humano, persona",
+  "viro": "hombre",
+  "virino": "mujer",
+  "infano": "niño",
+  "knabo": "muchacho",
+  "knabino": "muchacha",
+  "patro": "padre",
+  "patrino": "madre",
+  "filo": "hijo",
+  "filino": "hija",
+  "frato": "hermano",
+  "fratino": "hermana",
+  "edzo": "esposo",
+  "edzino": "esposa",
+  "amiko": "amigo",
+  "amikino": "amiga",
+  "familio": "familia",
+  "sinjoro": "señor",
+  "sinjorino": "señora",
+  "reĝo": "rey",
+  "dio": "dios",
+  "instruisto": "maestro",
+  "lernanto": "alumno",
+  "laboristo": "trabajador",
+  "kuracisto": "médico",
+  "popolo": "pueblo",
+  "nomo": "nombre",
+  "domo": "casa",
+  "hejmo": "hogar",
+  "ĉambro": "habitación",
+  "pordo": "puerta",
+  "fenestro": "ventana",
+  "tablo": "mesa",
+  "seĝo": "silla",
+  "lito": "cama",
+  "libro": "libro",
+  "lingvo": "idioma",
+  "vorto": "palabra",
+  "letero": "carta",
+  "litero": "letra",
+  "papero": "papel",
+  "lernejo": "escuela",
+  "urbo": "ciudad",
+  "lando": "país",
+  "mondo": "mundo",
+  "tero": "tierra",
+  "ĉielo": "cielo",
+  "suno": "sol",
+  "luno": "luna",
+  "stelo": "estrella",
+  "maro": "mar",
+  "akvo": "agua",
+  "rivero": "río",
+  "monto": "montaña",
+  "arbo": "árbol",
+  "floro": "flor",
+  "besto": "animal",
+  "hundo": "perro",
+  "kato": "gato",
+  "birdo": "pájaro",
+  "fiŝo": "pez",
+  "ĉevalo": "caballo",
+  "pano": "pan",
+  "viando": "carne",
+  "lakto": "leche",
+  "kafo": "café",
+  "teo": "té",
+  "vino": "vino",
+  "frukto": "fruta",
+  "pomo": "manzana",
+  "manĝaĵo": "comida",
+  "tago": "día",
+  "nokto": "noche",
+  "mateno": "mañana",
+  "vespero": "tarde, noche temprana",
+  "horo": "hora",
+  "minuto": "minuto",
+  "semajno": "semana",
+  "monato": "mes",
+  "jaro": "año",
+  "tempo": "tiempo",
+  "fojo": "vez",
+  "vivo": "vida",
+  "morto": "muerte",
+  "amo": "amor",
+  "ĝojo": "alegría",
+  "espero": "esperanza",
+  "timo": "miedo",
+  "paco": "paz",
+  "milito": "guerra",
+  "vero": "verdad",
+  "laboro": "trabajo",
+  "mono": "dinero",
+  "ideo": "idea",
+  "afero": "asunto, cosa",
+  "objekto": "objeto",
+  "parto": "parte",
+  "loko": "lugar",
+  "vojo": "camino",
+  "strato": "calle",
+  "aŭto": "auto",
+  "mano": "mano",
+  "kapo": "cabeza",
+  "okulo": "ojo",
+  "orelo": "oreja",
+  "buŝo": "boca",
+  "koro": "corazón",
+  "korpo": "cuerpo",
+  "piedo": "pie",
+  "brako": "brazo",
+  "voĉo": "voz",
+  "demando": "pregunta",
+  "respondo": "respuesta",
+  "problemo": "problema",
+  "helpo": "ayuda",
+  "danko": "gracias",
+  "kanto": "canto, canción",
+  "muziko": "música",
+  "koloro": "color",
+  "numero": "número",
+  "leciono": "lección",
+  "esperanto": "esperanto",
+  "teksto": "texto",
+  "klavaro": "teclado",
+  "klavo": "tecla",
+  "komputilo": "computadora",
+  "programo": "programa",
+  "novaĵo": "noticia",
+  "historio": "historia",
+  "fino": "fin",
+  "komenco": "comienzo",
+  "kaŭzo": "causa",
+  "maniero": "manera",
+  "speco": "especie, tipo",
+  "grupo": "grupo",
+  "ŝtato": "estado",
+  "leĝo": "ley",
+  "rajto": "derecho",
+  "ŝipo": "barco",
+  "fajro": "fuego",
+  "aero": "aire",
+  "vento": "viento",
+  "pluvo": "lluvia",
+  "neĝo": "nieve",
+  "ĝardeno": "jardín",
+  "saluton": "hola",
+  "dankon": "gracias",
+  "bonvolu": "por favor",
+  "pardonon": "perdón",
+  "bona": "bueno",
+  "malbona": "malo",
+  "granda": "grande",
+  "malgranda": "pequeño",
+  "nova": "nuevo",
+  "malnova": "viejo (cosa)",
+  "juna": "joven",
+  "maljuna": "viejo (persona)",
+  "bela": "bello",
+  "alta": "alto",
+  "malalta": "bajo",
+  "longa": "largo",
+  "mallonga": "corto",
+  "varma": "caliente",
+  "malvarma": "frío",
+  "forta": "fuerte",
+  "malforta": "débil",
+  "rapida": "rápido",
+  "malrapida": "lento",
+  "facila": "fácil",
+  "malfacila": "difícil",
+  "simpla": "simple",
+  "vera": "verdadero",
+  "certa": "cierto, seguro",
+  "libera": "libre",
+  "sana": "sano",
+  "malsana": "enfermo",
+  "riĉa": "rico",
+  "malriĉa": "pobre",
+  "feliĉa": "feliz",
+  "malfeliĉa": "infeliz",
+  "ĝoja": "alegre",
+  "malĝoja": "triste",
+  "laca": "cansado",
+  "preta": "listo",
+  "plena": "lleno",
+  "malplena": "vacío",
+  "pura": "limpio, puro",
+  "malpura": "sucio",
+  "blanka": "blanco",
+  "nigra": "negro",
+  "ruĝa": "rojo",
+  "verda": "verde",
+  "blua": "azul",
+  "flava": "amarillo",
+  "bruna": "marrón",
+  "griza": "gris",
+  "alia": "otro",
+  "sama": "mismo",
+  "tuta": "entero, todo",
+  "multa": "mucho",
+  "kelka": "alguno",
+  "unua": "primero",
+  "dua": "segundo",
+  "tria": "tercero",
+  "lasta": "último",
+  "propra": "propio",
+  "grava": "importante",
+  "utila": "útil",
+  "necesa": "necesario",
+  "ebla": "posible",
+  "interesa": "interesante",
+  "diversa": "diverso",
+  "proksima": "cercano",
+  "malproksima": "lejano",
+  "dekstra": "derecho",
+  "maldekstra": "izquierdo",
+  "hela": "claro",
+  "malhela": "oscuro",
+  "dolĉa": "dulce",
+  "kara": "querido, caro",
+  "saĝa": "sabio",
+  "stulta": "tonto",
+  "profunda": "profundo",
+  "larĝa": "ancho",
+  "vasta": "vasto",
+  "peza": "pesado",
+  "malpeza": "ligero",
+  "kuraĝa": "valiente",
+  "trankvila": "tranquilo",
+  "rapide": "rápidamente",
+  "malbone": "mal",
+  "facile": "fácilmente",
+  "ol": "que (al comparar: pli ol = más que)",
+  "mem": "mismo, en persona (mi mem = yo mismo)",
+  "poste": "después",
+  "sola": "solo",
+  "rajti": "tener derecho",
+  "ekzisti": "existir",
+  "gravi": "importar",
+  "opinii": "opinar",
+  "necesi": "ser necesario",
+  "senti": "sentir",
+  "sankta": "santo",
+  "ekde": "desde",
+  "atenti": "prestar atención",
+  "kompreneble": "por supuesto",
+  "ĉesi": "cesar, dejar de",
+  "bonege": "excelente",
+  "deziri": "desear",
+  "halti": "detenerse",
+  "bedaŭri": "lamentar",
+  "aspekti": "tener aspecto de",
+  "ordo": "orden",
+  "sufiĉe": "bastante",
+  "sufiĉi": "bastar",
+  "bonvole": "por favor",
+  "hejme": "en casa",
+  "hejmen": "hacia casa",
+  "zorgi": "cuidar",
+  "certi": "estar seguro",
+  "iomete": "un poquito",
+  "signifi": "significar",
+  "verŝajne": "probablemente",
+  "animo": "alma",
+  "finfine": "por fin",
+  "alveni": "llegar",
+  "sango": "sangre",
+  "manki": "faltar",
+  "nepre": "sin falta",
+  "ambaŭ": "ambos",
+  "sidiĝi": "sentarse",
+  "momento": "momento",
+  "fakte": "de hecho",
+  "arbaro": "bosque",
+  "alporti": "traer",
+  "pravi": "tener razón",
+  "estro": "jefe",
+  "nomiĝi": "llamarse",
+  "sukcesi": "lograr, tener éxito",
+  "silenti": "callar",
+  "avino": "abuela",
+  "avo": "abuelo",
+  "dudek": "veinte",
+  "lumo": "luz",
+  "fali": "caer",
+  "eta": "diminuto",
+  "gepatroj": "padres (padre y madre)",
+  "vizaĝo": "cara",
+  "forlasi": "abandonar",
+  "frue": "temprano",
+  "malfrue": "tarde",
+  "funkcii": "funcionar",
+  "prefere": "preferiblemente",
+  "onklo": "tío",
+  "onklino": "tía",
+  "aperi": "aparecer",
+  "foje": "a veces",
+  "mi ne scias": "no sé",
+  "mi ne komprenas": "no entiendo",
+  "mi volas lerni": "quiero aprender",
+  "mi amas vin": "te amo",
+  "mi havas demandon": "tengo una pregunta",
+  "kiel vi fartas": "¿cómo estás?",
+  "kio estas tio": "¿qué es eso?",
+  "kiu vi estas": "¿quién eres?",
+  "kie vi loĝas": "¿dónde vives?",
+  "kiom da": "cuánto, cuántos",
+  "kio okazis": "¿qué pasó?",
+  "bonan tagon": "buenos días, buenas tardes",
+  "bonan matenon": "buenos días",
+  "bonan vesperon": "buenas tardes",
+  "bonan nokton": "buenas noches",
+  "ĝis la revido": "hasta la vista",
+  "ĝis morgaŭ": "hasta mañana",
+  "dankon al vi": "gracias a ti",
+  "multan dankon": "muchas gracias",
+  "ne dankinde": "de nada",
+  "mi petas": "por favor",
+  "kompreneble jes": "claro que sí",
+  "tiu ĉi": "este, esta",
+  "tio ĉi": "esto",
+  "de tempo al tempo": "de vez en cuando",
+  "unu el la": "uno de los",
+  "ĉi tie": "aquí",
+  "kaj tiel plu": "etcétera",
+  "ĉu vi parolas esperanton": "¿hablas esperanto?",
+  "mi parolas iomete": "hablo un poquito",
+  "bonvolu helpi min": "ayúdame, por favor",
+  "en la mondo": "en el mundo",
+  "pli kaj pli": "más y más",
+  "se vi volas": "si quieres",
+  "mi pensas ke": "pienso que",
+  "mi devas iri": "tengo que irme",
+  "ne gravas": "no importa",
+  "feliĉan novan jaron": "feliz año nuevo"
+ },
+ "lecciones": [
+  {
+   "t": "Vocales",
+   "nuevas": "CVBNM",
+   "combos": [],
+   "tipo": "silabas",
+   "teoria": [
+    "El esperanto tiene las mismas cinco vocales que el español, y suenan igual.",
+    "| C | A | pulgar izquierdo",
+    "| V | O | pulgar izquierdo",
+    "| X | E | pulgar izquierdo",
+    "| B | I | pulgar derecho",
+    "| N | E | la misma E, pulgar derecho",
+    "| M | U | pulgar derecho",
+    "Cada letra tiene un solo sonido. Si sabes escribir una palabra, sabes decirla."
+   ],
+   "lista": [
+    "a=C",
+    "o=V",
+    "i=B",
+    "e=N",
+    "u=M"
+   ]
+  },
+  {
+   "t": "S, K, D, T",
+   "nuevas": "ASDW",
+   "combos": [],
+   "tipo": "silabas",
+   "teoria": [
+    "Las consonantes de inicio están donde en español:",
+    "| A | S | siempre S",
+    "| S | K | el esperanto usa K, nunca QU",
+    "| D | D |",
+    "| W | T |"
+   ],
+   "lista": [
+    "sa=AC",
+    "ko=SV",
+    "di=DB",
+    "te=WN",
+    "su=AM",
+    "ka=SC",
+    "to=WV",
+    "de=DN"
+   ]
+  },
+  {
+   "t": "P, R, L, N, M, G, B",
+   "nuevas": "EFRGQT",
+   "combos": [
+    "ES"
+   ],
+   "tipo": "silabas",
+   "teoria": [
+    "También como en español:",
+    "| E | P |",
+    "| F | R |",
+    "| R | L |",
+    "| G | N |",
+    "| Q | M |",
+    "| T | G | siempre suave: \"ge\" suena gue",
+    "| E S | B | P + K"
+   ],
+   "lista": [
+    "pa=EC",
+    "ro=FV",
+    "li=RB",
+    "ne=GN",
+    "mu=QM",
+    "ge=TN",
+    "ba=ESC",
+    "bru=ESFM",
+    "pli=ERB",
+    "gra=TFC"
+   ]
+  },
+  {
+   "t": "F, V, H, J, Z",
+   "nuevas": "",
+   "combos": [
+    "EW",
+    "EQ",
+    "SD",
+    "RQ",
+    "AT"
+   ],
+   "tipo": "silabas",
+   "teoria": [
+    "| E W | F | como en español",
+    "| E Q | V | suena entre B y F, como la v inglesa",
+    "| S D | H | suena: una j muy suave",
+    "| R Q | J | suena como la Y de \"yo\"",
+    "| A T | Z | una S que vibra, como un zumbido"
+   ],
+   "lista": [
+    "fa=EWC",
+    "vi=EQB",
+    "ho=SDV",
+    "ju=RQM",
+    "ze=ATN",
+    "ha=SDC",
+    "jo=RQV",
+    "ve=EQN"
+   ]
+  },
+  {
+   "t": "Ĉ, C, Ĝ, Ŝ",
+   "nuevas": "",
+   "combos": [
+    "WA",
+    "WS",
+    "DT",
+    "AD"
+   ],
+   "tipo": "silabas",
+   "teoria": [
+    "Las letras con sombrero:",
+    "| W A | Ĉ | la CH de \"chico\"",
+    "| W S | C | suena \"ts\", como en \"pizza\"",
+    "| D T | Ĝ | la J inglesa de \"jeans\"",
+    "| A D | Ŝ | \"sh\", como en \"show\"",
+    "Más raras: Ĵ es A D T (la j francesa) y Ĥ es A S (la J española)."
+   ],
+   "lista": [
+    "ĉi=WAB",
+    "ce=WSN",
+    "ĝi=DTB",
+    "ŝi=ADB",
+    "ĉa=WAC",
+    "ĝo=DTV",
+    "ŝa=ADC",
+    "ca=WSC"
+   ]
+  },
+  {
+   "t": "Palabras cortas",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "lista",
+   "teoria": [
+    "Estas palabras nunca cambian. Se escriben como suenan.",
+    "| R C | la | el, la, los, las",
+    "| Q B | mi | yo",
+    "| E Q B | vi | tú, usted, ustedes",
+    "| G N | ne | no",
+    "| D N | de | de"
+   ],
+   "lista": [
+    "la",
+    "mi",
+    "vi",
+    "ne",
+    "li",
+    "ni",
+    "ĝi",
+    "ŝi",
+    "de",
+    "ĉu",
+    "ĉi",
+    "do",
+    "pri",
+    "tre",
+    "tro"
+   ]
+  },
+  {
+   "t": "Finales R, N, S, L, T, K",
+   "nuevas": "JK;OPL",
+   "combos": [],
+   "tipo": "lista",
+   "teoria": [
+    "La mano derecha termina la sílaba, como en español. La -t está en P y la -k en L:",
+    "| J | -r | por",
+    "| K | -n | en",
+    "| ; | -s | jes",
+    "| O | -l | al",
+    "| P | -t | cent",
+    "| L | -k | ok",
+    "| S M K | kun | con",
+    "| E N J | per | por medio de"
+   ],
+   "lista": [
+    "por",
+    "en",
+    "jes",
+    "al",
+    "kun",
+    "per",
+    "sen",
+    "inter",
+    "ses",
+    "el",
+    "pli",
+    "nur",
+    "sur",
+    "post",
+    "ok",
+    "dek",
+    "cent"
+   ]
+  },
+  {
+   "t": "Dos vocales",
+   "nuevas": "",
+   "combos": [
+    "KO"
+   ],
+   "tipo": "lista",
+   "teoria": [
+    "La J y la Ŭ después de una vocal se hacen con el pulgar derecho, como I y U:",
+    "| S C B | kaj | y",
+    "| R Q C K O | jam | ya; la -m es K O",
+    "| C M | aŭ | o",
+    "| C K S C M | ankaŭ | también"
+   ],
+   "lista": [
+    "kaj",
+    "aŭ",
+    "ankaŭ",
+    "jam",
+    "naŭ",
+    "antaŭ",
+    "hodiaŭ",
+    "morgaŭ",
+    "hieraŭ",
+    "ankoraŭ",
+    "baldaŭ",
+    "laŭ"
+   ]
+  },
+  {
+   "t": "-o: las cosas",
+   "nuevas": "U",
+   "combos": [],
+   "tipo": "lista",
+   "teoria": [
+    "Todo sustantivo termina en -o. Esa terminación es una sola tecla: U.",
+    "| E Q B J U | viro | hombre",
+    "| D V K O U | domo | casa",
+    "| R B E S F U | libro | libro",
+    "Se presiona junto con la raíz: raíz + U."
+   ],
+   "lista": [
+    "viro",
+    "domo",
+    "tero",
+    "maro",
+    "kato",
+    "mano",
+    "koro",
+    "hundo",
+    "libro",
+    "suno",
+    "amo",
+    "nomo",
+    "horo",
+    "loko"
+   ]
+  },
+  {
+   "t": "Finales suaves",
+   "nuevas": "",
+   "combos": [
+    "PO",
+    "LO",
+    ";O",
+    "KO"
+   ],
+   "tipo": "lista",
+   "teoria": [
+    "Algunas finales son dos teclas. La O (la -l) suaviza la que acompaña:",
+    "| P O | -d | T suave",
+    "| L O | -g | K suave",
+    "| ; O | -z | S suave",
+    "| K O | -m | N suave",
+    "| W C L O U | tago | día",
+    "| S D V K O U | homo | persona"
+   ],
+   "lista": [
+    "tago",
+    "homo",
+    "vido",
+    "mezo",
+    "lago",
+    "modo",
+    "ĝojo",
+    "nazo",
+    "rozo",
+    "kampo",
+    "mondo",
+    "lando"
+   ]
+  },
+  {
+   "t": "Finales P, B, F, V, C, Ĉ, Ŝ",
+   "nuevas": "",
+   "combos": [
+    "PL",
+    "PLO",
+    "J;",
+    "J;O",
+    "P;",
+    "P;L",
+    ";L"
+   ],
+   "tipo": "lista",
+   "teoria": [
+    "| P L | -p | T + K",
+    "| P L O | -b | P suave",
+    "| J ; | -f | R + S",
+    "| J ; O | -v | F suave",
+    "| P ; | -c | T + S",
+    "| P ; L | -ĉ | T + S + K",
+    "| ; L | -ŝ | S + K"
+   ],
+   "lista": [
+    "kapo",
+    "tablo",
+    "nevo",
+    "paco",
+    "leciono",
+    "fiŝo",
+    "vivo",
+    "ŝipo",
+    "urbo",
+    "arbo",
+    "buŝo",
+    "voĉo"
+   ]
+  },
+  {
+   "t": "-a: cómo son",
+   "nuevas": "Y",
+   "combos": [],
+   "tipo": "lista",
+   "teoria": [
+    "Todo adjetivo termina en -a. Es la tecla Y.",
+    "| E S V K Y | bona | bueno",
+    "| G V J ; O Y | nova | nuevo",
+    "| T F C K P O Y | granda | grande",
+    "\"mal-\" da lo contrario: \"malbona\" es malo."
+   ],
+   "lista": [
+    "bona",
+    "nova",
+    "granda",
+    "bela",
+    "alta",
+    "longa",
+    "juna",
+    "malbona",
+    "malgranda",
+    "varma",
+    "alia",
+    "sama",
+    "mia",
+    "via"
+   ]
+  },
+  {
+   "t": "-j y -n: plural y objeto",
+   "nuevas": "'",
+   "combos": [],
+   "tipo": "lista",
+   "teoria": [
+    "El plural agrega -j: la tecla '. Así, -oj es U '.",
+    "El objeto, lo que recibe la acción, agrega -n: la tecla K, la misma -n de siempre.",
+    "| E Q B J U ' | viroj | hombres",
+    "| R B E S F U K | libron | libro, como objeto",
+    "| E S V K Y ' | bonaj | buenos",
+    "| R B E S F U ' K | librojn | libros, como objeto",
+    "\"Mi legas libron\": yo leo un libro."
+   ],
+   "lista": [
+    "viroj",
+    "domoj",
+    "libron",
+    "bonaj",
+    "tagoj",
+    "homoj",
+    "vortoj",
+    "vorton",
+    "bonan",
+    "amikoj",
+    "amikon",
+    "novajn",
+    "librojn"
+   ]
+  },
+  {
+   "t": "-as, -i: los verbos",
+   "nuevas": "I",
+   "combos": [],
+   "tipo": "lista",
+   "teoria": [
+    "El presente termina en -as para todas las personas. Es la tecla I.",
+    "El infinitivo termina en -i: la tecla ' sola.",
+    "| N ; P I | estas | soy, eres, es, somos, son",
+    "| S D C J ; O I | havas | tengo, tienes, tiene...",
+    "| N ; P ' | esti | ser, estar",
+    "No hay verbos irregulares."
+   ],
+   "lista": [
+    "estas",
+    "havas",
+    "povas",
+    "volas",
+    "scias",
+    "amas",
+    "parolas",
+    "esti",
+    "havi",
+    "iri",
+    "veni",
+    "fari",
+    "diri",
+    "lerni"
+   ]
+  },
+  {
+   "t": "-is, -os, -us, -u",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "lista",
+   "teoria": [
+    "| N ; P I ' | estis | -is: pasado, I '",
+    "| N ; P I U | estos | -os: futuro, I U",
+    "| N ; P I U ' | estus | -us: sería, I U '",
+    "| N ; P I Y | estu | -u: orden o deseo, I Y"
+   ],
+   "lista": [
+    "estis",
+    "estos",
+    "estus",
+    "estu",
+    "diris",
+    "venis",
+    "havis",
+    "faris",
+    "venos",
+    "iros",
+    "povus",
+    "volus",
+    "venu",
+    "iru"
+   ]
+  },
+  {
+   "t": "-e: de qué modo",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "lista",
+   "teoria": [
+    "Un adjetivo se vuelve adverbio con -e: las teclas de -o y -a juntas, U Y.",
+    "| E S V K U Y | bone | bien",
+    "| F C E B P O U Y | rapide | rápidamente"
+   ],
+   "lista": [
+    "bone",
+    "rapide",
+    "vere",
+    "certe",
+    "multe",
+    "kune",
+    "malbone",
+    "facile"
+   ]
+  },
+  {
+   "t": "Preguntas: ki-, ti-, ĉi-, neni-",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "lista",
+   "teoria": [
+    "Se arman por partes. El inicio dice la clase y el final, de qué habla:",
+    "| ki- | pregunta | kio: qué",
+    "| ti- | eso | tio: eso",
+    "| ĉi- | todo | ĉio: todo",
+    "| neni- | nada | nenio: nada",
+    "| -o cosa | -u persona | -e lugar",
+    "| -am tiempo | -al causa | -el modo",
+    "\"Kie\" es dónde, \"tie\" es ahí, \"ĉie\" es en todas partes."
+   ],
+   "lista": [
+    "kio",
+    "kiu",
+    "kie",
+    "kiam",
+    "kial",
+    "kiel",
+    "kiom",
+    "tio",
+    "tiu",
+    "tie",
+    "tiam",
+    "ĉio",
+    "ĉiu",
+    "ĉie",
+    "ĉiam",
+    "nenio",
+    "neniu",
+    "neniam"
+   ]
+  },
+  {
+   "t": "Con *",
+   "nuevas": "H",
+   "combos": [],
+   "tipo": "lista",
+   "teoria": [
+    "Casi ninguna palabra del esperanto suena igual a otra. Aquí solo pasa con unas pocas que comparten teclas, porque -ŝ y -sk son iguales:",
+    "| E W B ; L U | fiŝo | pez",
+    "La menos usada lleva H (el *) al final.",
+    "H y espacio borra la última palabra, igual que en español."
+   ],
+   "lista": [
+    "fiŝo",
+    "paŝo",
+    "pasko",
+    "muŝo",
+    "musko"
+   ]
+  },
+  {
+   "t": "Atajos 1",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "atajos",
+   "teoria": [
+    "Quita las vocales de la raíz y deja la terminación. Todo va en un solo acorde.",
+    "| S D K O U ' | homoj | H, M y -oj",
+    "Si esas teclas ya son de otra palabra más usada, se agrega una vocal, el * o el número de la primera vocal.",
+    "Estas son las 40 palabras más usadas."
+   ],
+   "desde": 0,
+   "hasta": 40
+  },
+  {
+   "t": "Atajos 2",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "atajos",
+   "teoria": [
+    "Palabras 41 a 120. Intenta deducir el atajo antes de mirar."
+   ],
+   "desde": 40,
+   "hasta": 120
+  },
+  {
+   "t": "Atajos 3",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "atajos",
+   "teoria": [
+    "Palabras 121 a 300."
+   ],
+   "desde": 120,
+   "hasta": 300
+  },
+  {
+   "t": "Atajos con número",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "numeros",
+   "teoria": [
+    "El número es la primera vocal: 1 A, 2 E, 3 I, 4 O, 5 U. En espejo: 0 A, 9 E, 8 I, 7 O, 6 U.",
+    "Puede ir antes o después de las letras."
+   ]
+  },
+  {
+   "t": "Deducir",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "deducir",
+   "teoria": [
+    "Palabras nuevas, sin teclas iluminadas:",
+    "1. Separa la terminación: -o, -a, -e, -i, -as...",
+    "2. Divide la raíz en sílabas.",
+    "3. Inicio con la izquierda, vocal con el pulgar, final con la derecha.",
+    "4. La terminación va con el último golpe de la raíz."
+   ]
+  },
+  {
+   "t": "Tal cual con ~",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "deletrear",
+   "teoria": [
+    "La tecla ~, a la izquierda del 1, abre y cierra lo que va tal cual, letra por letra: nombres, correos o números largos. También cierras con espacio."
+   ],
+   "lista": [
+    "Kevin",
+    "5512345678",
+    "wifi",
+    "Xbox",
+    "github"
+   ]
+  },
+  {
+   "t": "Frases con [",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "frases",
+   "teoria": [
+    "Una frase es [ y el primer sonido de cada palabra."
+   ]
+  },
+  {
+   "t": "Oraciones",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "oraciones",
+   "teoria": [
+    "Junta todo: usa el atajo o la palabra completa."
+   ],
+   "lista": [
+    "mi volas lerni esperanton",
+    "la hundo estas granda kaj bela",
+    "ŝi laboras ĉiun tagon",
+    "kie estas mia nova libro",
+    "ni parolos morgaŭ",
+    "la infanoj ludas en la ĝardeno"
+   ]
+  }
+ ]
+}

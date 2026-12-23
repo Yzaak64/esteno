@@ -42,6 +42,10 @@ pub struct Paquete {
     pub grafias: Vec<Vec<String>>,
     /// Teclas que marcan una terminación, para su lección.
     pub terminaciones: Vec<String>,
+    /// Terminaciones con teclas propias, para palabras nuevas: [letras, teclas]. De la más larga a la más corta.
+    pub finales: Vec<(String, String)>,
+    /// Palabra o frase -> qué quiere decir. Basta la forma básica.
+    pub significados: BTreeMap<String, String>,
     /// Comienzos de palabras que no salen en las lecciones.
     pub veto: Vec<String>,
     pub lecciones: Vec<Leccion>,
@@ -50,12 +54,12 @@ pub struct Paquete {
 }
 impl Default for Paquete {
     fn default() -> Self {
-        Paquete { nombre: String::new(), reglas: "tabla".into(), base: String::new(), auto: true, frases: true, signos_libres: false, acento_grave: false, nota: String::new(), etiquetas: BTreeMap::new(), dobles: vec![], grafias: vec![], terminaciones: vec![], veto: vec![], lecciones: vec![], guia: String::new() }
+        Paquete { nombre: String::new(), reglas: "tabla".into(), base: String::new(), auto: true, frases: true, signos_libres: false, acento_grave: false, nota: String::new(), etiquetas: BTreeMap::new(), dobles: vec![], grafias: vec![], terminaciones: vec![], finales: vec![], significados: BTreeMap::new(), veto: vec![], lecciones: vec![], guia: String::new() }
     }
 }
 macro_rules! incluidos { ($($n:literal),*) => { &[$(($n, include_str!(concat!("../idiomas/", $n, "/idioma.json")), include_str!(concat!("../idiomas/", $n, "/guia.md")), include_str!(concat!("../idiomas/", $n, "/palabras.tsv")), include_str!(concat!("../idiomas/", $n, "/frases.txt")))),*] } }
 /// (nombre, idioma.json, guia.md, palabras.tsv, frases.txt)
-pub const INCLUIDOS: &[(&str, &str, &str, &str, &str)] = incluidos!["Español", "Inglés", "Python", "JavaScript"];
+pub const INCLUIDOS: &[(&str, &str, &str, &str, &str)] = incluidos!["Español", "Inglés", "Python", "JavaScript", "Esperanto"];
 
 pub fn carpeta() -> PathBuf { config::dir_datos().join("idiomas") }
 const ARCHIVOS: [&str; 4] = ["idioma.json", "guia.md", "palabras.tsv", "frases.txt"];
@@ -126,6 +130,28 @@ impl Paquete {
     }
     /// Teclas aproximadas de una palabra nueva, un golpe por sílaba separado con /.
     pub fn deducir(&self, palabra: &str) -> Option<String> {
+        let p = palabra.to_lowercase();
+        let hay = self.finales.iter().find_map(|(t, k)| Some((p.strip_suffix(t.as_str())?, k)).filter(|(r, _)| r.contains(['a', 'e', 'i', 'o', 'u'])));
+        let Some((raiz, k)) = hay else { return self.deducir_sonidos(palabra) };
+        let mut g: Vec<String> = self.deducir_sonidos(raiz)?.split('/').map(String::from).collect();
+        let u = g.last_mut()?;
+        if !k.chars().any(|c| u.contains(c)) && crate::motor::cabe(&format!("{u}{k}")) { u.push_str(k); } else { g.push(k.clone()); }
+        Some(g.join("/"))
+    }
+    /// Qué quiere decir una palabra. En esperanto encuentra también plurales, acusativos y tiempos verbales.
+    pub fn significado(&self, w: &str) -> Option<String> {
+        if self.significados.is_empty() { return None; }
+        let da = |x: &str| self.significados.get(x).cloned();
+        if let Some(s) = da(w).or_else(|| da(&w.to_lowercase())) { return Some(s); }
+        let (mut x, mut que) = (w.to_lowercase(), vec![]);
+        if let Some(r) = x.strip_suffix('n') { x = r.into(); que.push("objeto"); if let Some(s) = da(&x) { return Some(format!("{s} (objeto)")); } }
+        if let Some(r) = x.strip_suffix('j') { x = r.into(); que.insert(0, "plural"); }
+        if let Some(s) = da(&x) { return Some(format!("{s} ({})", que.join(", "))); }
+        if !que.is_empty() { return None; }
+        for (t, d) in [("as", "presente"), ("is", "pasado"), ("os", "futuro"), ("us", "condicional"), ("u", "orden o deseo")] { if let Some(s) = x.strip_suffix(t).and_then(|r| da(&format!("{r}i"))) { return Some(format!("{s} ({d})")); } }
+        x.strip_suffix('e').and_then(|r| da(&format!("{r}a"))).map(|s| format!("{s} (de qué modo)"))
+    }
+    fn deducir_sonidos(&self, palabra: &str) -> Option<String> {
         #[derive(PartialEq)]
         enum X { V(String), C(String, String) }
         let w = palabra.to_lowercase();

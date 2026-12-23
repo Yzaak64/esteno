@@ -1,7 +1,7 @@
 # Esteno
 
 **Estenografía con un teclado normal, en cualquier programa.** Escribes como suena, por sílabas o con atajos,
-y Esteno pone la ortografía en Word, el navegador, la terminal o donde estés. En español, inglés, Python y JavaScript,
+y Esteno pone la ortografía en Word, el navegador, la terminal o donde estés. En español, inglés, esperanto, Python y JavaScript,
 para Linux, Windows y Mac.
 Incluye lecciones para aprender desde cero. Hecho en Rust con [egui](https://github.com/emilk/egui).
 
@@ -49,6 +49,10 @@ Las mismas teclas, presionadas en grupo. El `+` separa cada golpe.
 | <img src="docs/img/08_ingles.png" alt="Lección de inglés" width="440"> | <img src="docs/img/09_python.png" alt="Código en Python" width="440"> |
 | Su propio mapa de teclas, lecciones y guía. | Palabras y fragmentos listos, con el cursor donde sigue escribir. |
 
+**Esperanto**, con el significado de cada palabra:
+
+<img src="docs/img/10_esperanto.png" alt="Lección de esperanto" width="900">
+
 ### Cómo funciona y buscador
 
 | Cómo funciona | ¿Cómo se escribe? |
@@ -71,7 +75,7 @@ Se abre con **Meta+Ctrl+Shift** desde cualquier programa.
 ## Qué puede hacer
 
 - **Escribir en cualquier programa**, en Linux (X11 y Wayland), Windows y Mac. Copiar, pegar y los demás atajos funcionan igual.
-- **Cuatro idiomas:** español (78,094 palabras), inglés (48,879), Python y JavaScript. Cada uno con su teclado, lecciones y guía.
+- **Cinco idiomas:** español (78,094 palabras), inglés (48,879), esperanto (60,000, con significados en español), Python y JavaScript. Cada uno con su teclado, lecciones y guía.
 - **Idiomas propios:** copia uno y cambia su teclado, palabras, lecciones o guía.
 - **Atajos** para todas las palabras, en un solo acorde y con un dedo por tecla.
 - **Tres modos con las mismas teclas:** tecla por tecla, por sílabas (de 1 a 4 por golpe) y todo junto.
@@ -88,15 +92,15 @@ Descarga el archivo de tu sistema en [**Releases**](../../releases/latest).
 
 | Sistema | Archivo | Estado |
 |---|---|---|
-| Linux de 64 bits | `esteno-0.11.0-linux.tar.gz` | probado en CachyOS con KDE Plasma |
-| Windows de 64 bits | `esteno-0.11.0-windows.zip` | nuevo; probado solo con Wine |
-| Mac (Intel y Apple Silicon) | `esteno-0.11.0-mac.zip` | experimental; sin probar en una Mac |
+| Linux de 64 bits | `esteno-0.12.0-linux.tar.gz` | probado en CachyOS con KDE Plasma |
+| Windows de 64 bits | `esteno-0.12.0-windows.zip` | nuevo; probado solo con Wine |
+| Mac (Intel y Apple Silicon) | `esteno-0.12.0-mac.zip` | experimental; sin probar en una Mac |
 
 ### Linux
 
 ```sh
-tar xzf esteno-0.11.0-linux.tar.gz
-./esteno-0.11.0/instalar.sh
+tar xzf esteno-0.12.0-linux.tar.gz
+./esteno-0.12.0/instalar.sh
 ```
 
 ### Windows
@@ -119,7 +123,7 @@ Necesitas [Rust](https://rustup.rs) y, en Linux, un compilador de C (`base-devel
 | Windows | `./empaquetar-windows.ps1` |
 | Mac | `./empaquetar-mac.sh` |
 
-Al subir una etiqueta como `v0.11.0`, GitHub compila los tres y los publica en Releases (`.github/workflows/versiones.yml`).
+Al subir una etiqueta como `v0.12.0`, GitHub compila los tres y los publica en Releases (`.github/workflows/versiones.yml`).
 
 **Permiso de teclado en Linux:** para funcionar, el instalador da a tu usuario acceso para leer los teclados. Otros programas que
 abras también podrían leer lo que tecleas. `./desinstalar.sh` quita ese permiso.
@@ -194,6 +198,7 @@ las lecciones, la guía y el diccionario. Los sonidos iguales están siempre en 
 |---|---|---|
 | Español | `S C A C` | casa |
 | Inglés | `W D B K L` | think |
+| Esperanto | `E W F K U` | patrino (madre) |
 | Python | `D N U I` | `def ():` con el cursor antes del paréntesis |
 | JavaScript | `R V L '` | `console.log()` con el cursor dentro |
 
@@ -224,7 +229,7 @@ En Linux. En Windows todo está en `%APPDATA%\Esteno`, y en Mac en `~/Library/Ap
 | `~/.config/esteno/` | perfil Principal: configuración, palabras, frases, atajos y avance |
 | `~/.config/esteno/perfiles/NOMBRE/` | lo mismo, para cada perfil |
 | `~/.config/esteno/teclados.json` | máximo de teclas detectado en cada teclado |
-| `~/.local/share/esteno/idiomas/` | los cuatro idiomas y los tuyos, para editarlos |
+| `~/.local/share/esteno/idiomas/` | los cinco idiomas y los tuyos, para editarlos |
 | `~/.local/bin/esteno` | el programa |
 
 Para llevar tus atajos a otra computadora, copia `~/.config/esteno`.
@@ -288,6 +293,7 @@ Una donación ayuda a mantener y actualizar el proyecto. ¡Gracias!
   diccionarios Hunspell es_MX, es_ES y en_US. Esos datos conservan su licencia CC BY-SA 4.0.
 - [CMUdict](https://github.com/cmusphinx/cmudict), de Carnegie Mellon University: la pronunciación del inglés. Copyright (C) 1993-2015
   Carnegie Mellon University, licencia BSD de 2 cláusulas.
+- [FrequencyWords](https://github.com/hermitdave/FrequencyWords), CC BY-SA 4.0, y [bible-corpus](https://github.com/christos-c/bible-corpus): las palabras más usadas del esperanto.
 
 ## Licencia y contacto
 

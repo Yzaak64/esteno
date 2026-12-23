@@ -329,7 +329,7 @@ impl Practica {
     fn leccion(&mut self, ui: &mut Ui) {
         let l = self.lec().clone();
         ui.heading(&l.t);
-        egui::ScrollArea::vertical().id_salt("teoria").max_height((ui.available_height() - 510.0).clamp(130.0, 270.0)).auto_shrink([false, true]).show(ui, |ui| for x in &l.teoria {
+        egui::ScrollArea::vertical().id_salt("teoria").max_height((ui.available_height() - if self.n.dic.paquete.significados.is_empty() { 510.0 } else { 540.0 }).clamp(130.0, 270.0)).auto_shrink([false, true]).show(ui, |ui| for x in &l.teoria {
             if let Some(f) = x.strip_prefix("| ") {
                 let c: Vec<&str> = f.split('|').map(str::trim).collect();
                 ui.horizontal(|ui| { ui.allocate_ui_with_layout(vec2(215.0, 30.0), egui::Layout::left_to_right(egui::Align::Center), |ui| { ui.set_min_width(215.0); ui.spacing_mut().item_spacing.x = 4.0; for k in c[0].split(' ') { ficha(ui, "", k, false); } });
@@ -346,6 +346,7 @@ impl Practica {
             if let Some((o, j)) = it.oracion { ui.horizontal_wrapped(|ui| for (n, w) in l.lista[o].split(' ').enumerate() { ui.label(if n == j { RichText::new(w).strong().underline() } else { RichText::new(w).weak() }); }); }
             else { ui.label(RichText::new(format!("{} de {}", self.i + 1, self.items.len())).weak()); }
             ui.label(RichText::new(&it.w).size(40.0).strong());
+            if let Some(s) = self.n.dic.paquete.significado(&it.w) { ui.label(RichText::new(s).size(17.0).italics().weak()); }
             let modo = forma_de(&it, self.n.forma).modo;
             let varias = modo == Modo::Silabas && self.n.forma.silabas > 1;
             let gs = en_golpes(&self.n.dic, &it, self.n.forma);
@@ -404,6 +405,7 @@ impl Practica {
         } else if !q.chars().all(char::is_alphabetic) { ui.label("Escribe solo letras."); }
         else if let Some(p) = d.info(&q) {
             ui.label(RichText::new(format!("{}  suena  {}", p.texto, suena(d, &p.texto))).size(22.0));
+            if let Some(x) = d.paquete.significado(&p.texto) { ui.label(RichText::new(x).size(17.0).italics()); }
             let c = pista(d, &p.texto); if !c.is_empty() { ui.label(c); }
             if p.sonido.contains('H') { ui.label("Lleva * porque otra palabra más usada suena igual."); }
             fila(ui, "Como suena", &p.texto, &p.sonido);

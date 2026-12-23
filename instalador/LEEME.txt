@@ -26,7 +26,7 @@ Archivos
   ~/.config/esteno/mis_atajos.csv     un atajo por línea: texto | TECLAS
   ~/.config/esteno/mis_palabras.csv   una palabra por línea (o palabra,TECLAS)
   ~/.config/esteno/mis_frases.csv     una frase por línea (o frase | TECLAS)
-  ~/.local/share/esteno/idiomas/      los cuatro idiomas y los tuyos, para editarlos
+  ~/.local/share/esteno/idiomas/      los cinco idiomas y los tuyos, para editarlos
 Después de editarlos: esteno recargar
 
 Código fuente en la carpeta "fuente" (cargo build --release).

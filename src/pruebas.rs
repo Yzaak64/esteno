@@ -65,6 +65,7 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
     use crate::demonio::eventos; // lo revisa xkb.py contra libxkbcommon
     let t = "niño, acción, ¿pingüino? ¡Ñandú! ÁÉÍÓÚÜ áéíóúü (25%) $1,250.75 10:30; a/b \"x\" 'y' @#"; let mut o = String::new();
     for (d, id, _) in TODAS { o += &format!("{id}\t{t}\t{}\n", eventos(d, t).iter().map(|e| format!("{}:{}", e.0, e.1)).collect::<Vec<_>>().join(" ")); }
+    let t = "ĉeĝo ĥĵŝi aŭ ĈĜĤĴŜŬ"; for (d, id, _) in TODAS { o += &format!("{id}\t{t}\t{}\n", eventos(d, t).iter().map(|e| format!("{}:{}", e.0, e.1)).collect::<Vec<_>>().join(" ")); }
     std::fs::write("/tmp/eventos.tsv", o).unwrap();
 }
 
@@ -102,7 +103,7 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
                 for w in [c[j - 1].to_string(), c[0].trim_matches('`').to_string()] {
                     if let Some(f) = k.strip_prefix('[') { if w.contains(' ') { assert_eq!(d.frase(f), Some(&w), "{idioma} {l}"); n += 1; } continue; }
                     let Some(p) = d.info(&w).filter(|p| p.texto == w && w.chars().count() > 1) else { continue };
-                    if !d.paquete.auto && w == c[j - 1] { continue; }
+                    if (!d.paquete.auto || (!d.paquete.significados.is_empty() && j > 1)) && w == c[j - 1] { continue; } // esa columna es el significado
                     assert_eq!(d.buscar(&k, false).map(|x| x.0).as_deref(), Some(p.texto.as_str()), "{idioma} {l}"); n += 1;
                 } }
         }
@@ -341,4 +342,16 @@ fn carpeta_de_idiomas() {
     crate::idioma::sincronizar().unwrap();
     assert_eq!(std::fs::read_to_string(c.join("Inglés/frases.txt")).unwrap(), INCLUIDOS[1].4); assert_eq!(std::fs::read_to_string(c.join("Español/guia.md")).unwrap(), "mía"); assert!(c.join("Python/guia.md").is_file()); assert_eq!(crate::idioma::archivo("Español", "guia.md").unwrap(), "mía");
     std::fs::remove_dir_all(&c).unwrap();
+}
+#[test] fn esperanto() {
+    let mut d = de("Esperanto"); let s = |w: &str| d.paquete.significado(w);
+    assert_eq!(s("patrinojn").as_deref(), Some("madre (plural, objeto)")); assert_eq!(s("parolis").as_deref(), Some("hablar (pasado)")); assert_eq!(s("Bonan").as_deref(), Some("bueno (objeto)")); assert_eq!(s("min").as_deref(), Some("me, a mí")); assert_eq!(s("rapide").as_deref(), Some("rápidamente")); assert_eq!(s("xyz"), None);
+    // cada palabra o frase con significado está en el idioma
+    for w in d.paquete.significados.keys() { assert!(d.info(w).is_some_and(|p| p.texto == *w) || d.lista_frases.iter().any(|f| f.0 == *w), "{w}"); }
+    // palabras nuevas: la terminación usa sus teclas
+    assert!(!d.contiene("blogistojn")); assert!(d.agregar("blogistojn", None, None)); let p = d.info("blogistojn").unwrap(); assert!(p.sonido.ends_with("U'K"), "{}", p.sonido); assert!(cabe(&p.atajo));
+    let mut mal = 0; for p in d.palabras.iter().take(3000) { if d.paquete.deducir(&p.texto).is_some_and(|g| g.replace('/', "") != p.sonido.trim_end_matches(|c: char| c == 'H' || c.is_ascii_digit())) { mal += 1; } } println!("deducidas distinto de la lista: {mal} de 3000");
+    // las letras con sombrero salen en todas las distribuciones
+    for (d, id, _) in TODAS { for c in "ĉĝĥĵŝŭĈĜĤĴŜŬ".chars() { assert_eq!(d.golpes(c).map(|g| g.len()), Some(2), "{id} {c}"); } }
+    let mut a = Mesa::nueva(|c| c.modo = Modo::Junto); a.n.dic = de("Esperanto"); for w in ["ŝi", "estas", "mia", "patrino"] { let g = a.n.dic.info(w).unwrap().atajo.to_lowercase(); a.acorde(&g); } assert_eq!(a.t, "ŝi estas mia patrino ");
 }
