@@ -12,7 +12,7 @@
   "D": "D",
   "F": "R",
   "G": "N",
-  "X": "B",
+  "X": "E",
   "C": "A",
   "V": "O",
   "B": "I",
@@ -41,6 +41,10 @@
   "'": "-do"
  },
  "dobles": [
+  [
+   "B",
+   "ES"
+  ],
   [
    "F",
    "EW"
@@ -101,7 +105,9 @@
     "| C V | A, O | pulgar izquierdo",
     "| B | I | pulgar derecho",
     "| N M | E, U | pulgar derecho",
-    "Dos vocales seguidas se escriben en orden: \"ue\" es M y luego N. Cada pulgar presiona una tecla a la vez.",
+    "| X | E | la misma E, con el pulgar izquierdo",
+    "Usa la E que te quede libre: en \"ie\" el derecho hace la I (B) y el izquierdo la E (X).",
+    "Dos vocales seguidas se escriben en orden: \"ue\" es M y luego E. Cada pulgar presiona una tecla a la vez.",
     "Cierra siempre con espacio."
    ],
    "lista": [
@@ -151,13 +157,15 @@
   },
   {
    "t": "N, M, B, G",
-   "nuevas": "GQXT",
-   "combos": [],
+   "nuevas": "GQT",
+   "combos": [
+    "ES"
+   ],
    "tipo": "palabras",
    "teoria": [
     "| G | N |",
     "| Q | M |",
-    "| X | B | también V: \"vaca\"",
+    "| E S | B | P + K; también V: \"vaca\"",
     "| T | G suave | \"gato\", \"guitarra\"",
     "La U de \"gue\" y \"gui\" no suena, así que no se escribe."
    ]
@@ -306,7 +314,7 @@
     "Aquí empiezas a ganar velocidad: quita las vocales y las teclas repetidas.",
     "| S | que |",
     "| S A | casa |",
-    "| W K X | también |",
+    "| W K E S | también |",
     "Si esas teclas ya dan otra palabra más usada, se agrega la primera vocal, la última, las dos, todas y al final el *.",
     "Estas son las 40 palabras más usadas."
    ],
@@ -346,7 +354,7 @@
     "Izquierda: 1 a, 2 e, 3 i, 4 o, 5 u. Derecha, en espejo: 0 a, 9 e, 8 i, 7 o, 6 u.",
     "Usa el de la mano que tenga menos teclas. Si el de la otra mano no es de otra palabra, también sirve.",
     "| A 9 | sé | S y la e fuerte",
-    "| R Q 0 | haya | LL y la a fuerte",
+    "| R Q 0 | allá | LL y la a fuerte",
     "Puede ir antes o después de las letras."
    ]
   },

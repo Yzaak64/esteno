@@ -2,10 +2,10 @@
 (function (root) {
 'use strict';
 // sonido -> tecla física (posición en teclado inglés). Mayúscula: inicio o vocal. Minúscula: final de sílaba.
-const TECLA = {S:'A',T:'W',K:'S',P:'E',D:'D',R:'F',L:'R',N:'G',M:'Q',B:'X',G:'T',
+const TECLA = {S:'A',T:'W',K:'S',P:'E',D:'D',R:'F',L:'R',N:'G',M:'Q',G:'T',
   A:'C',O:'V',I:'B',E:'N',U:'M',
   r:'J',n:'K',k:'L',s:';',l:'O',p:'I',d:'P', '1':'U','2':'Y','3':"'"};
-const DOBLE = {F:'PT',J:'SK',C:'TS',Y:'LM','Ñ':'NM',W:'RM'};
+const DOBLE = {B:'PK',F:'PT',J:'SK',C:'TS',Y:'LM','Ñ':'NM',W:'RM'};
 const FIN = [['SIONEs','1s'],['SIOn','1'],['EnTE','2'],['DO','3']];
 const NOMFIN = {'1':'-ción','2':'-ente','3':'-do'};
 const CODA = {R:'r',W:'r',N:'n',M:'n','Ñ':'n',S:'s',L:'l',Y:'l',D:'d',T:'d',K:'k',G:'k',J:'k',C:'k',P:'p',B:'p',F:'p'};
@@ -49,9 +49,9 @@ const conFinal = u => {
 const teclas = u => u.map(c => (DOBLE[c] || c).split('').map(x => TECLA[x]).join('')).join('');
 const unicas = s => [...new Set(s)].join('');
 const conj = s => [...new Set(s)].sort().join('');
-// Un dedo, una tecla: cada pulgar una de las suyas (X C V o B N M) y cada mano hasta cuatro más
-const cabe = s => { const u = [...new Set(s)], n = t => u.filter(c => t.includes(c)).length, i = n('XCV'), d = n('BNM'), z = n('QWERTASDFGZ12345'); return i <= 1 && d <= 1 && z <= 4 && u.length - i - d - z <= 4; };
-// Las consonantes se eligen primero: si la X ocupa el pulgar, se quita la A u O
+// Un dedo, una tecla: cada pulgar una de las suyas y cada mano hasta cuatro más. La E está en los dos pulgares (X y N); aquí siempre es N
+const cabe = s => { const u = [...new Set(s)], n = t => u.filter(c => t.includes(c)).length, i = n('CV'), d = n('BM'), e = n('N'), z = n('QWERTASDFGZ12345'); return i <= 1 && d <= 1 && i + d + e <= 2 && z <= 4 && u.length - i - d - e - z <= 4; };
+// Las consonantes se eligen primero
 const ajusta = (s, m) => { let si = ''; for (const v of [false, true]) for (const c of s) if ('CVBNM'.includes(c) === v && cabe(si + c + m)) si += c; return [...s].filter(c => si.includes(c)).join('') + m; };
 // Dedo natural de cada tecla (0-4 izquierda, 5-9 derecha) y números del más cómodo al menos
 const DEDO = {}; ['QA1', 'WSZ2', 'ED3', 'RFTG45', 'XCV', 'BNM', 'YHUJ67', 'IK8', 'OL9', "P;'0"].forEach((t, i) => { for (const c of t) DEDO[c] = i; });
@@ -111,7 +111,7 @@ function candidatos(it) {
 const INV = Object.fromEntries(Object.entries(TECLA).map(([a, b]) => [b, a]));
 function adivinar(s) {
   s = normal(s.replace(/H\d?$/, '')); let o = '', i = 0; if (!/[CVBNM]/.test(s)) return '';
-  const D = { EW: 'f', AS: 'j', WA: 'ch', RQ: 'll', GQ: 'ñ', FQ: 'rr' };
+  const D = { EW: 'f', ES: 'b', AS: 'j', WA: 'ch', RQ: 'll', GQ: 'ñ', FQ: 'rr' };
   const L = { S: 's', T: 't', K: 'c', P: 'p', D: 'd', R: 'r', L: 'l', N: 'n', M: 'm', B: 'b', G: 'g', r: 'r', n: 'n', k: 'c', s: 's', l: 'l', p: 'p', d: 'd', '1': 'ción', '2': 'ente', '3': 'do' };
   while (i < s.length) {
     const d = D[s.slice(i, i + 2)]; if (d) { o += d; i += 2; continue; }

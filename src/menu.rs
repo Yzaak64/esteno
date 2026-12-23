@@ -1,5 +1,5 @@
 //! Ventana del menú (Meta+Ctrl+Shift).
-use crate::{idioma::{self, Paquete}, config::{self, Config}, demonio::distribucion, ipc::pedir, distribucion::{self, Dist}, motor::{codigo_propio, Diccionario, Forma, Modo, Tecleo, MAX_SILABAS}};
+use crate::{idioma::{self, Paquete}, config::{self, Config}, demonio::distribucion, ipc::pedir, distribucion::{self, Dist}, motor::{fisico, codigo_propio, Diccionario, Forma, Modo, Tecleo, MAX_SILABAS}};
 use eframe::egui::{self, Color32, RichText};
 
 pub const MODOS: [(Modo, &str); 3] = [(Modo::Teclas, "Tecla por tecla, y espacio al final"), (Modo::Silabas, "Por sílabas, y espacio al final"), (Modo::Junto, "Todo junto, sin espacio (teclado NKRO)")];
@@ -100,7 +100,7 @@ impl Menu {
                     Ok(c) => {
                         // Un texto o unas teclas que ya tenían atajo personal se reemplazan
                         for (k, t) in self.dic.propios.clone() { if k == *c || t == w { let _ = config::quitar(&config::propio("mis_atajos.csv", &self.cfg.idioma), &t); } }
-                        match config::anexar(&config::propio("mis_atajos.csv", &self.cfg.idioma), &format!("{w} | {c}")) { Ok(_) => { self.msg = format!("Guardado: {} escribe \"{w}\".", separa(c)); self.propio.clear(); self.teclas.clear(); self.recarga(); } Err(e) => self.msg = format!("No pude guardar: {e}") }
+                        match config::anexar(&config::propio("mis_atajos.csv", &self.cfg.idioma), &format!("{w} | {c}")) { Ok(_) => { self.msg = format!("Guardado: {} escribe \"{w}\".", separa(&fisico(c))); self.propio.clear(); self.teclas.clear(); self.recarga(); } Err(e) => self.msg = format!("No pude guardar: {e}") }
                     }
                 }
             }
@@ -129,11 +129,11 @@ impl Menu {
                     ui.add(egui::TextEdit::singleline(t).id_salt(("acorde", &w)).hint_text("teclas").desired_width(110.0));
                     si = ui.small_button("Guardar").clicked(); no = ui.small_button("Descartar").clicked();
                 });
-                let r = codigo_propio(t).and_then(|c| match self.dic.ocupante(&c) { Some(x) => Err(format!("{} ya escribe \"{x}\". Elige otras.", separa(&c))), None => Ok(c) });
-                match &r { Err(e) => { ui.colored_label(ui.visuals().warn_fg_color, e); } Ok(c) => { ui.label(RichText::new(format!("{}: libres", separa(c))).weak()); } }
+                let r = codigo_propio(t).and_then(|c| match self.dic.ocupante(&c) { Some(x) => Err(format!("{} ya escribe \"{x}\". Elige otras.", separa(&fisico(&c)))), None => Ok(c) });
+                match &r { Err(e) => { ui.colored_label(ui.visuals().warn_fg_color, e); } Ok(c) => { ui.label(RichText::new(format!("{}: libres", separa(&fisico(c)))).weak()); } }
                 if si { match &r { Ok(c) => // Lo que no es una palabra (correos, mezclas con números) se guarda como atajo personal
                     match if w.chars().all(char::is_alphabetic) { config::anexar(&config::propio("mis_palabras.csv", &self.cfg.idioma), &format!("{w},{c}")) } else { config::anexar(&config::propio("mis_atajos.csv", &self.cfg.idioma), &format!("{w} | {c}")) } {
-                    Ok(_) => { self.recarga(); no = true; self.msg = match self.dic.info(&w).map(|p| p.atajo.clone()).or_else(|| self.dic.propios.iter().find(|p| p.1 == w).map(|p| p.0.clone())) { Some(p) => format!("Guardada: {} escribe \"{w}\".", separa(&p)), None => format!("No pude sacar los sonidos de \"{w}\". Guárdala como atajo personal.") }; }
+                    Ok(_) => { self.recarga(); no = true; self.msg = match self.dic.info(&w).map(|p| p.atajo.clone()).or_else(|| self.dic.propios.iter().find(|p| p.1 == w).map(|p| p.0.clone())) { Some(p) => format!("Guardada: {} escribe \"{w}\".", separa(&fisico(&p))), None => format!("No pude sacar los sonidos de \"{w}\". Guárdala como atajo personal.") }; }
                     Err(e) => self.msg = format!("No pude guardar: {e}"),
                 }, Err(e) => self.msg = e.clone() } }
                 if no { let mut s = config::sugerencias(&self.cfg.idioma); s.remove(&w); let _ = config::guardar_sugerencias(&self.cfg.idioma, &s); }
@@ -146,7 +146,7 @@ impl Menu {
         if self.dic.contiene(&w) { self.msg = format!("\"{w}\" ya está en el diccionario."); return; }
         if let Err(e) = config::anexar(&config::propio("mis_palabras.csv", &self.cfg.idioma), &w) { self.msg = format!("No pude guardar: {e}"); return; }
         self.recarga();
-        self.msg = self.dic.info(&w).map(|p| format!("Agregada \"{w}\": {}   Atajo: {}", separa(&p.sonido), separa(&p.atajo))).unwrap_or_default();
+        self.msg = self.dic.info(&w).map(|p| format!("Agregada \"{w}\": {}   Atajo: {}", separa(&p.sonido), separa(&fisico(&p.atajo)))).unwrap_or_default();
     }
 }
 impl eframe::App for Menu {
@@ -209,8 +209,8 @@ impl eframe::App for Menu {
             ui.add(egui::TextEdit::singleline(&mut self.busca).id_salt("busca").hint_text("una palabra").desired_width(300.0));
             let q = self.busca.trim();
             if !q.is_empty() { match self.dic.info(q) {
-                Some(p) => { egui::Grid::new("como").show(ui, |ui| { ui.label("Como suena"); ui.monospace(separa(&p.sonido)); ui.end_row(); if p.media != p.sonido { ui.label("Con terminación"); ui.monospace(separa(&p.media)); ui.end_row(); } ui.label("Atajo"); ui.monospace(separa(&p.atajo)); ui.end_row(); }); }
-                None => { let f: Vec<_> = self.dic.lista_frases.iter().filter(|x| x.0.starts_with(q)).take(5).collect(); if f.is_empty() { ui.label("No está. Agrégala abajo o deletréala con ~."); } for (t, c) in f { ui.monospace(format!("[ {}   {t}", separa(c))); } }
+                Some(p) => { egui::Grid::new("como").show(ui, |ui| { ui.label("Como suena"); ui.monospace(separa(&p.sonido)); ui.end_row(); if p.media != p.sonido { ui.label("Con terminación"); ui.monospace(separa(&p.media)); ui.end_row(); } ui.label("Atajo"); ui.monospace(separa(&fisico(&p.atajo))); ui.end_row(); }); }
+                None => { let f: Vec<_> = self.dic.lista_frases.iter().filter(|x| x.0.starts_with(q)).take(5).collect(); if f.is_empty() { ui.label("No está. Agrégala abajo o deletréala con ~."); } for (t, c) in f { ui.monospace(format!("[ {}   {t}", separa(&fisico(c)))); } }
             } }
             ui.separator();
             ui.label(RichText::new("Agregar").strong());
@@ -222,7 +222,7 @@ impl eframe::App for Menu {
             self.atajo_personal(ui);
             self.sin_acorde(ui);
             let mias = [("mis_atajos.csv", "Mis atajos"), ("mis_palabras.csv", "Mis palabras"), ("mis_frases.csv", "Mis frases")];
-            for (f, t) in mias { let f = &config::propio(f, &self.cfg.idioma); let l = config::lineas(f); if l.is_empty() { continue; } egui::CollapsingHeader::new(format!("{t} ({})", l.len())).show(ui, |ui| for w in l { ui.horizontal(|ui| { ui.label(&w); if t != "Mis frases" { if let Some(p) = self.dic.propios.iter().find(|p| p.1 == w).map(|p| p.0.clone()).or_else(|| self.dic.info(&w).map(|p| p.atajo.clone())) { ui.monospace(separa(&p)); } if ui.small_button("Cambiar teclas").clicked() { let _ = config::quitar(f, &w); let mut s = config::sugerencias(&self.cfg.idioma); s.entry(w.clone()).or_insert(1); let _ = config::guardar_sugerencias(&self.cfg.idioma, &s); self.recarga(); self.msg = format!("\"{w}\" volvió a Palabras sin acorde."); } } if ui.small_button("Quitar").clicked() { let _ = config::quitar(f, &w); self.recarga(); } }); }); }
+            for (f, t) in mias { let f = &config::propio(f, &self.cfg.idioma); let l = config::lineas(f); if l.is_empty() { continue; } egui::CollapsingHeader::new(format!("{t} ({})", l.len())).show(ui, |ui| for w in l { ui.horizontal(|ui| { ui.label(&w); if t != "Mis frases" { if let Some(p) = self.dic.propios.iter().find(|p| p.1 == w).map(|p| p.0.clone()).or_else(|| self.dic.info(&w).map(|p| p.atajo.clone())) { ui.monospace(separa(&fisico(&p))); } if ui.small_button("Cambiar teclas").clicked() { let _ = config::quitar(f, &w); let mut s = config::sugerencias(&self.cfg.idioma); s.entry(w.clone()).or_insert(1); let _ = config::guardar_sugerencias(&self.cfg.idioma, &s); self.recarga(); self.msg = format!("\"{w}\" volvió a Palabras sin acorde."); } } if ui.small_button("Quitar").clicked() { let _ = config::quitar(f, &w); self.recarga(); } }); }); }
             if !self.msg.is_empty() { ui.colored_label(Color32::from_rgb(31, 120, 255), &self.msg); }
             ui.separator();
             ui.horizontal_wrapped(|ui| {
@@ -234,7 +234,7 @@ impl eframe::App for Menu {
                     }
                 }
                 if ui.button("Copiar idioma para editarlo").on_hover_text("Crea una copia de este idioma con su teclado, lecciones, guía y palabras, para cambiar lo que quieras").clicked() { let n = format!("{} de {}", self.cfg.idioma, self.perfil); match Paquete::copiar(&self.cfg.idioma, &n) { Ok(d) => { self.idiomas = idioma::lista(); self.cfg.idioma = n.clone(); self.msg = format!("Creé \"{n}\" en {}. Edita sus archivos y vuelve a elegirlo.", d.display()); let _ = crate::abrir_ruta(&d); } Err(e) => self.msg = e } }
-                if ui.button("Carpeta de idiomas").clicked() { let d = config::dir_datos().join("idiomas"); let _ = std::fs::create_dir_all(&d); let _ = crate::abrir_ruta(&d); }
+                if ui.button("Carpeta de idiomas").clicked() { let _ = crate::idioma::sincronizar(); let d = crate::idioma::carpeta(); let _ = crate::abrir_ruta(&d); }
                 if vivo && ui.button("Cerrar Esteno").clicked() { pedir("cerrar"); ctx.send_viewport_cmd(egui::ViewportCommand::Close); }
             });
         }); });

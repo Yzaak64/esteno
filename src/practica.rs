@@ -11,7 +11,7 @@ const FIN: Color32 = Color32::from_rgb(255, 194, 26);
 const GRIS: Color32 = Color32::from_rgb(90, 90, 100);
 const FILAS: [(&str, f32); 4] = [("~1234567890", -1.4), ("QWERTYUIOP[", 0.0), ("ASDFGHJKL;'", 0.25), ("XCVBNM", 1.75)];
 /// Golpes más usados de 2, 3 y 4 teclas, para probar el teclado.
-const COMBOS: [&str; 16] = ["DN", "RC", "SN", "NK", "N;", "GV", "WC", "SVK", "RV;", "EVJ", "DNO", "WFC", "WCK", "SCK;", "QNK;", "WFNK"];
+const COMBOS: [&str; 16] = ["DN", "RC", "SN", "NK", "N;", "GV", "WC", "SVK", "RV;", "EVJ", "DNO", "WFC", "WCK", "SCK;", "XBK;", "WFNK"];
 
 #[derive(Serialize, Deserialize, Default, Clone, PartialEq)]
 #[serde(default)]
@@ -103,7 +103,7 @@ pub fn crear(d: &Diccionario, n: usize, az: &mut Azar) -> Vec<Item> {
             let sabe: String = todas[..=n].iter().map(|l| l.nuevas.as_str()).collect();
             let combos: Vec<&str> = todas[..=n].iter().flat_map(|l| l.combos.iter().map(String::as_str)).collect();
             let pool: Vec<&Palabra> = d.palabras.iter().take(12000).filter(limpia).filter(|p| p.sonido.chars().all(|c| sabe.contains(c)) && d.paquete.dobles.iter().all(|c| combos.contains(&c.1.as_str()) || !p.sonido.contains(&c.1))).collect();
-            let cub: Vec<String> = if l.combos.is_empty() { l.nuevas.chars().map(String::from).collect() } else { l.combos.clone() };
+            let cub: Vec<String> = l.nuevas.chars().map(String::from).chain(l.combos.iter().cloned()).collect();
             let mut v: Vec<&Palabra> = vec![];
             for c in &cub {
                 let x = az.mezcla(pool.iter().filter(|p| p.sonido.contains(c.as_str())).take(25).copied().collect());
@@ -248,7 +248,7 @@ impl Practica {
         if ok {
             if !self.fallo && self.nivel == 0 { self.bien += 1; } else if !self.fallo { self.malas += 1; }
             self.largo += it.w.chars().count() + 1;
-            let mas = self.n.dic.info(&it.w).filter(|p| it.t == T::Atajo && p.atajo.len() < cod.len()).map(|p| format!(" Más corto: {}", separa(&p.atajo))).unwrap_or_default();
+            let mas = self.n.dic.info(&it.w).filter(|p| it.t == T::Atajo && p.atajo.len() < cod.len()).map(|p| format!(" Más corto: {}", separa(&fisico(&p.atajo)))).unwrap_or_default();
             self.msg = (format!("Bien.{mas}"), true); self.avanza();
         } else {
             if !self.fallo { self.malas += 1; self.bien = self.bien.min(self.i as u32); }
@@ -366,11 +366,12 @@ impl Practica {
                     let (mut p, mut j, mut fin) = (0, 0, gs.first().map_or(0, |g| g.chars().count()));
                     for (s, k) in f {
                         if p >= fin && j + 1 < gs.len() { j += 1; fin += gs[j].chars().count(); if modo == Modo::Silabas { ui.label(RichText::new("+").size(20.0)); } }
-                        ficha(ui, &s, &separa(&k), va && j == act && modo != Modo::Junto); p += k.chars().count();
+                        let v = if it.t != T::Letras && gs.get(j).is_some_and(|g| fisico(g) != *g) { k.replace('N', "X") } else { k.clone() };
+                        ficha(ui, &s, &separa(&v), va && j == act && modo != Modo::Junto); p += k.chars().count();
                     }
-                    if va { match gs.get(act) { Some(g) => guia = g.chars().filter(|&k| !escrito.chars().skip(n).any(|x| x == k)).collect(), None => esp = modo != Modo::Junto || it.t == T::Letras } }
+                    if va { match gs.get(act) { Some(g) => { guia = g.chars().filter(|&k| !escrito.chars().skip(n).any(|x| x == k)).collect(); if it.t != T::Letras && fisico(g) != *g { for k in guia.iter_mut() { if *k == 'N' { *k = 'X'; } } } } None => esp = modo != Modo::Junto || it.t == T::Letras } }
                     // La misma palabra, de un solo golpe
-                    if it.t == T::Palabra && gs.len() > 1 { if let Some(p) = self.n.dic.info(&it.w) { let a = self.n.dic.junta(p).unwrap_or(p.atajo.clone()); if !a.is_empty() { ui.add_space(24.0); ui.label(RichText::new("En un solo acorde:").weak()); for k in a.chars() { ficha(ui, &self.n.dic.paquete.etiqueta(k), &k.to_string(), false); } } } }
+                    if it.t == T::Palabra && gs.len() > 1 { if let Some(p) = self.n.dic.info(&it.w) { let a = self.n.dic.junta(p).unwrap_or(p.atajo.clone()); if !a.is_empty() { ui.add_space(24.0); ui.label(RichText::new("En un solo acorde:").weak()); for k in fisico(&a).chars() { ficha(ui, &self.n.dic.paquete.etiqueta(k), &k.to_string(), false); } } } }
                 } else if self.nivel == 1 { ui.label(RichText::new(format!("Suena {}. {}", suena(&self.n.dic, &it.w), pista(&self.n.dic, &it.w))).size(18.0)); }
             }); });
             ui.label(RichText::new(if self.buf.vacio() { " ".into() } else { format!("Llevas: {}{}", separa(&escrito), if self.teclas_visibles() && !va { "    Para corregir: tecla Borrar" } else { "" }) }).monospace());
@@ -391,11 +392,11 @@ impl Practica {
         let q = self.busca.trim().to_string();
         if q.is_empty() { return; }
         let d = &self.n.dic;
-        let fila = |ui: &mut Ui, t: &str, w: &str, c: &str| { ui.add_space(8.0); ui.label(RichText::new(t).strong()); ui.horizontal_wrapped(|ui| for (s, k) in fichas(d, w, c) { ficha(ui, &s, &separa(&k), false); }); };
+        let fila = |ui: &mut Ui, t: &str, w: &str, c: &str| { let acorde = t.starts_with("Atajo") && fisico(c) != c; ui.add_space(8.0); ui.label(RichText::new(t).strong()); ui.horizontal_wrapped(|ui| for (s, k) in fichas(d, w, c) { let k = if acorde { k.replace('N', "X") } else { k }; ficha(ui, &s, &separa(&k), false); }); };
         if !d.paquete.auto {
             let v = d.parecidas(&q);
             if v.is_empty() { ui.label("No está. Deletréala con ~ o agrégala como atajo personal en el menú."); }
-            for p in v { ui.add_space(8.0); ui.label(RichText::new(&p.texto).monospace().size(20.0)); ui.horizontal_wrapped(|ui| { for (s, k) in fichas(d, &p.texto, &p.sonido) { ficha(ui, &s, &separa(&k), false); } if p.atajo != p.sonido { ui.label("   atajo"); for k in p.atajo.chars() { ficha(ui, "", &k.to_string(), false); } } }); }
+            for p in v { ui.add_space(8.0); ui.label(RichText::new(&p.texto).monospace().size(20.0)); ui.horizontal_wrapped(|ui| { for (s, k) in fichas(d, &p.texto, &p.sonido) { ficha(ui, &s, &separa(&k), false); } if p.atajo != p.sonido { ui.label("   atajo"); for k in fisico(&p.atajo).chars() { ficha(ui, "", &k.to_string(), false); } } }); }
         } else if q.contains(' ') {
             let f: Vec<_> = d.lista_frases.iter().filter(|x| x.0.starts_with(&q)).take(8).collect();
             if f.is_empty() { ui.label("Esa frase no está. Puedes agregarla en el menú de Esteno."); }
@@ -408,8 +409,8 @@ impl Practica {
             fila(ui, "Como suena", &p.texto, &p.sonido);
             let sil = self.n.forma.silabas;
             let g = d.golpes_de(p, sil);
-            if g.len() > 1 || sil > 1 { ui.add_space(8.0); ui.label(RichText::new(if sil > 1 { format!("Hasta {sil} sílabas por golpe, cada grupo a la vez") } else { "Por sílabas, cada grupo a la vez".into() }).strong()); ui.horizontal_wrapped(|ui| for (i, x) in g.iter().enumerate() { if i > 0 { ui.label("+"); } for k in x.chars() { ficha(ui, &self.n.dic.paquete.etiqueta(k), &k.to_string(), false); } }); }
-            match d.junta(p) { Some(j) if j != p.atajo => { ui.add_space(8.0); ui.label(RichText::new("Todo junto (NKRO)").strong()); ui.horizontal_wrapped(|ui| for k in j.chars() { ficha(ui, &self.n.dic.paquete.etiqueta(k), &k.to_string(), false); }); } Some(_) => {} None => { ui.label("Todo junto (NKRO): usa el atajo, porque sus teclas completas dan otra palabra más usada o no caben: es una tecla por pulgar y hasta 4 más por mano."); } }
+            if g.len() > 1 || sil > 1 { ui.add_space(8.0); ui.label(RichText::new(if sil > 1 { format!("Hasta {sil} sílabas por golpe, cada grupo a la vez") } else { "Por sílabas, cada grupo a la vez".into() }).strong()); ui.horizontal_wrapped(|ui| for (i, x) in g.iter().enumerate() { if i > 0 { ui.label("+"); } for k in fisico(x).chars() { ficha(ui, &self.n.dic.paquete.etiqueta(k), &k.to_string(), false); } }); }
+            match d.junta(p) { Some(j) if j != p.atajo => { ui.add_space(8.0); ui.label(RichText::new("Todo junto (NKRO)").strong()); ui.horizontal_wrapped(|ui| for k in fisico(&j).chars() { ficha(ui, &self.n.dic.paquete.etiqueta(k), &k.to_string(), false); }); } Some(_) => {} None => { ui.label("Todo junto (NKRO): usa el atajo, porque sus teclas completas dan otra palabra más usada o no caben: es una tecla por pulgar y hasta 4 más por mano."); } }
             if p.media != p.sonido { fila(ui, "Con terminación de una tecla", &p.texto, &p.media); }
             if p.atajo != p.media { fila(ui, "Atajo: sirve en los tres modos", &p.texto, &p.atajo); }
         } else if !d.paquete.espanol() { ui.label("No está en el diccionario. Deletréala con ~ o agrégala en el menú de Esteno."); }

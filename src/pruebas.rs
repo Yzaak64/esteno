@@ -109,7 +109,7 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
         println!("{idioma}: {n} ejemplos de la guía"); assert!(n >= 5, "{idioma} {n}");
     }
     assert_eq!(include_str!("../COMO-FUNCIONA.md"), dic().paquete.guia);
-    for (s, k) in [("sa","AC"),("ka","SC"),("da","DC"),("ra","FC"),("na","GC"),("ma","QC"),("ta","WC"),("pa","EC"),("la","RC"),("ga","TC"),("ba","XC"),("fa","EWC"),("ja","ASC"),("cha","WAC"),("ña","GQC"),("lla","RQC"),("arra","CFQC"),("ar","CJ"),("an","CK"),("as","C;"),("al","CO"),("ak","CL"),("ad","CP"),("ap","CI")] { assert_eq!(teclas(&unidades(s)), k); }
+    for (s, k) in [("sa","AC"),("ka","SC"),("da","DC"),("ra","FC"),("na","GC"),("ma","QC"),("ta","WC"),("pa","EC"),("la","RC"),("ga","TC"),("ba","ESC"),("fa","EWC"),("ja","ASC"),("cha","WAC"),("ña","GQC"),("lla","RQC"),("arra","CFQC"),("ar","CJ"),("an","CK"),("as","C;"),("al","CO"),("ak","CL"),("ad","CP"),("ap","CI")] { assert_eq!(teclas(&unidades(s)), k); }
 }
 
 #[test] fn por_silabas() {
@@ -137,7 +137,7 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
 }
 #[test] fn todo_junto() {
     let mut m = Mesa::nueva(|c| c.modo = Modo::Junto);
-    for g in ["cas", "sa0", "sva", "q[t", "h", "~"] { m.acorde(g); }
+    for g in ["cas", "sav", "sah", "q[t", "h", "~"] { m.acorde(g); }
     m.escribe("wifi "); assert_eq!(m.t, "casa caso cosa wifi ");
 }
 #[test] fn windows_y_mac() { // la parte común: qué teclas pasan, cuáles se bloquean y qué se escribe
@@ -178,7 +178,7 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
     }
 }
 #[test] fn personales_y_perfiles() {
-    let t = std::env::temp_dir().join(format!("esteno-prueba-{}", std::process::id())); std::env::set_var("XDG_CONFIG_HOME", &t); std::env::set_var("XDG_DATA_HOME", &t);
+    let t = std::env::temp_dir().join(format!("esteno-prueba-{}", std::process::id())); std::env::set_var("XDG_CONFIG_HOME", &t); std::env::set_var("XDG_DATA_HOME", &t); carpeta_de_idiomas();
     assert_eq!(config::perfil(), "Principal"); let mut c = Config::default(); c.modo = Modo::Silabas; c.teclados.insert("Externo".into(), Forma { modo: Modo::Silabas, silabas: 3 }); c.guardar().unwrap();
     config::anexar("mis_atajos.csv", "Daniel Pérez | QG").unwrap(); config::anexar("mis_atajos.csv", "a, b 7x | QT").unwrap(); assert_eq!(config::lineas("mis_atajos.csv"), ["Daniel Pérez", "a, b 7x"]); config::quitar("mis_atajos.csv", "a, b 7x").unwrap();
     assert_eq!(config::diccionario(&Config::leer()).propios.len(), 1);
@@ -214,14 +214,14 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
     assert_eq!(escribe("Python", &|_| {}, &["dnui "]), ("def ():".into(), vec![3]));
     let s = escribe("Python", &|_| {}, &["buiH ;'[ 5, tnp Gcny "]); println!("{s:?}"); assert_eq!(escribe("Python", &|_| {}, &["tnph "]).0, "get"); assert_eq!(escribe("JavaScript", &|_| {}, &["qcih "]).0, "map");
     assert_eq!(escribe("Python", &|_| {}, &["fbwmjk [1,2];'x"]).0, "return [1,2];'");
-    assert_eq!(escribe("Python", &|_| {}, &["rqbmamj Gcny "]).0, "userName");
+    assert_eq!(escribe("Python", &|_| {}, &["rqnmamj Gcny "]).0, "userName");
     assert_eq!(escribe("JavaScript", &|c| c.modo = Modo::Junto, &["bui", ";", "'"]).0, "if () {};'");
     assert_eq!(escribe("JavaScript", &|c| c.modo = Modo::Silabas, &["fb", "wmjk", " ", ";"]).0, "return ;");
     // palabras nuevas en inglés: deduce teclas por las letras
     let mut d = de("Inglés"); for w in ["blorfing", "zashnik", "quibbleton"] { assert!(d.agregar(w, None, None), "{w}"); let p = d.info(w).unwrap(); println!("{w} {} {}", p.sonido, p.atajo); }
 }
 #[test] fn un_dedo_por_tecla() { // todo lo que el programa enseña a presionar junto debe caber en las manos
-    assert!(cabe("GTF") && cabe("WFXASJ;") && cabe("ASDFXBJKL;") && !cabe("ASDFG") && !cabe("XC") && !cabe("BN") && !cabe("ASDF1") && !cabe("JKL;0") && cabe("[JKL") && !cabe("[JKL;"));
+    assert!(cabe("GTF") && cabe("WFXASJ;") && cabe("ASDFXBJKL;") && !cabe("ASDFG") && !cabe("CV") && !cabe("BM") && cabe("XC") && cabe("BN") && cabe("VN") && !cabe("CNB") && !cabe("ASDF1") && !cabe("JKL;0") && cabe("[JKL") && !cabe("[JKL;"));
     assert!(codigo_propio("ASDFGR").is_err() && codigo_propio("ASDFX").is_ok() && codigo_propio("CV").is_err());
     for (idioma, ..) in INCLUIDOS {
         let mut d = de(idioma); let mut sil = vec![]; for s in 1..=MAX_SILABAS { d.preparar(s); }
@@ -232,7 +232,7 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
     }
 }
 #[test] fn numeros_en_los_tres_modos() {
-    let dic8 = dic(); let con = |w: &str| dic8.info(w).unwrap().atajo.to_lowercase(); let (se, haya) = (con("sé"), con("haya"));
+    let dic8 = dic(); let con = |w: &str| dic8.info(w).unwrap().atajo.to_lowercase(); let (se, haya) = (con("sé"), con("allá"));
     assert_eq!((se.as_str(), haya.as_str()), ("a9", "rq0"));
     for m in [Modo::Teclas, Modo::Silabas, Modo::Junto] {
         let mut x = Mesa::nueva(|c| c.modo = m);
@@ -242,9 +242,9 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
         x.escribe(" "); x.t.clear(); x.n.reiniciar(); x.escribe("3.5 10:30 22/12/2026 "); assert_eq!(x.t, "3.5 10:30 22/12/2026 ");
     }
     // letra y número: palabra. Si ninguna los usa, el número queda pegado
-    assert_eq!(sale("a9 rq0 scac25 scach7 25scac scac 25 "), "sé haya casa25 caza7 25casa casa 25 "); assert_eq!(sale("a88 "), format!("{}88 ", dic8.buscar("A", false).unwrap().0));
+    assert_eq!(sale("a9 rq0 scac25 scach7 25scac scac 25 "), "sé allá casa25 caza7 25casa casa 25 "); assert_eq!(sale("a88 "), format!("{}88 ", dic8.buscar("A", false).unwrap().0));
     for m in [Modo::Silabas, Modo::Junto] { // el número puede llegar primero, en medio o al final
-        for g in ["rq0", "0rq", "r0q", "q0r"] { let mut x = Mesa::nueva(|c| c.modo = m); x.acorde("sca"); x.escribe(if m == Modo::Junto { "" } else { " " }); x.acorde(g); if m == Modo::Silabas { x.escribe(" "); } assert_eq!(x.t, "casa haya ", "{m:?} {g}"); x.escribe(if m == Modo::Junto { "h" } else { "h " }); assert_eq!(x.t, "casa "); }
+        for g in ["rq0", "0rq", "r0q", "q0r"] { let mut x = Mesa::nueva(|c| c.modo = m); x.acorde("sca"); x.escribe(if m == Modo::Junto { "" } else { " " }); x.acorde(g); if m == Modo::Silabas { x.escribe(" "); } assert_eq!(x.t, "casa allá ", "{m:?} {g}"); x.escribe(if m == Modo::Junto { "h" } else { "h " }); assert_eq!(x.t, "casa "); }
         let mut x = Mesa::nueva(|c| c.modo = m); x.acorde("25sca"); x.escribe(if m == Modo::Junto { "" } else { " " }); assert_eq!(x.t, "25casa "); // nada se pierde
         x.escribe("7 "); x.acorde("sca"); if m == Modo::Silabas { x.escribe(" "); } assert_eq!(x.t, "25casa 7 casa ");
         let mut x = Mesa::nueva(|c| c.modo = m); x.acorde("sca"); x.escribe("25 "); assert_eq!(x.t, if m == Modo::Junto { "casa 25 " } else { "casa25 " });
@@ -302,7 +302,7 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
     for p in &d.palabras { if let Some(n) = p.atajo.chars().find(char::is_ascii_digit) { let _ = n; let vocal = |n: char| "12345".find(n).or("09876".find(n)).unwrap(); let suyas: Vec<usize> = p.sonido.chars().filter_map(|c| "CNBVM".find(c)).collect(); let v = tonica(&p.texto).unwrap(); let ns: Vec<usize> = p.atajo.chars().filter(char::is_ascii_digit).map(vocal).collect(); if !ns.contains(&v) || !ns.iter().all(|x| *x == v || suyas.contains(x)) { raras += 1; } } }
     assert!(raras < 150, "{raras}");
     // tecla por tecla, el número puede ir primero, en medio o al final, y con cualquier mano si nadie más lo usa
-    assert_eq!(sale("9a rq0 0rq r0q ^0rq "), "sé haya haya haya HAYA "); assert_eq!(sale("0Rq "), "Haya "); 
+    assert_eq!(sale("9a rq0 0rq r0q ^0rq "), "sé allá allá allá ALLÁ "); assert_eq!(sale("0Rq "), "Allá "); 
     assert_eq!(sale("25 scac 3.5 1,250 "), "25 casa 3.5 1,250 "); assert_eq!(sale("25scac "), "25casa ");
     let otra = |c: char| "0987654321".chars().nth("1234567890".find(c).unwrap()).unwrap(); let mut probadas = 0;
     for p in d.palabras.iter().filter(|p| p.atajo.chars().filter(char::is_ascii_digit).count() == 1) { let (l, n) = p.atajo.split_at(p.atajo.len() - 1); let x = format!("{l}{}", otra(n.chars().next().unwrap())); if d.ocupante(&x).is_some() { continue; }
@@ -322,4 +322,23 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
         let a = x.n.dic.propios.iter().find(|p| p.1.contains('@')).unwrap().0.to_lowercase(); x.t.clear(); x.n.reiniciar(); x.escribe("`fin`."); x.acorde(&a); if m != Modo::Junto { x.escribe(" "); } assert_eq!(x.t, "fin. ana@correo.com "); // sin mayúscula
     }
     for i in ["Inglés", "Python", "JavaScript"] { let mut x = Mesa::nueva(|_| {}); x.n.dic = de(i); x.escribe("|userId24| |2026| "); assert_eq!(x.extra, [Accion::Deletreada("userId24".into())], "{i}"); assert!(x.n.dic.proponer("userId24").is_some()); }
+}
+#[test] fn dos_e() { // X y N son la misma E; "ie", "ba" y "bien" caben en un golpe
+    let d = dic(); let bien = d.info("bien").unwrap(); assert_eq!(d.golpes_de(bien, 1), ["ESBNK"]); assert_eq!(fisico("ESBNK"), "ESBXK"); assert_eq!(fisico("CNK"), "CNK");
+    for g in ["esbnk", "esbxk", "xbkse"] { for m in [Modo::Silabas, Modo::Junto] { let mut x = Mesa::nueva(|c| c.modo = m); x.acorde(g); if m == Modo::Silabas { x.escribe(" "); } assert_eq!(x.t, "bien ", "{g} {m:?}"); } }
+    assert_eq!(sale("esbxk esbnk esxsxn "), format!("bien bien {} ", d.buscar("ESNSNN", false).unwrap().0)); assert_eq!(sale("~Xbox~"), "Xbox ");
+    assert_eq!(codigo_propio("xqj").as_deref(), Ok("NQJ"));
+    let mut v = Diccionario::default(); v.paquete = serde_json::from_str(INCLUIDOS[1].1).unwrap(); v.cargar("bed\t\tXN'"); assert_eq!(v.info("bed").unwrap().sonido, "ESN'"); // copia de un idioma de antes de la 0.11
+    for (i, ..) in INCLUIDOS { let d = de(i); let mut partidas = 0; for p in &d.palabras { assert!(!p.atajo.contains('X') && !p.sonido.contains('X'), "{i} {}", p.texto); partidas += d.partes(p).0.iter().filter(|g| !cabe(g)).count(); } println!("{i}: sílabas que no caben {partidas}"); }
+}
+fn carpeta_de_idiomas() {
+    crate::idioma::sincronizar().unwrap(); let c = crate::idioma::carpeta();
+    for (n, j, g, p, f) in INCLUIDOS { for (a, x) in [("idioma.json", j), ("guia.md", g), ("palabras.tsv", p), ("frases.txt", f)] { assert_eq!(std::fs::read_to_string(c.join(n).join(a)).unwrap(), **x); } }
+    // un archivo de una versión anterior se actualiza; uno editado se respeta; uno borrado vuelve
+    let l = c.join(".incluidos.json"); let mut m: std::collections::BTreeMap<String, String> = serde_json::from_str(&std::fs::read_to_string(&l).unwrap()).unwrap();
+    std::fs::write(c.join("Inglés/frases.txt"), "vieja").unwrap(); m.insert("Inglés/frases.txt".into(), "93bee17a40e1b4e0".into()); let h = "vieja".bytes().fold(0xcbf29ce484222325u64, |h, b| (h ^ b as u64).wrapping_mul(0x100000001b3)); m.insert("Inglés/frases.txt".into(), format!("{h:016x}")); std::fs::write(&l, serde_json::to_string(&m).unwrap()).unwrap();
+    std::fs::write(c.join("Español/guia.md"), "mía").unwrap(); std::fs::remove_file(c.join("Python/guia.md")).unwrap();
+    crate::idioma::sincronizar().unwrap();
+    assert_eq!(std::fs::read_to_string(c.join("Inglés/frases.txt")).unwrap(), INCLUIDOS[1].4); assert_eq!(std::fs::read_to_string(c.join("Español/guia.md")).unwrap(), "mía"); assert!(c.join("Python/guia.md").is_file()); assert_eq!(crate::idioma::archivo("Español", "guia.md").unwrap(), "mía");
+    std::fs::remove_dir_all(&c).unwrap();
 }

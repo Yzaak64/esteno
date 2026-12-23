@@ -16,35 +16,36 @@ Cambian dos finales: -t va en P y -d en ', porque el inglés los usa mucho. Tamb
 
 ## 2. Vocales
 
-Una tecla para las cortas y dos para las largas:
+Una tecla para las cortas y dos para las largas, una con cada pulgar. La E está en los dos: `N` a la derecha y `X` a la izquierda.
 
 | Sonido | Teclas | Palabra | Teclas |
 |---|---|---|---|
 | A corta | `C` | cat | `S C P` |
-| E corta | `N` | bed | `X N '` |
+| E corta | `N` | bed | `E S N '` |
 | I corta | `B` | sit | `A B P` |
 | O | `V` | hot | `S D V P` |
 | U y vocal débil | `M` | cup | `S M I` |
 | "ei" | `C N` | day | `D C N` |
-| "ii" | `N B` | see | `A N B` |
+| "ii" | `X B` | see | `A X B` |
 | "ai" | `C B` | my | `Q C B` |
 | "ou" | `V M` | go | `T V M` |
-| "uu" | `B M` | food | `E W B M '` |
+| "uu" | `X M` | food | `E W X M '` |
 | "au" | `C M` | now | `G C M` |
-| "oi" | `V B` | boy | `X V B` |
+| "oi" | `V B` | boy | `E S V B` |
 
 La vocal débil, que casi no se oye, siempre es U:
 
 | Palabra | Teclas |
 |---|---|
-| about | `M X C M P` |
+| about | `M E S C M P` |
 
 ## 3. Inicios de dos teclas
 
 | Sonido | Teclas | Cómo recordarlo |
 |---|---|---|
 | F | `E W` | igual que en español |
-| V | `X Q` | B con M |
+| B | `E S` | igual que en español |
+| V | `E Q` | P con M |
 | H | `S D` | K + D |
 | TH | `W D` | T + D |
 | SH | `A D` | S + D |
@@ -84,9 +85,9 @@ La terminación -tion o -sion es U:
 | Palabra | Sonidos | Teclas |
 |---|---|---|
 | think | TH-I-N-K | `W D B K L` |
-| school | S-K-UU-L | `A S B M O` |
+| school | S-K-UU-L | `A S X M O` |
 | world | W-U-R-L-D | `F Q M J O '` |
-| people | P-II / P-U-L | `E N B E M O` |
+| people | P-II / P-U-L | `E X B E M O` |
 
 ## 6. Atajos y palabras que suenan igual
 
@@ -94,9 +95,9 @@ El atajo quita las vocales y las teclas repetidas, y cabe en un acorde: una tecl
 
 | Palabra | Teclas |
 |---|---|
-| to | `W B M` |
-| two | `W B M H` |
-| too | `W B M H 3` |
+| to | `W X M` |
+| two | `W X M H` |
+| too | `W X M H 3` |
 
 Si las vocales y H no alcanzan, el atajo lleva el número de su primera vocal: 1 A, 2 E, 3 I, 4 O, 5 U, o en espejo 0 A, 9 E, 8 I, 7 O, 6 U.
 

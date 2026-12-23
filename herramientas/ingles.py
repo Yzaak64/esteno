@@ -4,13 +4,13 @@ import os, re, sys
 import cmudict, phunspell
 from wordfreq import get_frequency_dict
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'idiomas')
-INI = dict(S='A', Z='A', T='W', K='S', P='E', D='D', R='F', L='R', N='G', M='Q', B='X', G='T',
-           F='EW', V='XQ', HH='SD', CH='WS', SH='AD', TH='WD', DH='WD', JH='DT', ZH='DT', W='FQ', Y='RQ')
+INI = dict(S='A', Z='A', T='W', K='S', P='E', D='D', R='F', L='R', N='G', M='Q', B='ES', G='T',
+           F='EW', V='EQ', HH='SD', CH='WS', SH='AD', TH='WD', DH='WD', JH='DT', ZH='DT', W='FQ', Y='RQ')
 FIN = dict(R='J', N='K', K='L', S=';', Z=';', L='O', P='I', T='P', D="'", M='Y', NG='KY',
            B="I'", G="L'", V='IY', F='UI', TH='UP', DH='UP', SH='UL', CH='UJ', JH="U'", ZH="U'")
 FIN.update(HH='', W='', Y='')
 VOC = dict(AE='C', AA='V', AO='V', IH='B', EH='N', AH='M', UH='M', ER='MJ',
-           EY='CN', IY='NB', AY='CB', OW='VM', UW='BM', AW='CM', OY='VB')
+           EY='CN', IY='NB', AY='CB', OW='VM', UW='NM', AW='CM', OY='VB')
 INICIOS = {tuple(x.split()) for x in ('P L|P R|B L|B R|K L|K R|G L|G R|F L|F R|T R|D R|TH R|SH R|S P|S T|S K|S M|S N|S L|S W|T W|K W|D W|HH W|'
            'S P R|S T R|S K R|S K W|S P L|K Y|P Y|B Y|F Y|M Y|V Y|HH Y|T Y|D Y|N Y|S K Y|S P Y|G W|TH W').split('|')}
 def cabe(s):

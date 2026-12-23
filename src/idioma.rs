@@ -57,13 +57,43 @@ macro_rules! incluidos { ($($n:literal),*) => { &[$(($n, include_str!(concat!(".
 /// (nombre, idioma.json, guia.md, palabras.tsv, frases.txt)
 pub const INCLUIDOS: &[(&str, &str, &str, &str, &str)] = incluidos!["Español", "Inglés", "Python", "JavaScript"];
 
-fn carpeta() -> PathBuf { config::dir_datos().join("idiomas") }
+pub fn carpeta() -> PathBuf { config::dir_datos().join("idiomas") }
+const ARCHIVOS: [&str; 4] = ["idioma.json", "guia.md", "palabras.tsv", "frases.txt"];
+fn incluido(idioma: &str, cual: &str) -> Option<&'static str> {
+    let i = INCLUIDOS.iter().find(|x| x.0 == idioma)?;
+    Some(match cual { "idioma.json" => i.1, "guia.md" => i.2, "palabras.tsv" => i.3, _ => i.4 })
+}
+/// Huella que no cambia entre versiones (FNV-1a).
+fn huella(t: &str) -> String { format!("{:016x}", t.bytes().fold(0xcbf29ce484222325u64, |h, b| (h ^ b as u64).wrapping_mul(0x100000001b3))) }
+/// Deja en la carpeta de la persona los idiomas de esta versión. Lo que ella editó no se toca; lo demás se actualiza.
+pub fn sincronizar() -> std::io::Result<()> {
+    let c = carpeta();
+    let lista = c.join(".incluidos.json");
+    let viejas: BTreeMap<String, String> = fs::read_to_string(&lista).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default();
+    let mut nuevas = viejas.clone();
+    let escribe = |p: &std::path::Path, t: &str| { let x = p.with_extension(format!("tmp{}", std::process::id())); fs::write(&x, t)?; fs::rename(&x, p) };
+    for (n, ..) in INCLUIDOS {
+        fs::create_dir_all(c.join(n))?;
+        for f in ARCHIVOS {
+            let (p, k, t) = (c.join(n).join(f), format!("{n}/{f}"), incluido(n, f).unwrap());
+            let hay = fs::read_to_string(&p).ok();
+            if hay.as_deref() != Some(t) {
+                if hay.is_some_and(|h| viejas.get(&k) != Some(&huella(&h))) { continue; }
+                escribe(&p, t)?;
+            }
+            nuevas.insert(k, huella(t));
+        }
+    }
+    let leeme = "Idiomas de Esteno. Cada carpeta es un idioma:\n\n  idioma.json    teclado, sonidos y lecciones\n  guia.md        guía\n  palabras.tsv   palabras, de la más usada a la menos usada, con su atajo\n  frases.txt     frases de un golpe\n\nPuedes editarlos. Al actualizar Esteno, lo que hayas editado se queda como lo dejaste\ny lo demás se pone al día. Para volver al original de un archivo, bórralo y abre Esteno.\nPara hacer un idioma nuevo, usa \"Copiar idioma para editarlo\" en el menú.\n";
+    if fs::read_to_string(c.join("LEEME.txt")).ok().as_deref() != Some(leeme) { escribe(&c.join("LEEME.txt"), leeme)?; }
+    if nuevas != viejas { escribe(&lista, &serde_json::to_string_pretty(&nuevas).unwrap())?; }
+    Ok(())
+}
 /// Archivo del idioma: primero la carpeta de la persona, luego el incluido.
 pub fn archivo(idioma: &str, cual: &str) -> Option<String> {
     if config::nombre_valido(idioma).is_err() { return None; }
     if let Ok(t) = fs::read_to_string(carpeta().join(idioma).join(cual)) { return Some(t.replace("\r\n", "\n")); }
-    let i = INCLUIDOS.iter().find(|x| x.0 == idioma)?;
-    Some(match cual { "idioma.json" => i.1, "guia.md" => i.2, "palabras.tsv" => i.3, _ => i.4 }.replace("\r\n", "\n"))
+    Some(incluido(idioma, cual)?.replace("\r\n", "\n"))
 }
 pub fn lista() -> Vec<String> {
     let mut v: Vec<String> = INCLUIDOS.iter().map(|x| x.0.to_string()).collect();
@@ -128,7 +158,7 @@ impl Paquete {
         if lista().iter().any(|x| x.to_lowercase() == a.to_lowercase()) { return Err(format!("Ya existe el idioma \"{a}\".")); }
         let d = carpeta().join(a);
         fs::create_dir_all(&d).map_err(|e| e.to_string())?;
-        for f in ["idioma.json", "guia.md", "palabras.tsv", "frases.txt"] { fs::write(d.join(f), archivo(de, f).unwrap_or_default()).map_err(|e| format!("No pude copiar {f}: {e}"))?; }
+        for f in ARCHIVOS { fs::write(d.join(f), archivo(de, f).unwrap_or_default()).map_err(|e| format!("No pude copiar {f}: {e}"))?; }
         Ok(d)
     }
 }

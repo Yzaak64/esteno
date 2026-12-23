@@ -1,4 +1,4 @@
-# Compila Esteno para Linux, Windows y Mac. Al subir una etiqueta como v0.10.0, publica los tres archivos en Releases.
+# Compila Esteno para Linux, Windows y Mac. Al subir una etiqueta como v0.11.0, publica los tres archivos en Releases.
 name: Versiones
 on:
   push:

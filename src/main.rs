@@ -36,6 +36,8 @@ fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     #[cfg(windows)]
     if !a.is_empty() { unsafe { windows_sys::Win32::System::Console::AttachConsole(windows_sys::Win32::System::Console::ATTACH_PARENT_PROCESS); } }
+    // Los idiomas de esta versión, a la vista y editables en la carpeta de la persona
+    if matches!(a.first().map(String::as_str), None | Some("menu" | "practicar" | "guia" | "buscar")) { if let Err(e) = idioma::sincronizar() { eprintln!("No pude guardar los idiomas en su carpeta: {e}"); } }
     let r = match a.first().map(String::as_str) {
         // En Windows y Mac, abrirlo otra vez muestra el menú
         None if !cfg!(target_os = "linux") && ipc::pedir("estado").is_some() => menu::abrir(),
@@ -44,7 +46,7 @@ fn main() {
         Some("practicar") => practica::abrir(false),
         Some("guia") => practica::abrir(true),
         Some(o @ ("estado" | "alternar" | "normal" | "bloquear" | "desbloquear" | "recargar" | "cerrar" | "probar")) => ipc::pedir(o).map(|t| println!("{t}")).ok_or("Esteno no está abierto.".into()),
-        Some("buscar") => { let d = config::diccionario(&config::Config::leer()); match a.get(1).and_then(|w| d.info(w)) { Some(p) => { println!("{}\n  como suena: {}\n  con terminación: {}\n  atajo: {}", p.texto, p.sonido, p.media, p.atajo); Ok(()) } None => Err("No está en el diccionario.".into()) } }
+        Some("buscar") => { let d = config::diccionario(&config::Config::leer()); match a.get(1).and_then(|w| d.info(w)) { Some(p) => { println!("{}\n  como suena: {}\n  con terminación: {}\n  atajo: {}", p.texto, p.sonido, p.media, motor::fisico(&p.atajo)); Ok(()) } None => Err("No está en el diccionario.".into()) } }
         // Para quien prepara un idioma: escribe su palabras.tsv con los atajos calculados
         Some("atajos") => match a.get(1).map(|i| (i, idioma::Paquete::leer(i))) {
             Some((i, Ok(p))) => {

@@ -1,104 +1,104 @@
 texto	atajo	golpes
-self.	AOUI	ANOUI
-return 	FWJK	FB/WMJK
-def ▮():	DUI	DNUI
-if 	UI	BUI
-import 	YEJP	BY/EVJP
-for 	EWJ	EWVJ
-in 	K	BK
-from 	EWFY	EWFMY
-None	GK	GMK
-True	WF	WFBM
-False	EWO;	EWVO;
-else:	O;	NO;
-elif 	RUI	N/RBUI
-print(▮)	EFKP	EFBKP
-len(▮)	RK	RNK
-not 	GP	GVP
-and 	K'	MK'
-or 	J	VJ
+self.	ANOUI	ANOUI
+return 	FWMJK	FB/WMJK
+def ▮():	DUIH	DNUI
+if 	BUI	BUI
+import 	BYEVJP	BY/EVJP
+for 	EWVJ	EWVJ
+in 	BK	BK
+from 	EWFMY	EWFMY
+None	GK6	GMK
+True	WFNM2	WFNM
+False	EWVO;7	EWVO;
+else:	NO;	NO;
+elif 	NRUI	N/RBUI
+print(▮)	EFKP8	EFBKP
+len(▮)	RNK2	RNK
+not 	GVP	GVP
+and 	MK'	MK'
+or 	VJ	VJ
 is 	B;	B;
-class ▮:	SR;	SRC;
-range(▮)	FKU'	FCNKU'
-str(▮)	AWJ	AWMJ
-int(▮)	KP	BKP
-with 	FQUP	FQBUP
-as 	C;	C;
+class ▮:	SRC;	SRC;
+range(▮)	FCNKU'	FCNKU'
+str(▮)	AWJ6	AWMJ
+int(▮)	BKP	BKP
+with 	FQBUP	FQBUP
+as 	C;1	C;
 try:	WFCB	WFCB
-except 	LAIP	BL/ANIP
-raise 	F;	FCN;
+except 	BLAIP	BL/ANIP
+raise 	F;H1	FCN;
 pass	E;	EC;
-while 	FQO	FQCBO
-break	XFL	XFCNL
-continue	SKWGR	SMK/WB/GRQBM
-lambda 	RYD	RCY/DM
-yield 	RQO'	RQNBO'
-assert 	AJP	M/AMJP
-async 	AKL	CN/ABKL
-await 	FQP	M/FQCNP
-global 	TRXO	TRVM/XMO
-finally:	EWGR	EWCB/GM/RNB
-del 	DRP	DB/RNBP
-def __init__(self▮):	BGP	B/GBP
-super().__init__(▮)	AEJ	ABM/EMJ
-if __name__ == "__main__":	QK	QCNK
-open(▮)	EK	VM/EMK
-list(▮)	R;P	RB;P
-dict(▮)	DLP	DBLP
-set(▮)	AP	ANP
-tuple(▮)	WEO	WBM/EMO
-float(▮)	EWRP	EWRVMP
-bool(▮)	XO	XBMO
-input(▮)	KEP	BK/EMP
-enumerate(▮)	GY	NB/GMY
-zip(▮)	AI	ABI
-map(▮)	QI	QCI
-filter(▮)	EWOJ	EWBO/WMJ
-sorted(▮)	AJW'	AVJ/WB'
-sum(▮)	AY	AMY
-min(▮)	QGY	QB/GM/QMY
-max(▮)	QLAY	QCL/AM/QMY
-any(▮)	G	N/GNB
-all(▮)	O	VO
-type(▮)	WI	WCBI
-isinstance(▮)	KAW;	BK/AWMK;
-.append(▮)	EK'	M/ENK'
-.items()	WY;	CB/WMY;
-.keys()	S;	SNB;
-.values()	XQOR;	XQCO/RQBM;
-.join(▮)	DTK	DTVBK
-.split(▮)	AERP	AERBP
-.strip()	AWFI	AWFBI
-.format(▮)	EWJQP	EWVJ/QCP
-.replace(▮)	FER;	FNB/ERCN;
-.lower()	RJ	RVM/MJ
-.upper()	EJ	M/EMJ
-.get(▮)	TP	TNP
-.pop(▮)	EI	EVI
+while 	FQO1	FQCBO
+break	ESFL	ESFCNL
+continue	SKWGR	SMK/WB/GRQNM
+lambda 	RCYD	RCY/DM
+yield 	RQNBO'	RQNBO'
+assert 	MAJPH	M/AMJP
+async 	CNAKL	CN/ABKL
+await 	MFQP	M/FQCNP
+global 	TRVMESO	TRVM/ESMO
+finally:	EWGR0	EWCB/GM/RNB
+del 	DRNBP	DB/RNBP
+def __init__(self▮):	BGP3	B/GBP
+super().__init__(▮)	ANMEJ	ANM/EMJ
+if __name__ == "__main__":	QK1	QCNK
+open(▮)	VMEK	VM/EMK
+list(▮)	R;P8	RB;P
+dict(▮)	DBLPH	DBLP
+set(▮)	ANP	ANP
+tuple(▮)	WNMEO2	WNM/EMO
+float(▮)	EWRP7	EWRVMP
+bool(▮)	ESO9	ESNMO
+input(▮)	KEMPH	BK/EMP
+enumerate(▮)	NBGY	NB/GMY
+zip(▮)	AI3	ABI
+map(▮)	QCI	QCI
+filter(▮)	EWBOJ8	EWBO/WMJ
+sorted(▮)	AVJWB'	AVJ/WB'
+sum(▮)	AMY	AMY
+min(▮)	QBGY	QB/GM/QMY
+max(▮)	QLAMY	QCL/AM/QMY
+any(▮)	NGB	N/GNB
+all(▮)	VO	VO
+type(▮)	WIH	WCBI
+isinstance(▮)	BKAW;3	BK/AWMK;
+.append(▮)	MEK'H	M/ENK'
+.items()	CBWY;	CB/WMY;
+.keys()	SNB;2	SNB;
+.values()	EQORNM;	EQCO/RQNM;
+.join(▮)	DTVBK7	DTVBK
+.split(▮)	AERBP	AERBP
+.strip()	AWFBI	AWFBI
+.format(▮)	EWJQCP	EWVJ/QCP
+.replace(▮)	FER;H	FNB/ERCN;
+.lower()	RVMJH	RVM/MJ
+.upper()	EJ6	M/EMJ
+.get(▮)	TNP	TNP
+.pop(▮)	EVI	EVI
 .sort()	AVJP	AVJP
-.read()	F'	FNB'
-.write(▮)	FP	FCBP
-Exception	LAIU	BL/ANIU
-ValueError	XQORFJ	XQCO/RQBM/N/FMJ
-TypeError	WEFJ	WCB/EN/FMJ
-KeyError	SFJ	SNB/N/FMJ
+.read()	FNB'	FNB'
+.write(▮)	FCBP	FCBP
+Exception	BLAIU	BL/ANIU
+ValueError	EQORFJ	EQCO/RQNM/N/FMJ
+TypeError	WCBEFJ0	WCB/EN/FMJ
+KeyError	SNBFJH	SNB/N/FMJ
 *args	JL';	VJL';
 **kwargs	SFQJL';	SFQVJL';
-f"▮"	EWJY	EWVJY
-"""▮"""	DL	DVL
-import os	N;4	VM/N;
-import sys	A;	AB;
-import json	DTAK	DTCN/AMK
-import re	F	FNB
-import numpy as np	GYE	GMY/ECB
-import pandas as pd	EKD;	ECK/DM;
-@property	EFVJW	EFV/EMJ/WNB
-@staticmethod	AWL	AWC/WBL
-@dataclass	DWSR;	DCN/WM/SRC;
- == 	SFQO	NB/SFQMO
- != 	DEWJKP	DB/EWMJ/MKP
- += 	ER;	ERM;
- -= 	QG;	QCB/GM;
- -> 	CF	C/FVM
- >= 	TFWJ	TFCN/WMJ
- <= 	R;	RN;
+f"▮"	EWVJY	EWVJY
+"""▮"""	DL7	DVL
+import os	N;H	VM/N;
+import sys	A;8	AB;
+import json	DTCNAKH	DTCN/AMK
+import re	FNB	FNB
+import numpy as np	GMYE	GMY/ECB
+import pandas as pd	EKDM;	ECK/DM;
+@property	EFVJWN	EFV/EMJ/WNB
+@staticmethod	AWCLH	AWC/WBL
+@dataclass	DCNWSR;	DCN/WM/SRC;
+ == 	SFQMO	NB/SFQMO
+ != 	DEWJKPH	DB/EWMJ/MKP
+ += 	ER;6	ERM;
+ -= 	QCBG;H	QCB/GM;
+ -> 	CFH	C/FVM
+ >= 	TFWMJ	TFCN/WMJ
+ <= 	RN;	RN;

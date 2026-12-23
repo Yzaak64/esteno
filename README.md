@@ -88,15 +88,15 @@ Descarga el archivo de tu sistema en [**Releases**](../../releases/latest).
 
 | Sistema | Archivo | Estado |
 |---|---|---|
-| Linux de 64 bits | `esteno-0.10.0-linux.tar.gz` | probado en CachyOS con KDE Plasma |
-| Windows de 64 bits | `esteno-0.10.0-windows.zip` | nuevo; probado solo con Wine |
-| Mac (Intel y Apple Silicon) | `esteno-0.10.0-mac.zip` | experimental; sin probar en una Mac |
+| Linux de 64 bits | `esteno-0.11.0-linux.tar.gz` | probado en CachyOS con KDE Plasma |
+| Windows de 64 bits | `esteno-0.11.0-windows.zip` | nuevo; probado solo con Wine |
+| Mac (Intel y Apple Silicon) | `esteno-0.11.0-mac.zip` | experimental; sin probar en una Mac |
 
 ### Linux
 
 ```sh
-tar xzf esteno-0.10.0-linux.tar.gz
-./esteno-0.10.0/instalar.sh
+tar xzf esteno-0.11.0-linux.tar.gz
+./esteno-0.11.0/instalar.sh
 ```
 
 ### Windows
@@ -119,7 +119,7 @@ Necesitas [Rust](https://rustup.rs) y, en Linux, un compilador de C (`base-devel
 | Windows | `./empaquetar-windows.ps1` |
 | Mac | `./empaquetar-mac.sh` |
 
-Al subir una etiqueta como `v0.10.0`, GitHub compila los tres y los publica en Releases (`.github/workflows/versiones.yml`).
+Al subir una etiqueta como `v0.11.0`, GitHub compila los tres y los publica en Releases (`.github/workflows/versiones.yml`).
 
 **Permiso de teclado en Linux:** para funcionar, el instalador da a tu usuario acceso para leer los teclados. Otros programas que
 abras también podrían leer lo que tecleas. `./desinstalar.sh` quita ese permiso.
@@ -139,16 +139,16 @@ No escribes letras, escribes sonidos. La mano izquierda empieza la sílaba, los 
 ```
 Q:M  W:T  E:P  R:L  T:G  | Y:-ente U:-ción I:-p/b O:-l P:-d/t
 A:S  S:K  D:D  F:R  G:N  | H:*  J:-r K:-n L:-k/g ;:-s ':-do
-          X:B  C:A  V:O  B:I  N:E  M:U
+          X:E  C:A  V:O  B:I  N:E  M:U
 ```
 
-Seis sonidos usan dos teclas: F = `E W`, J = `A S`, CH = `W A`, Ñ = `G Q`, LL/Y = `R Q`, RR = `F Q`.
+Siete sonidos usan dos teclas: B = `E S`, F = `E W`, J = `A S`, CH = `W A`, Ñ = `G Q`, LL/Y = `R Q`, RR = `F Q`.
 
 | Palabra | Sonidos | Completa | Atajo |
 |---|---|---|---|
 | casa | KA-SA | `S C A C` | `S A` |
-| trabajo | TRA-BA-JO | `W F C X C A S V` | `W F X A S` |
-| ventana | BEn-TA-NA | `X N K W C G C` | `X K W G` |
+| trabajo | TRA-BA-JO | `W F C E S C A S V` | `W F E S` |
+| ventana | BEn-TA-NA | `E S N K W C G C` | `E S K W G` |
 
 El atajo quita las vocales y las teclas repetidas, y siempre cabe en un acorde: una tecla por pulgar y hasta cuatro más por mano. La explicación completa está en [**COMO-FUNCIONA.md**](COMO-FUNCIONA.md).
 
@@ -224,7 +224,7 @@ En Linux. En Windows todo está en `%APPDATA%\Esteno`, y en Mac en `~/Library/Ap
 | `~/.config/esteno/` | perfil Principal: configuración, palabras, frases, atajos y avance |
 | `~/.config/esteno/perfiles/NOMBRE/` | lo mismo, para cada perfil |
 | `~/.config/esteno/teclados.json` | máximo de teclas detectado en cada teclado |
-| `~/.local/share/esteno/idiomas/` | idiomas propios |
+| `~/.local/share/esteno/idiomas/` | los cuatro idiomas y los tuyos, para editarlos |
 | `~/.local/bin/esteno` | el programa |
 
 Para llevar tus atajos a otra computadora, copia `~/.config/esteno`.

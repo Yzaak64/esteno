@@ -1,100 +1,100 @@
 texto	atajo	golpes
-const 	SK;P	SVK;P
-let 	RP	RNP
-return 	FWJK	FB/WMJK
-function ▮() {}	EWKLU	EWMKLU
-if (▮) {}	UI	BUI
-else {▮}	O;	NO;
-else if (▮) {}	OAUI	NO/ABUI
-for (▮) {}	EWJ	EWVJ
-while (▮) {}	FQO	FQCBO
- => 	F	C/FVM
-(▮) => {}	EWKL	EWMKL
-this.	WD;	WDB;
-new 	G	GBM
-true	WF	WFBM
-false	EWO;	EWVO;
-null	GO	GMO
-undefined	KDEW'	MK/DB/EWCBK'
-import 	YEJP	BY/EVJP
-export 	LAEJP	NL/AEVJP
-default 	DEWOP	DB/EWVOP
-from 	EWFY	EWFMY
-class ▮ {}	SR;	SRC;
-extends 	LAWK';	BL/AWNK';
-constructor(▮) {}	SKAWFLJ	SMK/AWFML/WMJ
-super(▮)	AEJ	ABM/EMJ
-async 	AKL	CN/ABKL
-await 	FQP	M/FQCNP
+const 	SVK;P	SVK;P
+let 	RNP2	RNP
+return 	FWMJK	FB/WMJK
+function ▮() {}	EWMKLU	EWMKLU
+if (▮) {}	BUI	BUI
+else {▮}	NO;	NO;
+else if (▮) {}	NOAUI	NO/ABUI
+for (▮) {}	EWVJ	EWVJ
+while (▮) {}	FQO1	FQCBO
+ => 	CFH	C/FVM
+(▮) => {}	EWMKL	EWMKL
+this.	WDB;	WDB;
+new 	GH2	GNM
+true	WFNM	WFNM
+false	EWO;H	EWVO;
+null	GMO	GMO
+undefined	KDEWCB'	MK/DB/EWCBK'
+import 	BYEVJP	BY/EVJP
+export 	NLAEVJP	NL/AEVJP
+default 	DBEWOP	DB/EWVOP
+from 	EWFMY	EWFMY
+class ▮ {}	SRC;	SRC;
+extends 	LAWNK';	BL/AWNK';
+constructor(▮) {}	SMKAWFLJ	SMK/AWFML/WMJ
+super(▮)	ANMEJ	ANM/EMJ
+async 	CNAKL	CN/ABKL
+await 	MFQP	M/FQCNP
 try {▮}	WFCB	WFCB
-catch (▮) {}	SUJ	SCUJ
-finally {▮}	EWGR	EWCB/GM/RNB
-throw new Error(▮)	WDF	WDFVM
-switch (▮) {}	AFQUJ	AFQBUJ
-case 	S;	SCN;
-break	XFL	XFCNL
-continue	SKWGR	SMK/WB/GRQBM
-typeof 	WI	WCBI
-instanceof 	KAW;	BK/AWMK;
-of 	IY	MIY
-in 	K	BK
-var 	XQJ	XQVJ
-delete 	DRP	DB/RNBP
-console.log(▮)	RL'	RVL'
-console.error(▮)	FJ	N/FMJ
-document.	DSRQKP	DV/SRQM/QNKP
-document.querySelector(▮)	SFQ	SFQNB/FNB
-document.getElementById(▮)	RQKP	N/RM/QMKP
-addEventListener(▮)	RAGJ	RB/AM/GMJ
-window.	FQKD	FQBK/DVM
-fetch(▮)	EWUJ	EWNUJ
-.then(▮)	WDK	WDNK
-.map(▮)	QI	QCI
-.filter(▮)	EWOJ	EWBO/WMJ
-.reduce(▮)	FD;	FM/DBM;
-.forEach(▮)	UJ	NBUJ
-.find(▮)	EWK'	EWCBK'
-.includes(▮)	KSR';	BK/SRBM';
-.push(▮)	EUL	EMUL
-.pop()	EI	EVI
-.slice(▮)	AR;	ARCB;
-.splice(▮)	AER;	AERCB;
-.join(▮)	DTK	DTVBK
-.split(▮)	AERP	AERBP
-.replace(▮)	FER;	FNB/ERCN;
-.trim()	WFY	WFBY
-.toString()	WAFKY	WBM/AWFBKY
-.length	RKLUP	RNKLUP
-.value	XQOR	XQCO/RQBM
-.innerHTML	SDWQO	SDWQMO
-.textContent	WL;P	WNL;P
-.classList.	SRA;P	SRC/ARB;P
-JSON.parse(▮)	EJ;	EVJ;
-JSON.stringify(▮)	DTAK	DTCN/AMK
-Object.keys(▮)	SN;2	SNB;
-Object.values(▮)	XQOR;	XQCO/RQBM;
-Object.entries(▮)	KWF;	NK/WFNB;
-Array.isArray(▮)	J	MJ/CN
-Math.	QUP	QCUP
-Math.floor(▮)	EWRJ	EWRVJ
-Math.random()	FKDY	FCK/DMY
-Promise.all(▮)	EFQ;	EFV/QM;
-parseInt(▮)	KP	BKP
-parseFloat(▮)	EWRP	EWRVMP
-Number(▮)	GYXJ	GMY/XMJ
-String(▮)	AWJ	AWMJ
-setTimeout(▮)	WQP	WCB/QCMP
-setInterval(▮)	KWJXQO	BK/WMJ/XQMO
-require(▮)	FSQJ	FNB/SFQCB/MJ
-module.exports = 	QDTO	QV/DTBMO
-`${▮}`	WYERP	WNY/ERMP
-${▮}	DRJ	DV/RMJ
- === 	SFQO	NB/SFQMO
- !== 	DEWJKP	DB/EWMJ/MKP
- && 	K'	MK'
+catch (▮) {}	SUJ1	SCUJ
+finally {▮}	EWGR0	EWCB/GM/RNB
+throw new Error(▮)	WDFVM7	WDFVM
+switch (▮) {}	AFQBUJ	AFQBUJ
+case 	SCN;	SCN;
+break	ESFL	ESFCNL
+continue	SKWGR	SMK/WB/GRQNM
+typeof 	WIH	WCBI
+instanceof 	BKAW;3	BK/AWMK;
+of 	MIY	MIY
+in 	BK	BK
+var 	EQVJH	EQVJ
+delete 	DRNBP	DB/RNBP
+console.log(▮)	RL'7	RVL'
+console.error(▮)	NFJ	N/FMJ
+document.	DVSRQKP	DV/SRQM/QNKP
+document.querySelector(▮)	SFQ9	SFQNB/FNB
+document.getElementById(▮)	NRQMKP	N/RM/QMKP
+addEventListener(▮)	RBAGJ	RB/AM/GMJ
+window.	FQBKDV	FQBK/DVM
+fetch(▮)	EWUJH	EWNUJ
+.then(▮)	WDNK9	WDNK
+.map(▮)	QCI	QCI
+.filter(▮)	EWBOJ8	EWBO/WMJ
+.reduce(▮)	FDNM;	FM/DNM;
+.forEach(▮)	NBUJ	NBUJ
+.find(▮)	EWCBK'	EWCBK'
+.includes(▮)	BKSR';	BK/SRNM';
+.push(▮)	EMUL	EMUL
+.pop()	EVI	EVI
+.slice(▮)	AR;1	ARCB;
+.splice(▮)	AER;0	AERCB;
+.join(▮)	DTVBK7	DTVBK
+.split(▮)	AERBP	AERBP
+.replace(▮)	FER;H	FNB/ERCN;
+.trim()	WFBY	WFBY
+.toString()	WNMAFKY9	WNM/AWFBKY
+.length	RNKLUP	RNKLUP
+.value	EQORNM	EQCO/RQNM
+.innerHTML	SDWQOH	SDWQMO
+.textContent	WNL;P	WNL;P
+.classList.	SRCA;PH	SRC/ARB;P
+JSON.parse(▮)	EJ;7	EVJ;
+JSON.stringify(▮)	DTCNAKH	DTCN/AMK
+Object.keys(▮)	SNB;2	SNB;
+Object.values(▮)	EQORNM;	EQCO/RQNM;
+Object.entries(▮)	KWFNB;9	NK/WFNB;
+Array.isArray(▮)	JCNH	MJ/CN
+Math.	QUPH	QCUP
+Math.floor(▮)	EWRVJ	EWRVJ
+Math.random()	FCKDMY	FCK/DMY
+Promise.all(▮)	EFQM;	EFV/QM;
+parseInt(▮)	BKP	BKP
+parseFloat(▮)	EWRP7	EWRVMP
+Number(▮)	GMYESJ	GMY/ESMJ
+String(▮)	AWJ6	AWMJ
+setTimeout(▮)	WQCMP	WCB/QCMP
+setInterval(▮)	KWJEQMO	BK/WMJ/EQMO
+require(▮)	FNBSQJ9	FNB/SFQCB/MJ
+module.exports = 	QVDTO	QV/DTNMO
+`${▮}`	WNYERP	WNY/ERMP
+${▮}	DVRMJ	DV/RMJ
+ === 	SFQMO	NB/SFQMO
+ !== 	DEWJKPH	DB/EWMJ/MKP
+ && 	MK'	MK'
  || 	VJ	VJ
- += 	ER;	ERM;
- -= 	QG;	QCB/GM;
- >= 	TFWJ	TFCN/WMJ
- <= 	R;	RN;
- ?? 	SFQ;WK	SFQN;/WSMK
+ += 	ER;6	ERM;
+ -= 	QCBG;H	QCB/GM;
+ >= 	TFWMJ	TFCN/WMJ
+ <= 	RN;	RN;
+ ?? 	SFQN;WMK	SFQN;/WSMK

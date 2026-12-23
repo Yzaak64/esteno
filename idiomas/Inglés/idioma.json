@@ -12,7 +12,7 @@
   "D": "D",
   "F": "R",
   "G": "N",
-  "X": "B",
+  "X": "E",
   "C": "A",
   "V": "O",
   "B": "I",
@@ -42,12 +42,16 @@
  },
  "dobles": [
   [
+   "B",
+   "ES"
+  ],
+  [
    "F",
    "EW"
   ],
   [
    "V",
-   "XQ"
+   "EQ"
   ],
   [
    "H",
@@ -95,7 +99,7 @@
   ],
   [
    "uu",
-   "BM"
+   "NM"
   ],
   [
    "au",
@@ -227,7 +231,7 @@
   ],
   [
    "oo",
-   "BM"
+   "NM"
   ],
   [
    "ai",
@@ -275,7 +279,7 @@
   ],
   [
    "bb",
-   "X",
+   "ES",
    "I'"
   ],
   [
@@ -360,7 +364,7 @@
   ],
   [
    "b",
-   "X",
+   "ES",
    "I'"
   ],
   [
@@ -440,7 +444,7 @@
   ],
   [
    "v",
-   "XQ",
+   "EQ",
    "IY"
   ],
   [
@@ -542,8 +546,10 @@
   },
   {
    "t": "P, R, L, N, M, B, G",
-   "nuevas": "EFRGQXT",
-   "combos": [],
+   "nuevas": "EFRGQT",
+   "combos": [
+    "ES"
+   ],
    "tipo": "silabas",
    "teoria": [
     "Iguales que en español:",
@@ -552,7 +558,7 @@
     "| R | L | leg",
     "| G | N | net",
     "| Q | M | man",
-    "| X | B | bed",
+    "| E S | B | P con K: bed",
     "| T | G | get"
    ],
    "lista": [
@@ -561,10 +567,10 @@
     "le=RN",
     "ne=GN",
     "ma=QC",
-    "be=XN",
+    "be=ESN",
     "ge=TN",
     "pla=ERC",
-    "bri=XFB",
+    "bri=ESFB",
     "gra=TFC"
    ]
   },
@@ -592,7 +598,7 @@
     "| L | -k | back",
     "| I | -p | stop",
     "| Y | -m | from",
-    "Ahora puedes juntar varias finales: \"best\" es X N ; P."
+    "Ahora puedes juntar varias finales: \"best\" es E S N ; P."
    ]
   },
   {
@@ -607,7 +613,7 @@
    "teoria": [
     "Dos vocales juntas forman una vocal larga:",
     "| C N | \"ei\" | day",
-    "| N B | \"ii\" | see",
+    "| X B | \"ii\" | see: la E con el pulgar izquierdo, en X",
     "| C B | \"ai\" | my"
    ]
   },
@@ -616,14 +622,14 @@
    "nuevas": "",
    "combos": [
     "VM",
-    "BM",
+    "NM",
     "CM",
     "VB"
    ],
    "tipo": "palabras",
    "teoria": [
     "| V M | \"ou\" | go",
-    "| B M | \"uu\" | too",
+    "| X M | \"uu\" | too: E con U, como \"new\"",
     "| C M | \"au\" | now",
     "| V B | \"oi\" | boy"
    ]
@@ -634,14 +640,14 @@
    "combos": [
     "SD",
     "EW",
-    "XQ"
+    "EQ"
    ],
    "tipo": "palabras",
    "teoria": [
     "Sonidos de dos teclas:",
     "| S D | H | he, have",
     "| E W | F | igual que en español",
-    "| X Q | V | una B con M: very"
+    "| E Q | V | P con M: very"
    ]
   },
   {
@@ -729,9 +735,9 @@
    "tipo": "lista",
    "teoria": [
     "Si dos palabras suenan igual, la más usada va normal y la otra lleva H (el *) al final.",
-    "| W B M | to |",
-    "| W B M H | two |",
-    "| W B M H 3 | too |"
+    "| W X M | to |",
+    "| W X M H | two |",
+    "| W X M H 3 | too |"
    ],
    "lista": [
     "to",

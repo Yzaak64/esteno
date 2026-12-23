@@ -39,16 +39,15 @@ Inicio de sílaba, mano izquierda:
 | P | `E` | |
 | L | `R` | |
 | G | `T` | suave: gato, guitarra |
-| B | `X` | también V: vaca |
 
-Vocales. El pulgar izquierdo tiene `X` `C` `V` y el derecho `B` `N` `M`, tres teclas cada uno:
+Vocales. El pulgar izquierdo tiene `X` `C` `V` y el derecho `B` `N` `M`, tres teclas cada uno. La E está en los dos:
 
 | Sonido | Tecla |
 |---|---|
 | A | `C` |
 | O | `V` |
 | I | `B` |
-| E | `N` |
+| E | `N` o `X` |
 | U | `M` |
 
 Final de sílaba, mano derecha:
@@ -67,10 +66,13 @@ Varias posiciones vienen de Plover, un programa libre de estenografía. Las dem�
 
 ## 3. Sonidos de dos teclas
 
-La mano izquierda tiene 11 teclas y el español tiene 17 sonidos de inicio. Los seis que faltan usan pares que nunca empiezan una sílaba en español, así que no se confunden:
+Usa la E del pulgar que esté libre. En "bien", el derecho hace la I (`B`) y el izquierdo la E (`X`). Si las dos están libres, da igual.
+
+La mano izquierda tiene 10 teclas y el español tiene 17 sonidos de inicio. Los siete que faltan usan pares que nunca empiezan una sílaba en español, así que no se confunden:
 
 | Sonido | Teclas | Cómo recordarlo |
 |---|---|---|
+| B | `E S` | P + K; también V: vaca |
 | F | `E W` | P + T |
 | J | `A S` | S + K; también ge y gi |
 | CH | `W A` | T + S, como suena |
@@ -94,10 +96,10 @@ La mano izquierda tiene 11 teclas y el español tiene 17 sonidos de inicio. Los 
 | Palabra | Sonidos | Teclas |
 |---|---|---|
 | casa | KA-SA | `S C A C` |
-| trabajo | TRA-BA-JO | `W F C X C A S V` |
-| hablar | A-BLAr | `C X R C J` |
+| trabajo | TRA-BA-JO | `W F C E S C A S V` |
+| hablar | A-BLAr | `C E S R C J` |
 | campo | KAn-PO | `S C K E V` |
-| ventana | BEn-TA-NA | `X N K W C G C` |
+| ventana | BEn-TA-NA | `E S N K W C G C` |
 | guitarra | GI-TA-RRA | `T B W C F Q C` |
 
 Tecla por tecla, esto funciona con cualquier palabra del diccionario, aunque nunca la hayas practicado.
@@ -116,8 +118,8 @@ Un atajo tiene menos teclas que la palabra completa. Escribe las consonantes, si
 
 | Palabra | Consonantes | Atajo |
 |---|---|---|
-| trabajo | T-R-B-J | `W F X A S` |
-| ventana | B-n-T-N | `X K W G` |
+| trabajo | T-R-B-J | `W F E S` |
+| ventana | B-n-T-N | `E S K W G` |
 | amigo | M-G | `Q T` |
 
 Si esas teclas ya dan otra palabra más usada, se busca una forma libre: con la primera vocal, la última, las dos, todas o con el *. Si aún choca, lleva el número de su vocal fuerte, la que suena más:
@@ -130,31 +132,33 @@ Si esas teclas ya dan otra palabra más usada, se busca una forma libre: con la 
 | Palabra | Atajo | Por qué |
 |---|---|---|
 | sé | `A 9` | S y la e fuerte |
-| haya | `R Q 0` | LL y la a fuerte |
-| prensa | `E F K A 9` | P, R, -n, S y la e fuerte |
+| allá | `R Q 0` | LL y la a fuerte |
+| mala | `Q R 1` | M, L y la a fuerte |
 
 Usa el número de la mano con menos teclas. El de la otra mano también sirve si no es de otra palabra. Puede ir antes, en medio o después de las letras.
 
-Si con un número todavía choca, lleva dos: la vocal fuerte y otra de sus vocales. "Boza" es `X A H 1 7`: B, S, *, a y o. Son muy pocas palabras.
+Si con un número todavía choca, lleva dos: la vocal fuerte y otra de sus vocales. "Lavo" es `R E S 0 7`: L, B, a y o. Son muy pocas palabras.
 
 Estas cuatro tienen las mismas consonantes, K-S:
 
 | Palabra | Atajo | Por qué |
 |---|---|---|
 | casa | `S A` | es la más usada |
-| cosa | `S V A` | agrega la O |
+| caso | `S A V` | agrega la O |
 | queso | `S N A` | agrega la E |
-| caso | `S A 0` | S C A ya es "casa" completa, así que lleva el número de la a fuerte |
+| cosa | `S A H` | con la O ya es "caso", que se usa más, así que lleva * |
 
 Todos los atajos se pueden presionar en un solo acorde, con un dedo por tecla:
 
 | Dedo | Teclas a la vez |
 |---|---|
-| pulgar izquierdo | una de X C V |
-| pulgar derecho | una de B N M |
+| pulgar izquierdo | una de X C V: E, A, O |
+| pulgar derecho | una de B N M: I, E, U |
 | los otros cuatro de cada mano | hasta cuatro |
 
-Si a un pulgar le tocan dos teclas, se queda la consonante: "haber" es `X J 9`, sin A.
+Si a una mano le tocan más de cuatro teclas, se quitan las últimas: en "trabajo" la J pediría un quinto dedo, así que el atajo se queda en T, R y B.
+
+Con la E en los dos pulgares caben casi todas las parejas de vocales, una en cada pulgar. La única pareja que nunca cabe es A con O, o I con U.
 
 ## 8. Palabras que suenan igual
 
@@ -227,23 +231,23 @@ Las teclas son siempre las mismas. Solo cambia cuántas presionas a la vez:
 
 Por sílabas puedes elegir cuántas van en cada golpe, de 1 a 4. Con 2, "computadora" se escribe en cuatro golpes en lugar de cinco. Es un máximo: siempre puedes presionar menos.
 
-Una sílaba que pide dos teclas al mismo pulgar va en dos golpes: "ba" es X y luego C; "bien" es X B y luego N K. Pasa en unas 6 de cada 100 sílabas. Para escribir esas palabras de una sola vez, usa su atajo: "bien" es `X K`.
+Casi todas las sílabas caben en un golpe, también "ba" (`E S C`) y "bien" (`E S X B K`). Las pocas con I y U juntas, como "rui", van en dos: pasa en unas 3 de cada 1,000.
 
 | Sílabas por golpe | Teclas que debe detectar el teclado | Golpes por palabra, en promedio |
 |---|---|---|
-| 1 | 3 | 2.0 |
-| 2 | 5 | 1.5 |
-| 3 | 6 | 1.5 |
-| 4 | 6 | 1.5 |
+| 1 | 3 | 1.9 |
+| 2 | 5 | 1.4 |
+| 3 | 6 | 1.3 |
+| 4 | 6 | 1.3 |
 
 Con esas teclas caben al menos 9 de cada 10 golpes. Pasar de 2 sílabas casi no ahorra, porque los pulgares se ocupan. Mientras más sílabas juntas, más palabras comparten las mismas teclas: gana la más usada y la otra se escribe con golpes más cortos o con su atajo.
 
-Todo junto, la tecla que se repite se presiona una sola vez. Así sale cerca del 66% de lo que se escribe; el resto usa su atajo, que también es un solo acorde. Si dos palabras tienen las mismas teclas, gana la más usada y la otra se escribe con su atajo:
+Todo junto, la tecla que se repite se presiona una sola vez. Así sale cerca del 72% de lo que se escribe; el resto usa su atajo, que también es un solo acorde. Si dos palabras tienen las mismas teclas, gana la más usada y la otra se escribe con su atajo:
 
 | Palabra | Todo junto |
 |---|---|
 | todo | `W V '` |
-| cosa | `S V A` |
+| caso | `S A V` |
 
 Por sílabas, el orden dentro de cada golpe casi nunca importa. Si sale otra palabra parecida, como "dio" y "doy", presiona esas teclas una tras otra, en orden. Puedes presionar el espacio mientras sueltas la última sílaba.
 
@@ -265,7 +269,7 @@ En la ventana de práctica, "Probar teclado" te dice cuáles modos puedes usar.
 
 ## 12. Qué memorizar y qué deducir
 
-- Memoriza las teclas de los sonidos y los seis pares.
+- Memoriza las teclas de los sonidos y los siete pares.
 - Deduce cualquier palabra completa.
 - Aprende los atajos con el uso. La regla acierta muchas veces, pero no siempre puedes saber qué palabra ganó. Si dudas, escríbela completa.
 
