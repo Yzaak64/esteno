@@ -1,0 +1,15 @@
+ESTENO 0.6 PARA MAC
+
+1. Mueve Esteno.app a Aplicaciones.
+2. Ábrela. No está firmada con una cuenta de desarrollador de Apple, así que la primera vez
+   macOS la bloquea: ve a Ajustes, Privacidad y seguridad, y presiona "Abrir de todos modos".
+3. En Ajustes, Privacidad y seguridad, activa Esteno en "Accesibilidad" y en
+   "Monitoreo de entrada". Si no responde, ciérrala y ábrela otra vez.
+
+Cmd+Ctrl+Option   entrar y salir del steno
+Cmd+Ctrl+Shift    abrir o cerrar el menú
+
+- El modo por teclado no distingue entre dos teclados: se usa uno para todos.
+- Tus datos están en ~/Library/Application Support/Esteno.
+- Al cambiar de versión, macOS puede pedir los permisos otra vez: quita Esteno de las dos
+  listas y vuelve a agregarla.

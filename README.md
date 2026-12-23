@@ -1,13 +1,14 @@
 # Esteno
 
-**Estenografía en español con un teclado normal, en cualquier programa de Linux.** Escribes como suena,
-por sílabas o con atajos, y Esteno pone la ortografía en Word, el navegador, la terminal o donde estés.
+**Estenografía con un teclado normal, en cualquier programa.** Escribes como suena, por sílabas o con atajos,
+y Esteno pone la ortografía en Word, el navegador, la terminal o donde estés. En español, inglés, Python y JavaScript,
+para Linux, Windows y Mac.
 Incluye lecciones para aprender desde cero. Hecho en Rust con [egui](https://github.com/emilk/egui).
 
 <a href="https://www.buymeacoffee.com/Yzaak64" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-green.png" alt="Buy Me A Coffee" height="60" width="217"></a>
 
-> *English:* Spanish stenography for Linux using a regular keyboard. Type by sound, by syllable or with
-> briefs in any application. Includes a built-in trainer.
+> *English:* stenography for Linux, Windows and macOS using a regular keyboard. Type Spanish, English or code
+> by sound, by syllable or with briefs in any application. Includes a built-in trainer (interface in Spanish).
 
 ---
 
@@ -20,6 +21,7 @@ Incluye lecciones para aprender desde cero. Hecho en Rust con [egui](https://git
 - [Cómo funciona el sistema](#cómo-funciona-el-sistema)
 - [Tres maneras de presionar](#tres-maneras-de-presionar)
 - [Teclas](#teclas)
+- [Idiomas](#idiomas)
 - [Perfiles y atajos personales](#perfiles-y-atajos-personales)
 - [Dónde se guarda todo](#dónde-se-guarda-todo)
 - [Problemas comunes](#problemas-comunes)
@@ -39,6 +41,13 @@ Cada lección tiene teoría y práctica. El teclado ilumina la tecla que sigue y
 <img src="docs/img/03_leccion_silabas.png" alt="Lección con dos sílabas por golpe" width="900">
 
 Las mismas teclas, presionadas en grupo. El `+` separa cada golpe.
+
+### Otros idiomas
+
+| Inglés | Python |
+|---|---|
+| <img src="docs/img/08_ingles.png" alt="Lección de inglés" width="440"> | <img src="docs/img/09_python.png" alt="Código en Python" width="440"> |
+| Su propio mapa de teclas, lecciones y guía. | Palabras y fragmentos listos, con el cursor donde sigue escribir. |
 
 ### Cómo funciona y buscador
 
@@ -61,40 +70,58 @@ Se abre con **Meta+Ctrl+Shift** desde cualquier programa.
 
 ## Qué puede hacer
 
-- **Escribir en cualquier programa**, en X11 y Wayland. Copiar, pegar y los demás atajos funcionan igual.
-- **78,093 palabras**, cada una con un atajo de 10 teclas o menos.
+- **Escribir en cualquier programa**, en Linux (X11 y Wayland), Windows y Mac. Copiar, pegar y los demás atajos funcionan igual.
+- **Cuatro idiomas:** español (78,094 palabras), inglés (48,879), Python y JavaScript. Cada uno con su teclado, lecciones y guía.
+- **Idiomas propios:** copia uno y cambia su teclado, palabras, lecciones o guía.
+- **Atajos** de 10 teclas o menos para todas las palabras.
 - **Tres modos con las mismas teclas:** tecla por tecla, por sílabas (de 1 a 4 por golpe) y todo junto.
-- **Varios teclados a la vez**, cada uno con su propio modo. Puedes conectarlos y desconectarlos en cualquier momento.
+- **Varios teclados a la vez**, cada uno con su propio modo (en Linux). Puedes conectarlos y desconectarlos en cualquier momento.
 - **Frases** en un golpe: `[ Q T` escribe "muchas gracias".
 - **Perfiles** por persona, con sus propios atajos, palabras y avance.
 - **Ñ y acentos** aunque tu teclado sea inglés.
-- **Ventana de práctica** con 18 lecciones, buscador, escritura libre y prueba de teclado.
+- **Ventana de práctica** con lecciones, buscador, escritura libre y prueba de teclado.
 - **Todo queda en tu PC.** Esteno no se conecta a internet.
 
 ## Instalación
 
-Solo Linux de 64 bits (x86_64). Probado en CachyOS con KDE Plasma; en otras distribuciones debería funcionar.
+Descarga el archivo de tu sistema en [**Releases**](../../releases/latest).
 
-### Opción A: ya compilado (recomendada)
+| Sistema | Archivo | Estado |
+|---|---|---|
+| Linux de 64 bits | `esteno-0.6.0-linux.tar.gz` | probado en CachyOS con KDE Plasma |
+| Windows de 64 bits | `esteno-0.6.0-windows.zip` | nuevo; probado solo con Wine |
+| Mac (Intel y Apple Silicon) | `esteno-0.6.0-mac.zip` | experimental; sin probar en una Mac |
 
-1. Ve a [**Releases**](../../releases/latest) y descarga `esteno-0.5.0-linux.tar.gz`.
-2. Ejecuta:
-
-```sh
-tar xzf esteno-0.5.0-linux.tar.gz
-./esteno-0.5.0/instalar.sh
-```
-
-### Opción B: compilar desde el código
-
-Necesitas [Rust](https://rustup.rs) y un compilador de C (`base-devel` en Arch, `build-essential` en Debian y Ubuntu). En la carpeta del proyecto:
+### Linux
 
 ```sh
-./empaquetar.sh
-./target/esteno-0.5.0/instalar.sh
+tar xzf esteno-0.6.0-linux.tar.gz
+./esteno-0.6.0/instalar.sh
 ```
 
-**Permiso de teclado:** para funcionar, el instalador da a tu usuario acceso para leer los teclados. Otros programas que
+### Windows
+
+Descomprime, pon `esteno.exe` en una carpeta fija y ábrelo. Queda como icono junto al reloj. Si Windows avisa que no conoce la
+aplicación: **Más información → Ejecutar de todas formas**.
+
+### Mac
+
+Mueve `Esteno.app` a Aplicaciones y ábrela. La primera vez, permítela en **Ajustes → Privacidad y seguridad → Abrir de todos modos**, y
+activa Esteno en **Accesibilidad** y **Monitoreo de entrada**.
+
+### Compilar desde el código
+
+Necesitas [Rust](https://rustup.rs) y, en Linux, un compilador de C (`base-devel` en Arch, `build-essential` en Debian y Ubuntu).
+
+| Sistema | Comando |
+|---|---|
+| Linux | `./empaquetar.sh` |
+| Windows | `./empaquetar-windows.ps1` |
+| Mac | `./empaquetar-mac.sh` |
+
+Al subir una etiqueta como `v0.6.0`, GitHub compila los tres y los publica en Releases (`.github/workflows/versiones.yml`).
+
+**Permiso de teclado en Linux:** para funcionar, el instalador da a tu usuario acceso para leer los teclados. Otros programas que
 abras también podrían leer lo que tecleas. `./desinstalar.sh` quita ese permiso.
 
 ## Primeros pasos
@@ -145,7 +172,7 @@ La ruta para ganar velocidad:
 
 | Teclas | Qué hace |
 |---|---|
-| Meta+Ctrl+Alt | entrar y salir del steno |
+| Meta+Ctrl+Alt | entrar y salir del steno (Win+Ctrl+Alt, Cmd+Ctrl+Option en Mac) |
 | Meta+Ctrl+Shift | abrir o cerrar el menú |
 | espacio | cerrar la palabra |
 | `H` espacio | borrar la última palabra |
@@ -157,6 +184,29 @@ La ruta para ganar velocidad:
 
 Los números y signos se escriben como siempre.
 
+## Idiomas
+
+Se eligen en el menú o en la ventana de práctica, y cada perfil recuerda el suyo. Al cambiar de idioma cambian el teclado en pantalla,
+las lecciones, la guía y el diccionario. Los sonidos iguales están siempre en las mismas teclas.
+
+| Idioma | Ejemplo | Sale |
+|---|---|---|
+| Español | `S C A C` | casa |
+| Inglés | `W D B K L` | think |
+| Python | `D N U I` | `def ():` con el cursor antes del paréntesis |
+| JavaScript | `R V L '` | `console.log()` con el cursor dentro |
+
+**Crear el tuyo:** en el menú, **Copiar idioma para editarlo** crea una carpeta con cuatro archivos:
+
+| Archivo | Contenido |
+|---|---|
+| `idioma.json` | sonido de cada tecla, sonidos de varias teclas y lecciones |
+| `palabras.tsv` | palabra, atajo y teclas por sílaba separadas con `/` |
+| `frases.txt` | una frase por línea |
+| `guia.md` | la explicación que se ve en "Cómo funciona" |
+
+Con `"reglas": "tabla"` cada palabra usa las teclas de `palabras.tsv`. Con `"reglas": "español"` se calculan del sonido en español.
+
 ## Perfiles y atajos personales
 
 En el menú puedes crear un perfil con el nombre de cada persona. Cada uno guarda su configuración, palabras, frases, atajos y avance.
@@ -166,11 +216,14 @@ avisa antes de guardarlo. Se guardan como texto sin cifrar, así que no pongas c
 
 ## Dónde se guarda todo
 
+En Linux. En Windows todo está en `%APPDATA%\Esteno`, y en Mac en `~/Library/Application Support/Esteno`.
+
 | Ruta | Contenido |
 |---|---|
 | `~/.config/esteno/` | perfil Principal: configuración, palabras, frases, atajos y avance |
 | `~/.config/esteno/perfiles/NOMBRE/` | lo mismo, para cada perfil |
 | `~/.config/esteno/teclados.json` | máximo de teclas detectado en cada teclado |
+| `~/.local/share/esteno/idiomas/` | idiomas propios |
 | `~/.local/bin/esteno` | el programa |
 
 Para llevar tus atajos a otra computadora, copia `~/.config/esteno`.
@@ -183,6 +236,8 @@ Para llevar tus atajos a otra computadora, copia `~/.config/esteno`.
 | No detecta ningún teclado | Ejecuta otra vez `instalar.sh`, cierra tu sesión y vuelve a entrar. |
 | Al presionar varias teclas falta una | Es un límite del teclado. Ábrelo en **Probar teclado** y baja las sílabas por golpe. |
 | Sale una palabra parecida | Otra más usada tiene las mismas teclas. Mira la tuya en **¿Cómo se escribe?**. |
+| En Windows no escribe en una ventana | Si ese programa está abierto como administrador, abre Esteno igual. |
+| En Mac no responde | Revisa los dos permisos, cierra Esteno y ábrelo otra vez. |
 | Las lecciones marcan todo mal | Esteno está en modo steno. Sal con Meta+Ctrl+Alt antes de practicar. |
 | No se abre solo en Hyprland o Sway | Agrega `~/.local/bin/esteno` a tus programas de inicio. |
 
@@ -196,25 +251,27 @@ Para revisar permisos y teclados: `~/.local/bin/esteno diagnostico`.
 |---|---|
 | `src/motor.rs` | reglas de sonido y diccionario |
 | `src/nucleo.rs` | qué hace cada tecla |
-| `src/demonio.rs` | lectura de teclados y teclado virtual |
+| `src/demonio.rs`, `src/windows.rs`, `src/mac.rs` | captura y escritura en cada sistema |
+| `src/central.rs`, `src/ipc.rs` | parte común de Windows y Mac, y comunicación con el menú |
+| `src/idioma.rs` | carga los paquetes de idioma |
 | `src/distribucion.rs` | distribuciones de teclado, ñ y acentos |
 | `src/menu.rs` | ventana del menú |
-| `src/practica.rs`, `src/lecciones.rs` | ventana de práctica y su teoría |
-| `src/guia.rs` | muestra COMO-FUNCIONA.md en el programa |
+| `src/practica.rs` | ventana de práctica |
+| `src/guia.rs` | muestra la guía del idioma |
 | `src/config.rs` | perfiles, preferencias y archivos |
-| `datos/` | palabras y frases |
+| `idiomas/` | teclado, lecciones, guía, palabras y frases de cada idioma |
 | `herramientas/` | generar el diccionario y probar en una máquina virtual |
 
-`cargo test --release` ejecuta las pruebas. Las reglas están dos veces, en `src/motor.rs` y `herramientas/motor.js`: si cambias una,
-cambia la otra. Para regenerar el diccionario: `python3 herramientas/palabras.py` y luego `node herramientas/generar.js`.
+`cargo test --release` ejecuta las pruebas. Las reglas del español están dos veces, en `src/motor.rs` y `herramientas/motor.js`: si cambias una,
+cambia la otra. Para regenerar el español: `python3 herramientas/palabras.py` y
+`node herramientas/generar.js`. Los demás: `python3 herramientas/ingles.py` y `herramientas/atajos.sh`.
 
 ## Hoja de ruta
 
-- Otros idiomas, cada uno con su propio mapa de teclas y lecciones. Por ahora solo está el español.
-- Modo para programar, empezando por Python y JavaScript.
+- Más idiomas y lenguajes de programación.
+- Probar a fondo Windows y Mac.
 - Muchas más frases de un golpe.
 - Sugerencias de atajos según lo que más escribes.
-- Versiones para Windows y macOS.
 
 ## Apoyar el proyecto
 
@@ -226,5 +283,7 @@ Una donación ayuda a mantener y actualizar el proyecto. ¡Gracias!
 ## Agradecimientos
 
 - [Plover](https://github.com/openstenoproject/plover), cuyas ideas y posiciones de teclas inspiraron parte del sistema.
-- [wordfreq](https://github.com/rspeer/wordfreq): de ahí viene la lista de palabras de `datos/espanol.csv`, filtrada con los
-  diccionarios Hunspell es_MX y es_ES. Esos datos conservan su licencia CC BY-SA 4.0.
+- [wordfreq](https://github.com/rspeer/wordfreq): de ahí vienen las listas de palabras de `idiomas/`, filtradas con los
+  diccionarios Hunspell es_MX, es_ES y en_US. Esos datos conservan su licencia CC BY-SA 4.0.
+- [CMUdict](https://github.com/cmusphinx/cmudict), de Carnegie Mellon University: la pronunciación del inglés. Copyright (C) 1993-2015
+  Carnegie Mellon University, licencia BSD de 2 cláusulas.

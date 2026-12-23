@@ -1,4 +1,5 @@
 //! Qué teclas físicas producen cada letra según la distribución del sistema.
+#![cfg_attr(not(target_os = "linux"), allow(dead_code))]
 use std::process::Command;
 
 #[derive(Clone, Copy, PartialEq, Debug)]

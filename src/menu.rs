@@ -1,16 +1,20 @@
 //! Ventana del menú (Meta+Ctrl+Shift).
-use crate::{config::{self, Config}, demonio::{distribucion, pedir}, distribucion::{self, Dist}, motor::{codigo_propio, Diccionario, Forma, Modo, Tecleo, MAX_SILABAS}};
+use crate::{idioma::{self, Paquete}, config::{self, Config}, demonio::distribucion, ipc::pedir, distribucion::{self, Dist}, motor::{codigo_propio, Diccionario, Forma, Modo, Tecleo, MAX_SILABAS}};
 use eframe::egui::{self, Color32, RichText};
 
 pub const MODOS: [(Modo, &str); 3] = [(Modo::Teclas, "Tecla por tecla, y espacio al final"), (Modo::Silabas, "Por sílabas, y espacio al final"), (Modo::Junto, "Todo junto, sin espacio (teclado NKRO)")];
 
-struct Menu { cfg: Config, ant: Config, dic: Diccionario, idiomas: Vec<String>, dist: Dist, estado: serde_json::Value, palabra: String, frase: String, busca: String, msg: String, prueba: String, perfil: String, perfiles: Vec<String>, nuevo: String, borrar: bool, propio: String, teclas: String, mirado: std::time::Instant }
+struct Menu { cfg: Config, ant: Config, dic: Diccionario, idiomas: Vec<String>, dist: Dist, estado: serde_json::Value, palabra: String, frase: String, busca: String, msg: String, prueba: String, perfil: String, perfiles: Vec<String>, nuevo: String, borrar: bool, propio: String, teclas: String, mirado: std::time::Instant,
+    #[cfg(not(target_os = "linux"))]
+    inicio: bool }
 fn estado() -> serde_json::Value { pedir("estado").and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default() }
 fn separa(s: &str) -> String { s.chars().map(|c| c.to_string()).collect::<Vec<_>>().join(" ") }
 
 pub fn abrir() -> Result<(), String> {
     let cfg = Config::leer();
-    let m = Menu { dic: config::diccionario(&cfg), idiomas: config::idiomas(), dist: distribucion(&cfg), estado: estado(), ant: cfg.clone(), cfg, palabra: String::new(), frase: String::new(), busca: String::new(), msg: String::new(), prueba: String::new(), perfil: config::perfil(), perfiles: config::perfiles(), nuevo: String::new(), borrar: false, propio: String::new(), teclas: String::new(), mirado: std::time::Instant::now() };
+    let m = Menu { dic: config::diccionario(&cfg), idiomas: idioma::lista(), dist: distribucion(&cfg), estado: estado(), ant: cfg.clone(), cfg, palabra: String::new(), frase: String::new(), busca: String::new(), msg: String::new(), prueba: String::new(), perfil: config::perfil(), perfiles: config::perfiles(), nuevo: String::new(), borrar: false, propio: String::new(), teclas: String::new(), mirado: std::time::Instant::now(),
+        #[cfg(not(target_os = "linux"))]
+        inicio: crate::inicio::activo() };
     let op = eframe::NativeOptions { viewport: egui::ViewportBuilder::default().with_inner_size([540.0, 700.0]).with_min_inner_size([400.0, 420.0]).with_title("Esteno").with_app_id("esteno"), ..Default::default() };
     eframe::run_native("esteno", op, Box::new(|cc| {
         estilo(&cc.egui_ctx);
@@ -95,8 +99,8 @@ impl Menu {
                     Ok(_) if w.is_empty() || w.contains('|') => self.msg = "Escribe qué debe salir, sin el signo |.".into(),
                     Ok(c) => {
                         // Un texto o unas teclas que ya tenían atajo personal se reemplazan
-                        for (k, t) in self.dic.propios.clone() { if k == *c || t == w { let _ = config::quitar("mis_atajos.csv", &t); } }
-                        match config::anexar("mis_atajos.csv", &format!("{w} | {c}")) { Ok(_) => { self.msg = format!("Guardado: {} escribe \"{w}\".", separa(c)); self.propio.clear(); self.teclas.clear(); self.recarga(); } Err(e) => self.msg = format!("No pude guardar: {e}") }
+                        for (k, t) in self.dic.propios.clone() { if k == *c || t == w { let _ = config::quitar(&config::propio("mis_atajos.csv", &self.cfg.idioma), &t); } }
+                        match config::anexar(&config::propio("mis_atajos.csv", &self.cfg.idioma), &format!("{w} | {c}")) { Ok(_) => { self.msg = format!("Guardado: {} escribe \"{w}\".", separa(c)); self.propio.clear(); self.teclas.clear(); self.recarga(); } Err(e) => self.msg = format!("No pude guardar: {e}") }
                     }
                 }
             }
@@ -113,7 +117,7 @@ impl Menu {
         let w = w.trim().to_string();
         if w.is_empty() || !w.chars().all(char::is_alphabetic) { self.msg = "Escribe una sola palabra, solo con letras.".into(); return; }
         if self.dic.contiene(&w) { self.msg = format!("\"{w}\" ya está en el diccionario."); return; }
-        if let Err(e) = config::anexar("mis_palabras.csv", &w) { self.msg = format!("No pude guardar: {e}"); return; }
+        if let Err(e) = config::anexar(&config::propio("mis_palabras.csv", &self.cfg.idioma), &w) { self.msg = format!("No pude guardar: {e}"); return; }
         self.recarga();
         self.msg = self.dic.info(&w).map(|p| format!("Agregada \"{w}\": {}   Atajo: {}", separa(&p.sonido), separa(&p.atajo))).unwrap_or_default();
     }
@@ -144,6 +148,7 @@ impl eframe::App for Menu {
             ui.separator();
             self.seccion_perfil(ui);
             ui.horizontal(|ui| { ui.label("Idioma"); egui::ComboBox::from_id_salt("idioma").selected_text(&self.cfg.idioma).show_ui(ui, |ui| for i in &self.idiomas { ui.selectable_value(&mut self.cfg.idioma, i.clone(), i); }); });
+            if !self.dic.paquete.nota.is_empty() { ui.label(RichText::new(&self.dic.paquete.nota).weak()); }
             let mut g = self.cfg.forma(None);
             for (m, t) in MODOS { ui.radio_value(&mut g.modo, m, t); }
             if g.modo == Modo::Silabas { cuantas(ui, &mut g.silabas); }
@@ -151,6 +156,8 @@ impl eframe::App for Menu {
             self.por_teclado(ui);
             ui.checkbox(&mut self.cfg.espacio_auto, "Poner un espacio después de cada palabra");
             ui.checkbox(&mut self.cfg.mayus_auto, "Mayúscula automática después de un punto");
+            #[cfg(not(target_os = "linux"))]
+            if ui.checkbox(&mut self.inicio, "Abrir Esteno al iniciar sesión").changed() && !crate::inicio::poner(self.inicio) { self.inicio = !self.inicio; self.msg = "No pude cambiar el inicio automático.".into(); }
             ui.checkbox(&mut self.cfg.avisos, "Avisar al entrar y salir");
             ui.checkbox(&mut self.cfg.sugerir, "Sugerir palabras que deletreo con Z");
             ui.separator();
@@ -159,8 +166,8 @@ impl eframe::App for Menu {
                     ui.selectable_value(&mut self.cfg.distribucion, "auto".into(), "Automática");
                     for (_, id, n) in distribucion::TODAS { ui.selectable_value(&mut self.cfg.distribucion, id.into(), n); }
                 }); });
-            ui.label(RichText::new(format!("En uso: {}", self.dist.nombre())).weak());
-            if self.dist == Dist::Us {
+            ui.label(RichText::new(if cfg!(target_os = "linux") { format!("En uso: {}", self.dist.nombre()) } else { "Solo se usa para los signos. La ñ y los acentos salen con cualquier teclado.".into() }).weak());
+            if cfg!(target_os = "linux") && self.dist == Dist::Us {
                 ui.colored_label(ui.visuals().warn_fg_color, "Con esta distribución la ñ y los acentos salen como letras simples.");
                 if ui.button("Activar ñ y acentos").on_hover_text("Cambia el teclado del sistema a inglés internacional con AltGr. Las teclas quedan en el mismo lugar.").clicked() {
                     self.msg = distribucion::activar_acentos().unwrap_or_else(|e| e); self.recarga();
@@ -183,7 +190,7 @@ impl eframe::App for Menu {
             ui.horizontal(|ui| { ui.add(egui::TextEdit::singleline(&mut self.palabra).id_salt("palabra").hint_text("palabra nueva").desired_width(300.0)); if ui.button("Agregar palabra").clicked() { let w = std::mem::take(&mut self.palabra); self.agrega_palabra(&w); } });
             ui.horizontal(|ui| { ui.add(egui::TextEdit::singleline(&mut self.frase).id_salt("frase").hint_text("frase, por ejemplo: quedo atento").desired_width(300.0)); if ui.button("Agregar frase").clicked() {
                 let f = self.frase.trim().replace('|', " ");
-                if !f.is_empty() { match config::anexar("mis_frases.csv", &f) { Ok(_) => { self.recarga(); self.msg = self.dic.lista_frases.iter().find(|x| x.0 == f).map(|x| format!("Agregada \"{f}\": [ {}", separa(&x.1))).unwrap_or("No pude sacar teclas de esa frase.".into()); self.frase.clear(); } Err(e) => self.msg = format!("No pude guardar: {e}") } }
+                if !f.is_empty() { match config::anexar(&config::propio("mis_frases.csv", &self.cfg.idioma), &f) { Ok(_) => { self.recarga(); self.msg = self.dic.lista_frases.iter().find(|x| x.0 == f).map(|x| format!("Agregada \"{f}\": [ {}", separa(&x.1))).unwrap_or("No pude sacar teclas de esa frase.".into()); self.frase.clear(); } Err(e) => self.msg = format!("No pude guardar: {e}") } }
             } });
             self.atajo_personal(ui);
             let sug: Vec<(String, u32)> = config::sugerencias().into_iter().filter(|x| x.1 >= 2).collect();
@@ -195,7 +202,7 @@ impl eframe::App for Menu {
                 if si || no { let mut s = config::sugerencias(); s.remove(&w); let _ = config::guardar_sugerencias(&s); }
             }); }
             let mias = [("mis_atajos.csv", "Mis atajos"), ("mis_palabras.csv", "Mis palabras"), ("mis_frases.csv", "Mis frases")];
-            for (f, t) in mias { let l = config::lineas(f); if l.is_empty() { continue; } egui::CollapsingHeader::new(format!("{t} ({})", l.len())).show(ui, |ui| for w in l { ui.horizontal(|ui| { ui.label(&w); if ui.small_button("Quitar").clicked() { let _ = config::quitar(f, &w); self.recarga(); } }); }); }
+            for (f, t) in mias { let f = &config::propio(f, &self.cfg.idioma); let l = config::lineas(f); if l.is_empty() { continue; } egui::CollapsingHeader::new(format!("{t} ({})", l.len())).show(ui, |ui| for w in l { ui.horizontal(|ui| { ui.label(&w); if ui.small_button("Quitar").clicked() { let _ = config::quitar(f, &w); self.recarga(); } }); }); }
             if !self.msg.is_empty() { ui.colored_label(Color32::from_rgb(31, 120, 255), &self.msg); }
             ui.separator();
             ui.horizontal_wrapped(|ui| {
@@ -206,7 +213,8 @@ impl eframe::App for Menu {
                         Err(e) => self.msg = format!("No pude abrir la práctica: {e}"),
                     }
                 }
-                if ui.button("Carpeta de idiomas").clicked() { let d = config::dir_datos().join("idiomas"); let _ = std::fs::create_dir_all(&d); let _ = std::process::Command::new("xdg-open").arg(d).spawn(); }
+                if ui.button("Copiar idioma para editarlo").on_hover_text("Crea una copia de este idioma con su teclado, lecciones, guía y palabras, para cambiar lo que quieras").clicked() { let n = format!("{} de {}", self.cfg.idioma, self.perfil); match Paquete::copiar(&self.cfg.idioma, &n) { Ok(d) => { self.idiomas = idioma::lista(); self.cfg.idioma = n.clone(); self.msg = format!("Creé \"{n}\" en {}. Edita sus archivos y vuelve a elegirlo.", d.display()); let _ = crate::abrir_ruta(&d); } Err(e) => self.msg = e } }
+                if ui.button("Carpeta de idiomas").clicked() { let d = config::dir_datos().join("idiomas"); let _ = std::fs::create_dir_all(&d); let _ = crate::abrir_ruta(&d); }
                 if vivo && ui.button("Cerrar Esteno").clicked() { pedir("cerrar"); ctx.send_viewport_cmd(egui::ViewportCommand::Close); }
             });
         }); });

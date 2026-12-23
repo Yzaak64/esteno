@@ -1,15 +1,19 @@
 //! Preferencias y archivos de la persona usuaria.
+use crate::idioma::{self, Paquete};
 use crate::motor::{Diccionario, Forma, Modo, MAX_SILABAS};
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, fs, path::PathBuf};
 
-pub const ESPANOL: &str = include_str!("../datos/espanol.csv");
-pub const FRASES: &str = include_str!("../datos/frases.csv");
 
 pub fn base(var: &str, def: &str) -> PathBuf {
-    std::env::var_os(var).filter(|v| !v.is_empty()).map(PathBuf::from).unwrap_or_else(|| PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(def))
+    std::env::var_os(var).filter(|v| !v.is_empty()).map(PathBuf::from).unwrap_or_else(|| PathBuf::from(std::env::var_os("HOME").or_else(|| std::env::var_os("USERPROFILE")).unwrap_or_default()).join(def))
 }
-pub fn dir_config() -> PathBuf { base("XDG_CONFIG_HOME", ".config").join("esteno") }
+/// Carpeta de la persona. Con XDG_CONFIG_HOME definida se usa esa en cualquier sistema.
+pub fn dir_config() -> PathBuf {
+    if cfg!(windows) { if std::env::var_os("XDG_CONFIG_HOME").is_some() { base("XDG_CONFIG_HOME", "").join("esteno") } else { base("APPDATA", "AppData/Roaming").join("Esteno") } }
+    else if cfg!(target_os = "macos") { base("XDG_CONFIG_HOME", "Library/Application Support").join("Esteno") }
+    else { base("XDG_CONFIG_HOME", ".config").join("esteno") }
+}
 /// Cada perfil tiene su configuración, atajos, palabras y avance. "Principal" usa la carpeta de siempre.
 pub const PRINCIPAL: &str = "Principal";
 pub fn perfil() -> String { fs::read_to_string(dir_config().join("perfil")).map(|t| t.trim().to_string()).ok().filter(|p| p != PRINCIPAL && dir_config().join("perfiles").join(p).is_dir() && nombre_valido(p).is_ok()).unwrap_or(PRINCIPAL.into()) }
@@ -50,7 +54,7 @@ pub fn guardar_maximo(teclado: &str, n: u8) {
 /// Sílabas por golpe que caben casi siempre (al menos 9 de cada 10 golpes) con ese número de teclas.
 pub fn silabas_para(teclas: u8) -> u8 { match teclas { 0..=2 => 0, 3 | 4 => 1, 5 | 6 => 2, 7 => 3, _ => 4 } }
 
-pub fn dir_datos() -> PathBuf { base("XDG_DATA_HOME", ".local/share").join("esteno") }
+pub fn dir_datos() -> PathBuf { if cfg!(any(windows, target_os = "macos")) { dir_config() } else { base("XDG_DATA_HOME", ".local/share").join("esteno") } }
 
 #[derive(Serialize, Deserialize, Clone, PartialEq)]
 #[serde(default)]
@@ -88,27 +92,21 @@ impl Config {
     pub fn guardar(&self) -> std::io::Result<()> { escribir("config.json", &serde_json::to_string_pretty(self).unwrap()) }
 }
 
-/// Idiomas: el español incluido y cada .csv de la carpeta "idiomas".
-pub fn idiomas() -> Vec<String> {
-    let mut v = vec!["Español".to_string()];
-    if let Ok(d) = fs::read_dir(dir_datos().join("idiomas")) {
-        for e in d.flatten() {
-            let p = e.path();
-            if p.extension().is_some_and(|x| x == "csv") { if let Some(n) = p.file_stem() { let n = n.to_string_lossy().to_string(); if !v.contains(&n) { v.push(n); } } }
-        }
-    }
-    v[1..].sort();
-    v
-}
+/// Archivo personal de un idioma: "mis_palabras.csv" en español, "mis_palabras-Inglés.csv" en los demás.
+pub fn propio(nombre: &str, idioma: &str) -> String { if idioma == "Español" { nombre.into() } else { match nombre.rsplit_once('.') { Some((a, b)) => format!("{a}-{idioma}.{b}"), None => format!("{nombre}-{idioma}") } } }
+/// Diccionario del idioma elegido, con las palabras, frases y atajos de la persona.
 pub fn diccionario(c: &Config) -> Diccionario {
-    let idioma = &c.idioma;
+    let (idioma, paquete) = match Paquete::leer(&c.idioma) { Ok(p) => (c.idioma.as_str(), p), Err(e) => { eprintln!("esteno: {e} Uso el español."); ("Español", Paquete::leer("Español").expect("español incluido")) } };
+    let base = paquete.base.clone();
     let mut d = Diccionario::default();
-    let leido = fs::read_to_string(dir_datos().join("idiomas").join(format!("{idioma}.csv")));
-    d.cargar(leido.as_deref().unwrap_or(ESPANOL));
-    d.cargar(&fs::read_to_string(dir_perfil().join("mis_palabras.csv")).unwrap_or_default());
-    d.cargar_propios(&fs::read_to_string(dir_perfil().join("mis_atajos.csv")).unwrap_or_default());
-    d.cargar_frases(&fs::read_to_string(dir_perfil().join("mis_frases.csv")).unwrap_or_default());
-    d.cargar_frases(FRASES);
+    d.paquete = paquete;
+    let lee = |n: &str| fs::read_to_string(dir_perfil().join(propio(n, idioma))).unwrap_or_default();
+    d.cargar(&idioma::archivo(idioma, "palabras.tsv").unwrap_or_default());
+    if !base.is_empty() && base != idioma { d.cargar(&idioma::archivo(&base, "palabras.tsv").unwrap_or_default()); }
+    d.cargar_mias(&lee("mis_palabras.csv"));
+    d.cargar_propios(&lee("mis_atajos.csv"));
+    d.cargar_frases(&lee("mis_frases.csv"));
+    d.cargar_frases(&idioma::archivo(idioma, "frases.txt").unwrap_or_default());
     for f in c.teclados.values().copied().chain([c.forma(None)]) { if f.modo == Modo::Silabas { d.preparar(f.silabas); } }
     d
 }

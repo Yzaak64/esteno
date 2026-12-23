@@ -1,0 +1,100 @@
+texto	atajo	golpes
+const 	SK;P	SVK;P
+let 	RP	RNP
+return 	FWJK	FB/WMJK
+function ▮() {}	EWKLU	EWMKLU
+if (▮) {}	UI	BUI
+else {▮}	O;	NO;
+else if (▮) {}	OAUI	NO/ABUI
+for (▮) {}	EWJ	EWVJ
+while (▮) {}	FQO	FQCBO
+ => 	F	C/FVM
+(▮) => {}	EWKL	EWMKL
+this.	WD;	WDB;
+new 	G	GBM
+true	WF	WFBM
+false	EWO;	EWVO;
+null	GO	GMO
+undefined	KDEW'	MK/DB/EWCBK'
+import 	YEJP	BY/EVJP
+export 	LAEJP	NL/AEVJP
+default 	DEWOP	DB/EWVOP
+from 	EWFY	EWFMY
+class ▮ {}	SR;	SRC;
+extends 	LAWK';	BL/AWNK';
+constructor(▮) {}	SKAWFLJ	SMK/AWFML/WMJ
+super(▮)	AEJ	ABM/EMJ
+async 	AKL	CN/ABKL
+await 	FQP	M/FQCNP
+try {▮}	WFCB	WFCB
+catch (▮) {}	SUJ	SCUJ
+finally {▮}	EWGR	EWCB/GM/RNB
+throw new Error(▮)	WDF	WDFVM
+switch (▮) {}	AFQUJ	AFQBUJ
+case 	S;	SCN;
+break	XFL	XFCNL
+continue	SKWGRQ	SMK/WB/GRQBM
+typeof 	WI	WCBI
+instanceof 	KAW;	BK/AWMK;
+of 	IY	MIY
+in 	K	BK
+var 	XQJ	XQVJ
+delete 	DRP	DB/RNBP
+console.log(▮)	RL'	RVL'
+console.error(▮)	FJ	N/FMJ
+document.	DSRQKP	DV/SRQM/QNKP
+document.querySelector(▮)	SFQ	SFQNB/FNB
+document.getElementById(▮)	RQKP	N/RM/QMKP
+addEventListener(▮)	RAGJ	RB/AM/GMJ
+window.	FQKD	FQBK/DVM
+fetch(▮)	EWUJ	EWNUJ
+.then(▮)	WDK	WDNK
+.map(▮)	QI	QCI
+.filter(▮)	EWOJ	EWBO/WMJ
+.reduce(▮)	FD;	FM/DBM;
+.forEach(▮)	UJ	NBUJ
+.find(▮)	EWK'	EWCBK'
+.includes(▮)	KSR';	BK/SRBM';
+.push(▮)	EUL	EMUL
+.pop()	EI	EVI
+.slice(▮)	AR;	ARCB;
+.splice(▮)	AER;	AERCB;
+.join(▮)	DTK	DTVBK
+.split(▮)	AERP	AERBP
+.replace(▮)	FER;	FNB/ERCN;
+.trim()	WFY	WFBY
+.toString()	WAFKY	WBM/AWFBKY
+.length	RKLUP	RNKLUP
+.value	XQOR	XQCO/RQBM
+.innerHTML	SDWQO	SDWQMO
+.textContent	WL;P	WNL;P
+.classList.	SRA;P	SRC/ARB;P
+JSON.parse(▮)	EJ;	EVJ;
+JSON.stringify(▮)	DTAK	DTCN/AMK
+Object.keys(▮)	SNB;	SNB;
+Object.values(▮)	XQOR;	XQCO/RQBM;
+Object.entries(▮)	KWF;	NK/WFNB;
+Array.isArray(▮)	J	MJ/CN
+Math.	QUP	QCUP
+Math.floor(▮)	EWRJ	EWRVJ
+Math.random()	FKDY	FCK/DMY
+Promise.all(▮)	EFQ;	EFV/QM;
+parseInt(▮)	KP	BKP
+parseFloat(▮)	EWRP	EWRVMP
+Number(▮)	GYXJ	GMY/XMJ
+String(▮)	AWJ	AWMJ
+setTimeout(▮)	WQP	WCB/QCMP
+setInterval(▮)	KWJXQO	BK/WMJ/XQMO
+require(▮)	FSQJ	FNB/SFQCB/MJ
+module.exports = 	QDTO	QV/DTBMO
+`${▮}`	WYERP	WNY/ERMP
+${▮}	DRJ	DV/RMJ
+ === 	SFQO	NB/SFQMO
+ !== 	DEWJKP	DB/EWMJ/MKP
+ && 	K'	MK'
+ || 	VJ	VJ
+ += 	ER;	ERM;
+ -= 	QG;	QCB/GM;
+ >= 	TFWJ	TFCN/WMJ
+ <= 	R;	RN;
+ ?? 	SFQ;WK	SFQN;/WSMK

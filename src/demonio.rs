@@ -1,22 +1,11 @@
-//! Lee todos los teclados, los toma mientras el steno está activo y escribe con un teclado virtual.
-use crate::{config::{self, Config}, distribucion::{self, Dist}, motor, nucleo::{Accion, Nucleo}};
+//! Linux: lee todos los teclados, los toma mientras el steno está activo y escribe con un teclado virtual.
+use crate::{ipc::{self, pedir}, config::{self, Config}, distribucion::{self, Dist}, motor, nucleo::{Accion, Nucleo}};
 use evdev::{uinput::{VirtualDevice, VirtualDeviceBuilder}, AttributeSet, Device, EventType, InputEvent, Key, LedType};
-use std::{collections::{HashMap, HashSet}, fs, io::{Read, Write}, os::{fd::AsRawFd, unix::net::{UnixListener, UnixStream}}, path::PathBuf, process::{Child, Command}, time::{Duration, Instant}};
+use std::{collections::{HashMap, HashSet}, fs, io::Write, os::fd::AsRawFd, path::PathBuf, process::{Child, Command}, time::{Duration, Instant}};
 
 const NOMBRE: &str = "Esteno teclado virtual";
 const LBORRAR: u16 = 14; const LSHIFT: u16 = 42; const ALTGR: u16 = 100; const CAPS: u16 = 58;
 
-pub fn ruta_socket() -> PathBuf {
-    std::env::var_os("XDG_RUNTIME_DIR").map(PathBuf::from).unwrap_or_else(config::dir_config).join("esteno.sock")
-}
-pub fn pedir(orden: &str) -> Option<String> {
-    let mut s = UnixStream::connect(ruta_socket()).ok()?;
-    s.set_read_timeout(Some(Duration::from_secs(2))).ok()?;
-    s.write_all(format!("{orden}\n").as_bytes()).ok()?;
-    let mut r = String::new();
-    s.read_to_string(&mut r).ok()?;
-    Some(r)
-}
 fn avisar(si: bool, t: &str) {
     if !si { return; }
     if let Ok(mut c) = Command::new("notify-send").args(["-a", "Esteno", "-i", "input-keyboard", "-t", "1500", "-h", "string:x-canonical-private-synchronous:esteno", "Esteno", t]).spawn() { std::thread::spawn(move || c.wait()); }
@@ -65,11 +54,7 @@ pub fn permisos() -> Result<(), String> {
 pub fn correr() -> Result<(), String> {
     if pedir("estado").is_some() { return Err("Esteno ya está abierto. Usa Meta+Ctrl+Shift para ver el menú.".into()); }
     if let Err(e) = permisos() { avisar(true, &format!("No puedo empezar: {e}")); return Err(e); }
-    let ruta = ruta_socket();
-    let _ = fs::remove_file(&ruta);
-    let _ = fs::create_dir_all(ruta.parent().unwrap());
-    let sock = UnixListener::bind(&ruta).map_err(|e| format!("no pude abrir {}: {e}", ruta.display()))?;
-    sock.set_nonblocking(true).map_err(|e| e.to_string())?;
+    let oido = ipc::Oido::nuevo()?;
     let mut teclas = AttributeSet::<Key>::new();
     for k in 1..=248 { teclas.insert(Key::new(k)); }
     let v = VirtualDeviceBuilder::new().and_then(|b| b.name(NOMBRE).with_keys(&teclas)).and_then(|b| b.build()).map_err(|e| format!("no pude crear el teclado virtual: {e}"))?;
@@ -127,7 +112,7 @@ pub fn correr() -> Result<(), String> {
         }
         // Esperar
         let ids: Vec<usize> = devs.keys().copied().collect();
-        let mut p: Vec<libc::pollfd> = std::iter::once(sock.as_raw_fd()).chain(ids.iter().map(|i| devs[i].dev.as_raw_fd())).map(|fd| libc::pollfd { fd, events: libc::POLLIN, revents: 0 }).collect();
+        let mut p: Vec<libc::pollfd> = std::iter::once(oido.e.as_raw_fd()).chain(ids.iter().map(|i| devs[i].dev.as_raw_fd())).map(|fd| libc::pollfd { fd, events: libc::POLLIN, revents: 0 }).collect();
         unsafe { libc::poll(p.as_mut_ptr(), p.len() as libc::nfds_t, 200) };
         for (i, q) in ids.iter().zip(&p[1..]) {
             if q.revents == 0 { continue; }
@@ -146,6 +131,7 @@ pub fn correr() -> Result<(), String> {
                     match a {
                         Accion::Pasar(c, v) => sal.pasar(c, v),
                         Accion::Borrar(k) => { let l: Vec<_> = (0..k).flat_map(|_| [(LBORRAR, 1), (LBORRAR, 0)]).collect(); sal.lista(&l); }
+                        Accion::Izquierda(k) => { let l: Vec<_> = (0..k).flat_map(|_| [(105, 1), (105, 0)]).collect(); sal.lista(&l); }
                         Accion::Escribir(t) => { let l = eventos(n.dist, &t); sal.lista(&l); }
                         Accion::Entrar => { if n.cfg.distribucion == "auto" { n.dist = distribucion(&n.cfg); } avisar(n.cfg.avisos, &{ let p = config::perfil(); if p == config::PRINCIPAL { format!("Steno activado: {}", n.cfg.idioma) } else { format!("Steno activado: {}, perfil {p}", n.cfg.idioma) } }); }
                         Accion::Salir => avisar(n.cfg.avisos, "Teclado normal"),
@@ -160,11 +146,8 @@ pub fn correr() -> Result<(), String> {
             }
         }
         // Órdenes del menú o de la terminal
-        while let Ok((mut s, _)) = sock.accept() {
-            let _ = s.set_nonblocking(false); let _ = s.set_read_timeout(Some(Duration::from_millis(300)));
-            let mut b = [0u8; 128];
-            let k = s.read(&mut b).unwrap_or(0);
-            let r = match String::from_utf8_lossy(&b[..k]).trim() {
+        while let Some((orden, mut s)) = oido.orden() {
+            let r = match orden.as_str() {
                 "estado" => serde_json::json!({"activo": n.activo, "bloqueado": n.bloqueado, "idioma": n.cfg.idioma, "perfil": config::perfil(), "ultimo": ultimo, "distribucion": n.dist.nombre(), "teclados": devs.values().filter(|d| !d.raton).map(|d| d.dev.name().unwrap_or("sin nombre")).collect::<Vec<_>>()}).to_string(),
                 "recargar" => { let c = Config::leer(); n.dic = config::diccionario(&c); n.dist = distribucion(&c); sal.pausa = Duration::from_micros(c.pausa_us); n.cfg = c; n.forma = n.cfg.forma(Some(&ultimo)); n.reiniciar(); "ok".into() }
                 "alternar" => { n.activo = !n.activo; n.reiniciar(); "ok".into() }
@@ -173,7 +156,7 @@ pub fn correr() -> Result<(), String> {
                 "bloquear" => { n.bloqueado = true; n.activo = true; "ok".into() }
                 "desbloquear" => { n.bloqueado = false; "ok".into() }
                 "probar" => { probar = Some(Instant::now() + Duration::from_secs(2)); "ok".into() }
-                "cerrar" => { let _ = s.write_all(b"ok"); let _ = fs::remove_file(&ruta); if n.caps { sal.lista(&[(CAPS, 1), (CAPS, 0)]); } return Ok(()); }
+                "cerrar" => { let _ = s.write_all(b"ok"); ipc::borrar(); if n.caps { sal.lista(&[(CAPS, 1), (CAPS, 0)]); } return Ok(()); }
                 _ => "orden desconocida".into(),
             };
             let _ = s.write_all(r.as_bytes());

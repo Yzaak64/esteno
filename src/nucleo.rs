@@ -1,9 +1,10 @@
 //! Decide qué hacer con cada tecla. No toca el sistema, así que se puede probar entero.
-use crate::{config::Config, distribucion::Dist, motor::{Diccionario, Forma, Modo, Tecleo}};
+#![cfg_attr(not(target_os = "linux"), allow(dead_code))]
+use crate::{config::Config, distribucion::Dist, motor::{Diccionario, Forma, Modo, Tecleo, CURSOR}};
 use std::collections::HashSet;
 
 #[derive(Debug, Clone, PartialEq)]
-pub enum Accion { Pasar(u16, i32), Borrar(usize), Escribir(String), Entrar, Salir, Bloqueado, Menu, Deletreada(String) }
+pub enum Accion { Pasar(u16, i32), Borrar(usize), Escribir(String), Izquierda(usize), Entrar, Salir, Bloqueado, Menu, Deletreada(String) }
 
 const CTRL: [u16; 2] = [29, 97];
 const SHIFT: [u16; 2] = [42, 54];
@@ -32,6 +33,10 @@ impl Nucleo {
         Self { activo: false, bloqueado: false, forma: cfg.forma(None), cfg, dist, dic, caps: false, abajo: HashSet::new(), pasadas: HashSet::new(), mods_max: 0, solo_mods: true, buf: Tecleo::default(), letras: None, may: false,
             en_acorde: HashSet::new(), texto: String::new(), hist: vec![], auto: false }
     }
+    fn espacio(&self) -> bool { self.cfg.espacio_auto && self.dic.paquete.auto }
+    /// La tecla se dejó pasar y sigue presionada.
+    #[cfg_attr(target_os = "linux", allow(dead_code))]
+    pub fn pasada(&self, cod: u16) -> bool { self.pasadas.iter().any(|x| x.1 == cod) }
     pub fn nada_presionado(&self) -> bool { self.abajo.is_empty() }
     fn mods(&self) -> u8 { self.abajo.iter().fold(0, |m, x| m | modif(x.1)) }
     /// Se perdió la posición del cursor (clic, flechas, otra ventana): no borrar nada a ciegas.
@@ -77,7 +82,14 @@ impl Nucleo {
     fn pasa(&mut self, dev: usize, cod: u16, o: &mut Vec<Accion>) { self.pasadas.insert((dev, cod)); o.push(Accion::Pasar(cod, 1)); }
     fn suelta(&mut self, dev: usize, cod: u16, o: &mut Vec<Accion>) {
         if self.pasadas.remove(&(dev, cod)) { o.push(Accion::Pasar(cod, 0)); }
-        if self.en_acorde.remove(&(dev, cod)) && self.en_acorde.is_empty() && self.forma.modo == Modo::Junto {
+        if !self.en_acorde.remove(&(dev, cod)) || !self.en_acorde.is_empty() { return; }
+        // En código, ; y ' solos escriben su signo
+        if self.dic.paquete.signos_libres && matches!(self.buf.teclas.as_str(), ";" | "'") {
+            self.buf = Tecleo::default();
+            if let Some(c) = self.dist.letra(cod, false) { let t = format!("{}{c}", self.texto); self.pon(t, o); self.auto = false; }
+            return;
+        }
+        if self.forma.modo == Modo::Junto {
             if self.buf.teclas == "Z" { self.buf = Tecleo::default(); self.letras = Some(String::new()); } else if !self.buf.vacio() { self.cierra(false, o); }
         }
     }
@@ -121,8 +133,9 @@ impl Nucleo {
         let vacio = self.buf.vacio();
         let marcada = self.buf.teclas.contains('H');
         let suelto = self.en_acorde.is_empty(); // nada más presionado: empieza otro golpe
+        let libres = self.dic.paquete.signos_libres;
         let signo = vacio && shift && matches!(f, Some(';' | '\''));
-        let k = if cod == CORCHETE && !shift && (vacio || (self.forma.modo != Modo::Teclas && !suelto)) { Some('[') } else if dig && (shift || !(marcada || (self.forma.modo != Modo::Teclas && !vacio && !suelto))) || signo { None } else { f };
+        let k = if cod == CORCHETE && !shift && self.dic.paquete.frases && (vacio || (self.forma.modo != Modo::Teclas && !suelto)) { Some('[') } else if dig && (shift || !(marcada || (self.forma.modo != Modo::Teclas && !vacio && !suelto))) || signo || (vacio && !shift && libres && self.forma.modo == Modo::Teclas && matches!(f, Some(';' | '\''))) { None } else { f };
         if let Some(k) = k {
             if vacio { self.may = shift; }
             if vacio && k == 'Z' && !junto { self.letras = Some(String::new()); return; }
@@ -138,7 +151,7 @@ impl Nucleo {
                     if self.auto { t.pop(); }
                     let num = t.ends_with(|x: char| x.is_ascii_digit());
                     t.push(c);
-                    let auto = self.cfg.espacio_auto && !num && !t.trim_end_matches(c).is_empty();
+                    let auto = self.espacio() && !num && !t.trim_end_matches(c).is_empty();
                     if auto { t.push(' '); }
                     self.pon(t, o); self.auto = auto;
                 } else { let t = format!("{}{c}", self.texto); self.pon(t, o); self.auto = false; }
@@ -151,7 +164,7 @@ impl Nucleo {
         let c = tec.teclas.clone();
         let w = if let Some(l) = self.letras.take() {
             if l.is_empty() { return; }
-            if l.chars().count() > 1 && l.chars().all(char::is_alphabetic) && !self.dic.contiene(&l) { o.push(Accion::Deletreada(l.clone())); }
+            if l.chars().count() > 1 && l.chars().all(char::is_alphabetic) && self.dic.paquete.auto && !self.dic.contiene(&l) { o.push(Accion::Deletreada(l.clone())); }
             l
         } else if c.is_empty() { let t = format!("{} ", self.texto); self.pon(t, o); self.auto = false; return; }
         else if c == "H" { if let Some(t) = self.hist.pop() { self.cambia(t, o); self.auto = self.texto.ends_with(' '); } return; }
@@ -159,16 +172,18 @@ impl Nucleo {
         else if let Some(f) = c.strip_prefix('[') { match self.dic.frase(f) { Some(f) => f.clone(), None => return } }
         else if self.forma.modo != Modo::Teclas && c.contains('[') { match self.dic.frase(&c.replace('[', "")) { Some(f) => f.clone(), None => return } }
         else { match self.dic.buscar_modo(&tec, self.forma) { Some(x) => x.0, None => return } };
+        let (w, atras) = match w.split_once(CURSOR) { Some((a, b)) => (format!("{a}{b}"), b.chars().count()), None => (w, 0) };
         let mut t = self.texto.clone();
         let ult = t.chars().rev().nth(1);
-        if self.cfg.espacio_auto && ult.is_some_and(|x| x.is_ascii_digit()) && t.ends_with([',', '.', ':', ';', '?', '!', ')']) { t.push(' '); }
-        let frase_nueva = self.cfg.mayus_auto && t.ends_with(' ') && t.trim_end().ends_with(['.', '?', '!']);
+        if self.espacio() && ult.is_some_and(|x| x.is_ascii_digit()) && t.ends_with([',', '.', ':', ';', '?', '!', ')']) { t.push(' '); }
+        let frase_nueva = (self.cfg.mayus_auto && self.dic.paquete.auto) && t.ends_with(' ') && t.trim_end().ends_with(['.', '?', '!']);
         if todo || self.caps { t += &w.to_uppercase(); }
         else if may || frase_nueva { let mut x = w.chars(); t.extend(x.next().into_iter().flat_map(char::to_uppercase)); t += x.as_str(); }
         else { t += &w; }
-        if self.cfg.espacio_auto { t.push(' '); }
+        if self.espacio() { t.push(' '); }
         self.pon(t, o);
-        self.auto = self.cfg.espacio_auto;
+        self.auto = self.espacio();
+        if atras > 0 { o.push(Accion::Izquierda(atras)); self.olvidar(); }
     }
     fn pon(&mut self, t: String, o: &mut Vec<Accion>) {
         self.hist.push(self.texto.clone());

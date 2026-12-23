@@ -1,0 +1,46 @@
+# Compila Esteno para Linux, Windows y Mac. Al subir una etiqueta como v0.6.0, publica los tres archivos en Releases.
+name: Versiones
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  compilar:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { sistema: ubuntu-22.04, nombre: linux, archivo: "esteno-*-linux.tar.gz" }
+          - { sistema: windows-latest, nombre: windows, archivo: "esteno-*-windows.zip" }
+          - { sistema: macos-latest, nombre: mac, archivo: "esteno-*-mac.zip" }
+    runs-on: ${{ matrix.sistema }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: Pruebas
+        run: cargo test --release
+      - name: Linux
+        if: matrix.nombre == 'linux'
+        run: ./empaquetar.sh
+      - name: Windows
+        if: matrix.nombre == 'windows'
+        shell: pwsh
+        run: ./empaquetar-windows.ps1
+      - name: Mac
+        if: matrix.nombre == 'mac'
+        run: ./empaquetar-mac.sh
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.nombre }}", path: "${{ matrix.archivo }}", if-no-files-found: error }
+  publicar:
+    needs: compilar
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: archivos, merge-multiple: true }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" || gh release create "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" --title "Esteno ${GITHUB_REF_NAME#v}" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" archivos/* -R "$GITHUB_REPOSITORY" --clobber

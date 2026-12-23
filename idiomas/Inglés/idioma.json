@@ -1,0 +1,837 @@
+{
+ "reglas": "tabla",
+ "nota": "Inglés: escribe como se pronuncia. Las teclas de los sonidos iguales están donde en español.",
+ "etiquetas": {
+  "Q": "M",
+  "W": "T",
+  "E": "P",
+  "R": "L",
+  "T": "G",
+  "A": "S",
+  "S": "K",
+  "D": "D",
+  "F": "R",
+  "G": "N",
+  "X": "B",
+  "C": "A",
+  "V": "O",
+  "B": "I",
+  "N": "E",
+  "M": "U",
+  "J": "-r",
+  "K": "-n",
+  "L": "-k",
+  "O": "-l",
+  "I": "-p",
+  "P": "-t",
+  "U": "-tion",
+  "Y": "-m",
+  "H": "*",
+  "Z": "letras",
+  ";": "-s",
+  "'": "-d"
+ },
+ "dobles": [
+  [
+   "F",
+   "EW"
+  ],
+  [
+   "V",
+   "XQ"
+  ],
+  [
+   "H",
+   "SD"
+  ],
+  [
+   "CH",
+   "WS"
+  ],
+  [
+   "SH",
+   "AD"
+  ],
+  [
+   "TH",
+   "WD"
+  ],
+  [
+   "J",
+   "DT"
+  ],
+  [
+   "W",
+   "FQ"
+  ],
+  [
+   "Y",
+   "RQ"
+  ],
+  [
+   "ei",
+   "CN"
+  ],
+  [
+   "ii",
+   "NB"
+  ],
+  [
+   "ai",
+   "CB"
+  ],
+  [
+   "ou",
+   "VM"
+  ],
+  [
+   "uu",
+   "BM"
+  ],
+  [
+   "au",
+   "CM"
+  ],
+  [
+   "oi",
+   "VB"
+  ],
+  [
+   "-ng",
+   "KY"
+  ],
+  [
+   "-b",
+   "I'"
+  ],
+  [
+   "-g",
+   "L'"
+  ],
+  [
+   "-v",
+   "IY"
+  ],
+  [
+   "-f",
+   "UI"
+  ],
+  [
+   "-th",
+   "UP"
+  ],
+  [
+   "-sh",
+   "UL"
+  ],
+  [
+   "-ch",
+   "UJ"
+  ],
+  [
+   "-j",
+   "U'"
+  ]
+ ],
+ "grafias": [
+  [
+   "tion",
+   "",
+   "U"
+  ],
+  [
+   "sion",
+   "",
+   "U"
+  ],
+  [
+   "igh",
+   "CB"
+  ],
+  [
+   "tch",
+   "WS",
+   "UJ"
+  ],
+  [
+   "sch",
+   "AS",
+   "ULK"
+  ],
+  [
+   "th",
+   "WD",
+   "UP"
+  ],
+  [
+   "sh",
+   "AD",
+   "UL"
+  ],
+  [
+   "ch",
+   "WS",
+   "UJ"
+  ],
+  [
+   "ph",
+   "EW",
+   "UI"
+  ],
+  [
+   "wh",
+   "FQ",
+   ""
+  ],
+  [
+   "ck",
+   "S",
+   "L"
+  ],
+  [
+   "ng",
+   "GT",
+   "KY"
+  ],
+  [
+   "qu",
+   "SFQ",
+   "L"
+  ],
+  [
+   "kn",
+   "G",
+   "K"
+  ],
+  [
+   "wr",
+   "F",
+   "J"
+  ],
+  [
+   "ee",
+   "NB"
+  ],
+  [
+   "ea",
+   "NB"
+  ],
+  [
+   "oo",
+   "BM"
+  ],
+  [
+   "ai",
+   "CN"
+  ],
+  [
+   "ay",
+   "CN"
+  ],
+  [
+   "oa",
+   "VM"
+  ],
+  [
+   "ow",
+   "VM"
+  ],
+  [
+   "ou",
+   "CM"
+  ],
+  [
+   "oi",
+   "VB"
+  ],
+  [
+   "oy",
+   "VB"
+  ],
+  [
+   "au",
+   "V"
+  ],
+  [
+   "aw",
+   "V"
+  ],
+  [
+   "ie",
+   "NB"
+  ],
+  [
+   "ey",
+   "NB"
+  ],
+  [
+   "bb",
+   "X",
+   "I'"
+  ],
+  [
+   "cc",
+   "S",
+   "L"
+  ],
+  [
+   "dd",
+   "D",
+   "'"
+  ],
+  [
+   "ff",
+   "EW",
+   "UI"
+  ],
+  [
+   "gg",
+   "T",
+   "L'"
+  ],
+  [
+   "ll",
+   "R",
+   "O"
+  ],
+  [
+   "mm",
+   "Q",
+   "Y"
+  ],
+  [
+   "nn",
+   "G",
+   "K"
+  ],
+  [
+   "pp",
+   "E",
+   "I"
+  ],
+  [
+   "rr",
+   "F",
+   "J"
+  ],
+  [
+   "ss",
+   "A",
+   ";"
+  ],
+  [
+   "tt",
+   "W",
+   "P"
+  ],
+  [
+   "zz",
+   "A",
+   ";"
+  ],
+  [
+   "a",
+   "C"
+  ],
+  [
+   "e",
+   "N"
+  ],
+  [
+   "i",
+   "B"
+  ],
+  [
+   "o",
+   "V"
+  ],
+  [
+   "u",
+   "M"
+  ],
+  [
+   "b",
+   "X",
+   "I'"
+  ],
+  [
+   "c",
+   "S",
+   "L"
+  ],
+  [
+   "d",
+   "D",
+   "'"
+  ],
+  [
+   "f",
+   "EW",
+   "UI"
+  ],
+  [
+   "g",
+   "T",
+   "L'"
+  ],
+  [
+   "h",
+   "SD",
+   ""
+  ],
+  [
+   "j",
+   "DT",
+   "U'"
+  ],
+  [
+   "k",
+   "S",
+   "L"
+  ],
+  [
+   "l",
+   "R",
+   "O"
+  ],
+  [
+   "m",
+   "Q",
+   "Y"
+  ],
+  [
+   "n",
+   "G",
+   "K"
+  ],
+  [
+   "p",
+   "E",
+   "I"
+  ],
+  [
+   "q",
+   "S",
+   "L"
+  ],
+  [
+   "r",
+   "F",
+   "J"
+  ],
+  [
+   "s",
+   "A",
+   ";"
+  ],
+  [
+   "t",
+   "W",
+   "P"
+  ],
+  [
+   "v",
+   "XQ",
+   "IY"
+  ],
+  [
+   "w",
+   "FQ",
+   ""
+  ],
+  [
+   "x",
+   "SA",
+   "L;"
+  ],
+  [
+   "y",
+   "RQ",
+   "NB"
+  ],
+  [
+   "z",
+   "A",
+   ";"
+  ],
+  [
+   "'",
+   "",
+   ""
+  ]
+ ],
+ "veto": [
+  "sex",
+  "fuck",
+  "shit",
+  "kill",
+  "rape",
+  "dead",
+  "die",
+  "murder",
+  "porn",
+  "drug",
+  "gun",
+  "nazi",
+  "ass",
+  "bitch",
+  "cock",
+  "dick",
+  "cum",
+  "slut",
+  "whore"
+ ],
+ "terminaciones": [
+  "U",
+  "KY"
+ ],
+ "lecciones": [
+  {
+   "t": "Vocales cortas",
+   "nuevas": "CVBNM",
+   "combos": [],
+   "tipo": "silabas",
+   "teoria": [
+    "Los pulgares hacen las vocales, en las mismas teclas que en español, pero con el sonido inglés:",
+    "| C | A corta | cat",
+    "| V | O | hot, law",
+    "| B | I corta | sit",
+    "| N | E | bed",
+    "| M | U: también la vocal débil | cup, about"
+   ],
+   "lista": [
+    "cat: a=C",
+    "hot: o=V",
+    "sit: i=B",
+    "bed: e=N",
+    "cup: u=M"
+   ]
+  },
+  {
+   "t": "S, K, D, T",
+   "nuevas": "ASDW",
+   "combos": [],
+   "tipo": "silabas",
+   "teoria": [
+    "Las consonantes de inicio están en el mismo lugar que en español.",
+    "| A | S, Z | see, zoo",
+    "| S | K, C | cat, key",
+    "| D | D | dog",
+    "| W | T | ten",
+    "Escribe como suena: \"cat\" es K-A-T."
+   ],
+   "lista": [
+    "sa=AC",
+    "ko=SV",
+    "di=DB",
+    "te=WN",
+    "su=AM",
+    "ka=SC",
+    "to=WV",
+    "de=DN"
+   ]
+  },
+  {
+   "t": "P, R, L, N, M, B, G",
+   "nuevas": "EFRGQXT",
+   "combos": [],
+   "tipo": "silabas",
+   "teoria": [
+    "Iguales que en español:",
+    "| E | P | pen",
+    "| F | R | red",
+    "| R | L | leg",
+    "| G | N | net",
+    "| Q | M | man",
+    "| X | B | bed",
+    "| T | G | get"
+   ],
+   "lista": [
+    "pe=EN",
+    "re=FN",
+    "le=RN",
+    "ne=GN",
+    "ma=QC",
+    "be=XN",
+    "ge=TN",
+    "pla=ERC",
+    "bri=XFB",
+    "gra=TFC"
+   ]
+  },
+  {
+   "t": "Finales N, S, R, L, T, D",
+   "nuevas": "K;JOP'",
+   "combos": [],
+   "tipo": "palabras",
+   "teoria": [
+    "La mano derecha termina la sílaba. Compara con el español: -t va en P y -d en '.",
+    "| K | -n | ten",
+    "| ; | -s, -z | yes, is",
+    "| J | -r | car",
+    "| O | -l | full",
+    "| P | -t | cat",
+    "| ' | -d | bad"
+   ]
+  },
+  {
+   "t": "Finales K, P, M",
+   "nuevas": "LIY",
+   "combos": [],
+   "tipo": "palabras",
+   "teoria": [
+    "| L | -k | back",
+    "| I | -p | stop",
+    "| Y | -m | from",
+    "Ahora puedes juntar varias finales: \"best\" es X N ; P."
+   ]
+  },
+  {
+   "t": "Vocales largas 1",
+   "nuevas": "",
+   "combos": [
+    "CN",
+    "NB",
+    "CB"
+   ],
+   "tipo": "palabras",
+   "teoria": [
+    "Dos vocales juntas forman una vocal larga:",
+    "| C N | \"ei\" | day",
+    "| N B | \"ii\" | see",
+    "| C B | \"ai\" | my"
+   ]
+  },
+  {
+   "t": "Vocales largas 2",
+   "nuevas": "",
+   "combos": [
+    "VM",
+    "BM",
+    "CM",
+    "VB"
+   ],
+   "tipo": "palabras",
+   "teoria": [
+    "| V M | \"ou\" | go",
+    "| B M | \"uu\" | too",
+    "| C M | \"au\" | now",
+    "| V B | \"oi\" | boy"
+   ]
+  },
+  {
+   "t": "H, F, V",
+   "nuevas": "",
+   "combos": [
+    "SD",
+    "EW",
+    "XQ"
+   ],
+   "tipo": "palabras",
+   "teoria": [
+    "Sonidos de dos teclas:",
+    "| S D | H | he, have",
+    "| E W | F | igual que en español",
+    "| X Q | V | una B con M: very"
+   ]
+  },
+  {
+   "t": "TH, SH, CH, J",
+   "nuevas": "",
+   "combos": [
+    "WD",
+    "AD",
+    "WS",
+    "DT"
+   ],
+   "tipo": "palabras",
+   "teoria": [
+    "| W D | TH | the, think",
+    "| A D | SH | she",
+    "| W S | CH | child",
+    "| D T | J | just"
+   ]
+  },
+  {
+   "t": "W, Y",
+   "nuevas": "",
+   "combos": [
+    "FQ",
+    "RQ"
+   ],
+   "tipo": "palabras",
+   "teoria": [
+    "| F Q | W | we, with",
+    "| R Q | Y | you, yes; igual que en español",
+    "\"qu\" es K y W: \"quick\" es S F Q B L."
+   ]
+  },
+  {
+   "t": "Finales dobles 1",
+   "nuevas": "U",
+   "combos": [
+    "IY",
+    "UI",
+    "I'",
+    "L'"
+   ],
+   "tipo": "palabras",
+   "teoria": [
+    "| I Y | -v | have",
+    "| U I | -f | if",
+    "| I ' | -b | job",
+    "| L ' | -g | big"
+   ]
+  },
+  {
+   "t": "Finales dobles 2",
+   "nuevas": "",
+   "combos": [
+    "KY",
+    "UP",
+    "UL",
+    "UJ",
+    "U'"
+   ],
+   "tipo": "palabras",
+   "teoria": [
+    "| K Y | -ng | long",
+    "| U P | -th | with",
+    "| U L | -sh | wish",
+    "| U J | -ch | much",
+    "| U ' | -j | age"
+   ]
+  },
+  {
+   "t": "-tion, -ing",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "final",
+   "teoria": [
+    "| U | -tion, -sion | \"nation\"",
+    "| B K Y | -ing | \"going\"",
+    "Se agregan al final de la palabra."
+   ]
+  },
+  {
+   "t": "Con *",
+   "nuevas": "H",
+   "combos": [],
+   "tipo": "lista",
+   "teoria": [
+    "Si dos palabras suenan igual, la más usada va normal y la otra lleva H (el *) al final.",
+    "| W B M | to |",
+    "| W B M H | two |",
+    "| W B M H 3 | too |"
+   ],
+   "lista": [
+    "to",
+    "too",
+    "two",
+    "there",
+    "their",
+    "they're",
+    "no",
+    "know",
+    "for",
+    "four",
+    "be",
+    "bee",
+    "by",
+    "buy",
+    "right",
+    "write",
+    "see",
+    "sea"
+   ]
+  },
+  {
+   "t": "Shortcuts 1",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "atajos",
+   "teoria": [
+    "Quita las vocales y las teclas repetidas, igual que en español.",
+    "Si esas teclas ya dan otra palabra más usada, se agrega la primera vocal, la última, todas y al final el *.",
+    "Estas son las 40 palabras más usadas en inglés."
+   ],
+   "desde": 0,
+   "hasta": 40
+  },
+  {
+   "t": "Shortcuts 2",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "atajos",
+   "teoria": [
+    "Palabras 41 a 120. Intenta deducir el atajo antes de mirar."
+   ],
+   "desde": 40,
+   "hasta": 120
+  },
+  {
+   "t": "Shortcuts 3",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "atajos",
+   "teoria": [
+    "Palabras 121 a 300."
+   ],
+   "desde": 120,
+   "hasta": 300
+  },
+  {
+   "t": "Deducir",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "deducir",
+   "teoria": [
+    "Palabras nuevas, sin teclas iluminadas:",
+    "1. Dila en voz alta en inglés. Importa cómo suena, no cómo se escribe.",
+    "2. Sepárala en sílabas.",
+    "3. Inicio con la izquierda, vocal con el pulgar, final con la derecha.",
+    "La vocal débil, como la primera de \"about\", es U."
+   ]
+  },
+  {
+   "t": "Deletrear con Z",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "deletrear",
+   "teoria": [
+    "Para nombres o palabras que no están: Z y luego las letras normales. Cierra con espacio."
+   ],
+   "lista": [
+    "Kevin",
+    "wifi",
+    "Xbox",
+    "github"
+   ]
+  },
+  {
+   "t": "Frases con [",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "frases",
+   "teoria": [
+    "Una frase es [ y el primer sonido de cada palabra.",
+    "| [ W D R Q | thank you | TH, Y"
+   ]
+  },
+  {
+   "t": "Sentences",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "oraciones",
+   "teoria": [
+    "Junta todo: usa el atajo o la palabra completa."
+   ],
+   "lista": [
+    "i want to learn something new",
+    "the house is near the school",
+    "she works every day",
+    "thank you for your help"
+   ]
+  }
+ ]
+}

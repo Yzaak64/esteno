@@ -1,0 +1,101 @@
+# Cómo funciona el inglés
+
+Escribes como se pronuncia, no como se deletrea. El programa pone la ortografía.
+
+## 1. Lo que ya sabes del español
+
+Cada mano hace lo mismo: la izquierda empieza la sílaba, los pulgares hacen la vocal y la derecha la termina. Los sonidos iguales están en las mismas teclas.
+
+| Palabra | Teclas |
+|---|---|
+| cat | `S C P` |
+| red | `F N '` |
+| stop | `A W V I` |
+
+Cambian dos finales: -t va en P y -d en ', porque el inglés los usa mucho. También cambian las terminaciones de una tecla.
+
+## 2. Vocales
+
+Una tecla para las cortas y dos para las largas:
+
+| Sonido | Teclas | Palabra | Teclas |
+|---|---|---|---|
+| A corta | `C` | cat | `S C P` |
+| E corta | `N` | bed | `X N '` |
+| I corta | `B` | sit | `A B P` |
+| O | `V` | hot | `S D V P` |
+| U y vocal débil | `M` | cup | `S M I` |
+| "ei" | `C N` | day | `D C N` |
+| "ii" | `N B` | see | `A N B` |
+| "ai" | `C B` | my | `Q C B` |
+| "ou" | `V M` | go | `T V M` |
+| "uu" | `B M` | food | `E W B M '` |
+| "au" | `C M` | now | `G C M` |
+| "oi" | `V B` | boy | `X V B` |
+
+La vocal débil, que casi no se oye, siempre es U:
+
+| Palabra | Teclas |
+|---|---|
+| about | `M X C M P` |
+
+## 3. Inicios de dos teclas
+
+| Sonido | Teclas | Cómo recordarlo |
+|---|---|---|
+| F | `E W` | igual que en español |
+| V | `X Q` | B con M |
+| H | `S D` | K + D |
+| TH | `W D` | T + D |
+| SH | `A D` | S + D |
+| CH | `W S` | T + K |
+| J | `D T` | D + G |
+| W | `F Q` | R con M |
+| Y | `R Q` | igual que en español |
+
+En inglés CH no es W A como en español, porque ahí W A es "st", que es muy común.
+
+## 4. Finales
+
+| Sonido | Tecla | Sonido | Teclas |
+|---|---|---|---|
+| -r | `J` | -v | `I Y` |
+| -n | `K` | -f | `U I` |
+| -s, -z | `;` | -b | `I '` |
+| -l | `O` | -g | `L '` |
+| -k | `L` | -ng | `K Y` |
+| -p | `I` | -th | `U P` |
+| -t | `P` | -sh | `U L` |
+| -d | `'` | -ch | `U J` |
+| -m | `Y` | -j | `U '` |
+
+La terminación -tion o -sion es U:
+
+| Palabra | Teclas |
+|---|---|
+| nation | `G C N U` |
+
+## 5. Cómo deducir una palabra
+
+1. Dila en voz alta. Olvida cómo se escribe.
+2. Sepárala en sílabas.
+3. Escribe cada sonido en orden y cierra con espacio.
+
+| Palabra | Sonidos | Teclas |
+|---|---|---|
+| think | TH-I-N-K | `W D B K L` |
+| school | S-K-UU-L | `A S B M O` |
+| world | W-U-R-L-D | `F Q M J O '` |
+| people | P-II / P-U-L | `E N B E M O` |
+
+## 6. Atajos y palabras que suenan igual
+
+El atajo quita las vocales y las teclas repetidas, igual que en español. Si dos palabras suenan igual, la más usada va normal y la otra lleva H:
+
+| Palabra | Teclas |
+|---|---|
+| to | `W B M` |
+| two | `W B M H` |
+| too | `W B M H 3` |
+
+Los modos, los perfiles, borrar con H, deletrear con Z y las frases con [ funcionan igual que en español.

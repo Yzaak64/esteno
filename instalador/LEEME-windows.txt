@@ -1,0 +1,15 @@
+ESTENO 0.6 PARA WINDOWS
+
+1. Pon esteno.exe en una carpeta fija, por ejemplo Documentos\Esteno.
+2. Ábrelo. La primera vez muestra el menú; después queda como icono junto al reloj.
+   Si Windows avisa que no conoce la aplicación: Más información, Ejecutar de todas formas.
+3. En el menú puedes marcar "Abrir Esteno al iniciar sesión".
+
+Win+Ctrl+Alt      entrar y salir del steno
+Win+Ctrl+Shift    abrir o cerrar el menú (o clic en el icono)
+
+- No necesita instalación ni permisos de administrador. No escribe en programas
+  abiertos como administrador, salvo que Esteno también lo esté.
+- El modo por teclado no distingue entre dos teclados: se usa uno para todos.
+- Tus datos están en %APPDATA%\Esteno. Para quitarlo: desmarca el inicio
+  automático, cierra Esteno desde el menú y borra el archivo y esa carpeta.

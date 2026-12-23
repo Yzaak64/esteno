@@ -1,4 +1,4 @@
-ESTENO 0.5
+ESTENO 0.6
 
 Instalar:      ./instalar.sh      (sin sudo; te pedirá la contraseña)
 Desinstalar:   ./desinstalar.sh
@@ -26,7 +26,7 @@ Archivos
   ~/.config/esteno/mis_atajos.csv     un atajo por línea: texto | TECLAS
   ~/.config/esteno/mis_palabras.csv   una palabra por línea (o palabra,TECLAS)
   ~/.config/esteno/mis_frases.csv     una frase por línea (o frase | TECLAS)
-  ~/.local/share/esteno/idiomas/      cada idioma: NOMBRE.csv con palabra,ATAJO,TECLAS
+  ~/.local/share/esteno/idiomas/      carpetas de idiomas propios (menú: "Copiar idioma para editarlo")
 Después de editarlos: esteno recargar
 
 Código fuente en la carpeta "fuente" (cargo build --release).

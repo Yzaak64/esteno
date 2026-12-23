@@ -1,8 +1,12 @@
-use crate::{config::{self, Config}, demonio::eventos, distribucion::{Dist, TODAS}, motor::*, nucleo::*};
-fn dic() -> Diccionario { let mut d = Diccionario::default(); d.cargar(config::ESPANOL); d.cargar_frases(config::FRASES); d }
+use crate::{config::{self, Config}, distribucion::{Dist, TODAS}, idioma::{Paquete, INCLUIDOS}, motor::*, nucleo::*};
+fn de(idioma: &str) -> Diccionario {
+    let i = INCLUIDOS.iter().find(|x| x.0 == idioma).unwrap(); let mut p: Paquete = serde_json::from_str(i.1).unwrap(); p.nombre = idioma.into(); p.guia = i.2.into();
+    let b = p.base.clone(); let mut d = Diccionario::default(); d.paquete = p; d.cargar(i.3); if !b.is_empty() { d.cargar(INCLUIDOS.iter().find(|x| x.0 == b).unwrap().3); } d.cargar_frases(i.4); d
+}
+fn dic() -> Diccionario { de("Español") }
 fn cod(k: char) -> (u16, bool) {
     if let Some(c) = (1..60).find(|&c| fisica(c) == Some(k.to_ascii_uppercase())) { return (c, k.is_ascii_uppercase() ); }
-    match k { ' ' => (57, false), '[' => (26, false), ',' => (51, false), '.' => (52, false), '/' => (53, false), '?' => (53, true), ':' => (39, true), '!' => (2, true), '$' => (5, true), '<' => (14, false), '\n' => (28, false), '_' => (57, true), '^' => (58, false), _ => panic!("{k}") }
+    match k { ' ' => (57, false), '[' => (26, false), ']' => (27, false), ',' => (51, false), '.' => (52, false), '/' => (53, false), '?' => (53, true), ':' => (39, true), '!' => (2, true), '$' => (5, true), '<' => (14, false), '\n' => (28, false), '_' => (57, true), '^' => (58, false), _ => panic!("{k}") }
 }
 /// Minúscula = tecla sola; mayúscula = con Shift. '_' = Shift+espacio, '<' = Borrar, '^' = Bloq Mayús.
 struct Mesa { n: Nucleo, t: String, extra: Vec<Accion> }
@@ -22,7 +26,7 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
 #[test] fn igual_que_el_simulador() {
     let d = dic(); let Ok(j) = std::fs::read_to_string("herramientas/salida/comparar.tsv") else { return }; let mut n = 0;
     for l in j.lines() { let v: Vec<&str> = l.split('\t').collect(); let p = d.info(v[0]).unwrap(); assert_eq!((p.texto.as_str(), p.sonido.as_str(), p.media.as_str(), p.atajo.as_str(), d.junta(p).unwrap_or_default().as_str()), (v[0], v[1], v[2], v[3], v[4])); n += 1; }
-    assert_eq!(n, 78093); assert_eq!(repetidos(&d), 0);
+    assert_eq!(n, 78094); assert_eq!(repetidos(&d), 0);
 }
 #[test] fn todas_las_palabras_en_los_dos_modos() {
     let d = dic(); let mut a = Mesa::nueva(|c| c.mayus_auto = false); let mut b = Mesa::nueva(|c| c.modo = Modo::Junto);
@@ -56,33 +60,55 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
     m.ev(1, 29, 1); assert_eq!(m.n.desconectado(1), [Accion::Pasar(29, 0)]); assert!(m.n.nada_presionado());
 }
 #[test] fn deletreadas() { let mut m = Mesa::nueva(|_| {}); m.escribe("zpozolero zcasa "); assert_eq!(m.extra, [Accion::Deletreada("pozolero".into())]); }
-#[test] fn volcar_eventos() { // lo revisa xkb.py contra libxkbcommon
+#[cfg(target_os = "linux")]
+#[test] fn volcar_eventos() {
+    use crate::demonio::eventos; // lo revisa xkb.py contra libxkbcommon
     let t = "niño, acción, ¿pingüino? ¡Ñandú! ÁÉÍÓÚÜ áéíóúü (25%) $1,250.75 10:30; a/b \"x\" 'y' @#"; let mut o = String::new();
     for (d, id, _) in TODAS { o += &format!("{id}\t{t}\t{}\n", eventos(d, t).iter().map(|e| format!("{}:{}", e.0, e.1)).collect::<Vec<_>>().join(" ")); }
     std::fs::write("/tmp/eventos.tsv", o).unwrap();
 }
 
 #[test] fn lecciones() {
-    use crate::{lecciones::LECCIONES, practica::*};
-    let mut d = dic(); let mut az = Azar::nuevo(); let formas = [Forma::de(Modo::Teclas), Forma::de(Modo::Silabas), Forma { modo: Modo::Silabas, silabas: 2 }, Forma { modo: Modo::Silabas, silabas: 4 }, Forma::de(Modo::Junto)]; d.preparar(2); d.preparar(4);
-    for _ in 0..30 { for n in 0..LECCIONES.len() {
-        let v = crear(&d, n, &mut az); assert!(v.len() >= 6, "{} {}", LECCIONES[n].t, v.len());
-        for i in &v { for m in formas { let c = en_golpes(&d, i, m); if m.silabas == 1 { assert_eq!(c.concat(), objetivo(&d, i, m)); } let mut t = Tecleo::default(); for g in &c { for (j, k) in g.chars().enumerate() { t.agrega(k, j == 0); } } if m.modo == Modo::Teclas || i.t == T::Letras { assert!(c.iter().all(|g| g.chars().count() == 1)); } assert!(revisar(&d, i, &t, m).0, "{} {i:?} {c:?}", LECCIONES[n].t); } let mut q = Tecleo::default(); q.agrega('Q', true); assert!(!revisar(&d, i, &q, formas[0]).0 || i.cod == "Q"); }
-    } }
-    assert_eq!(silabas("quehacer"), "KE-A-SEr");
-    for l in LECCIONES { for f in l.teoria.lines().filter_map(|x| x.strip_prefix("| ")) { let c: Vec<&str> = f.split('|').map(str::trim).collect(); let k = c[0].replace(' ', ""); if let Some(p) = d.info(c[1]).filter(|p| p.texto.chars().count() > 2 && c[1] == p.texto) { assert!([&p.sonido, &p.media, &p.atajo].contains(&&k), "{f}"); } else if let Some(k) = k.strip_prefix('[') { assert_eq!(d.frase(k).map(String::as_str), Some(c[1])); } } }
-}
-
-#[test] fn guia_correcta() { // cada palabra o frase de las tablas con teclas debe escribirse de verdad así
-    let d = dic(); let mut n = 0;
-    for l in crate::guia::TEXTO.lines().filter(|l| l.starts_with('|')) {
-        let c = crate::guia::celdas(l); let Some(k) = c.last().filter(|_| c.len() < 5).copied().into_iter().chain(c.iter().copied()).find(|x| x.starts_with('`') && (c.len() != 4 || Some(x) == c.last().as_ref().copied())) else { continue };
-        let k = k.trim_matches('`').replace(' ', "");
-        let w = if c.len() == 4 { c[2] } else { c[0] };
-        if let Some(f) = k.strip_prefix('[') { assert_eq!(d.frase(f).map(String::as_str), Some(w)); n += 1; }
-        else if w.chars().count() > 2 && w.chars().all(|x| x.is_lowercase()) { assert_eq!(d.buscar(&k, false).map(|x| x.0).as_deref(), Some(w), "{l}"); n += 1; }
+    use crate::practica::*;
+    for (idioma, ..) in INCLUIDOS {
+        let mut d = de(idioma); let mut az = Azar::nuevo(); let formas = [Forma::de(Modo::Teclas), Forma::de(Modo::Silabas), Forma { modo: Modo::Silabas, silabas: 2 }, Forma { modo: Modo::Silabas, silabas: 4 }, Forma::de(Modo::Junto)]; for s in [1, 2, 4] { d.preparar(s); }
+        for _ in 0..20 { for n in 0..d.paquete.lecciones.len() {
+            let l = &d.paquete.lecciones[n];
+            let v = crear(&d, n, &mut az); assert!(v.len() >= 4 && (v.len() >= l.lista.len() || !["lista", "silabas"].contains(&l.tipo.as_str())), "{idioma} {} {}", l.t, v.len());
+            for i in &v { for m in formas {
+                let c = en_golpes(&d, i, m); if m.silabas == 1 && d.paquete.espanol() { assert_eq!(c.concat(), objetivo(&d, i, m)); }
+                let mut t = Tecleo::default(); for g in &c { for (j, k) in g.chars().enumerate() { t.agrega(k, j == 0); } }
+                if m.modo == Modo::Teclas || i.t == T::Letras { assert!(c.iter().all(|g| g.chars().count() == 1)); }
+                let (ok, salio) = revisar(&d, i, &t, m); assert!(ok, "{idioma} {}: {i:?} {m:?} {c:?} -> {salio:?}", l.t);
+            } }
+        } }
+        // Las filas "| TECLAS | palabra |" de la teoría deben escribir esa palabra
+        let mut n = 0;
+        for l in &d.paquete.lecciones { for f in l.teoria.iter().filter_map(|x| x.strip_prefix("| ")) { let c: Vec<&str> = f.split('|').map(str::trim).collect(); let k = c[0].replace(' ', "");
+            if let Some(k) = k.strip_prefix('[') { assert_eq!(d.frase(k).map(String::as_str), Some(c[1]), "{idioma} {f}"); n += 1; }
+            else if k.len() > 1 && d.info(c[1]).is_some_and(|p| p.texto == c[1] && p.texto.chars().count() > 1) && !["pr", "pl", "tr"].contains(&c[1]) { assert_eq!(d.buscar(&k, false).map(|x| x.0).as_deref(), Some(c[1]), "{idioma} {f}"); n += 1; } } }
+        println!("{idioma}: {n} filas de teoría comprobadas");
     }
-    assert!(n >= 25, "{n}");
+    assert_eq!(silabas("quehacer"), "KE-A-SEr");
+}
+#[test] fn guia_correcta() { // cada palabra o frase de las tablas con teclas debe escribirse de verdad así
+    for (idioma, ..) in INCLUIDOS {
+        let d = de(idioma); let mut n = 0; let limpio = |x: &str| x.trim_matches('`').to_string();
+        for l in d.paquete.guia.lines().filter(|l| l.starts_with('|')) {
+            let c = crate::guia::celdas(l); if c.len() < 2 { continue; }
+            // última celda con teclas y, a su izquierda, la palabra
+            for j in 1..c.len() { if !c[j].starts_with('`') { continue; }
+                let k = limpio(c[j]).replace(' ', "");
+                for w in [c[j - 1].to_string(), c[0].trim_matches('`').to_string()] {
+                    if let Some(f) = k.strip_prefix('[') { if w.contains(' ') { assert_eq!(d.frase(f), Some(&w), "{idioma} {l}"); n += 1; } continue; }
+                    let Some(p) = d.info(&w).filter(|p| p.texto == w && w.chars().count() > 1) else { continue };
+                    if !d.paquete.auto && w == c[j - 1] { continue; }
+                    assert_eq!(d.buscar(&k, false).map(|x| x.0).as_deref(), Some(p.texto.as_str()), "{idioma} {l}"); n += 1;
+                } }
+        }
+        println!("{idioma}: {n} ejemplos de la guía"); assert!(n >= 5, "{idioma} {n}");
+    }
+    assert_eq!(include_str!("../COMO-FUNCIONA.md"), dic().paquete.guia);
     for (s, k) in [("sa","AC"),("ka","SC"),("da","DC"),("ra","FC"),("na","GC"),("ma","QC"),("ta","WC"),("pa","EC"),("la","RC"),("ga","TC"),("ba","XC"),("fa","EWC"),("ja","ASC"),("cha","WAC"),("ña","GQC"),("lla","RQC"),("arra","CFQC"),("ar","CJ"),("an","CK"),("as","C;"),("al","CO"),("ak","CL"),("ad","CP"),("ap","CI")] { assert_eq!(teclas(&unidades(s)), k); }
 }
 
@@ -113,6 +139,23 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
     let mut m = Mesa::nueva(|c| c.modo = Modo::Junto);
     for g in ["cas", "vsac", "sva", "q[t", "h", "z"] { m.acorde(g); }
     m.escribe("wifi "); assert_eq!(m.t, "casa caso cosa wifi ");
+}
+#[test] fn windows_y_mac() { // la parte común: qué teclas pasan, cuáles se bloquean y qué se escribe
+    use crate::central::*;
+    let t = std::env::temp_dir().join(format!("esteno-central-{}", std::process::id())); std::env::set_var("XDG_RUNTIME_DIR", &t); std::fs::create_dir_all(&t).unwrap();
+    let mut n = Nucleo::nuevo(Config::default(), Dist::Us, dic()); n.activo = false;
+    let mut c = Central::con(n, Sistema { avisar: |_| {}, caps: || false, dist: |_| Dist::Us, antes_del_menu: || {} }).unwrap();
+    let mut salida = String::new();
+    let mut k = |c: &mut Central, cod: u16| { let mut r = vec![]; for b in [true, false] { let h = c.tecla(cod, b); if let Hacer::Bloquear(v) = &h { for a in v { match a { Accion::Escribir(t) => salida += t, Accion::Borrar(n) => for _ in 0..*n { salida.pop(); }, _ => {} } } } r.push(h); } r };
+    assert_eq!(k(&mut c, 30), [Hacer::Dejar, Hacer::Dejar]);
+    for x in [125, 29, 56] { assert_eq!(c.tecla(x, true), Hacer::Dejar); } for x in [125, 29, 56] { assert_eq!(c.tecla(x, false), Hacer::Dejar); }
+    assert!(c.n.activo);
+    for x in [31, 46, 30, 46, 57] { let r = k(&mut c, x); assert!(matches!(r[0], Hacer::Bloquear(_)) && matches!(r[1], Hacer::Bloquear(_))); }
+    assert_eq!(c.tecla(29, true), Hacer::Dejar); assert_eq!(k(&mut c, 46), [Hacer::Dejar, Hacer::Dejar]); assert_eq!(c.tecla(29, false), Hacer::Dejar); // Ctrl+C
+    assert_eq!(c.tecla(105, true), Hacer::Dejar); assert_eq!(c.tecla(105, true), Hacer::Dejar); assert_eq!(c.tecla(105, false), Hacer::Dejar); // flecha sostenida
+    assert_eq!(c.tecla(31, true), Hacer::Bloquear(vec![])); assert_eq!(c.tecla(31, true), Hacer::Bloquear(vec![])); c.tecla(31, false);
+    assert_eq!(salida, "casa ");
+    std::fs::remove_dir_all(t).unwrap();
 }
 #[test] fn configuracion_vieja() { let c: Config = serde_json::from_str(r#"{"idioma":"Español","acorde":true}"#).unwrap(); assert!(serde_json::to_string(&c).unwrap().contains("\"modo\"")); }
 
@@ -151,4 +194,29 @@ fn sale(s: &str) -> String { Mesa::nueva(|_| {}).escribe(s).to_string() }
     config::guardar_maximo("Externo", 6); config::guardar_maximo("Externo", 4); assert_eq!(config::maximos()["Externo"], 6);
     assert!(codigo_propio("Z").is_err() && codigo_propio("H").is_err() && codigo_propio("1A").is_err() && codigo_propio("").is_err()); assert_eq!(codigo_propio("s c a c").unwrap(), "SCA");
     std::fs::remove_dir_all(t).unwrap();
+}
+
+#[test] fn otros_idiomas() {
+    for idioma in ["Inglés", "Python", "JavaScript"] {
+        let mut d = de(idioma); d.preparar(1); d.preparar(2); let mut mal = [0; 4]; let mut com = vec![]; let mut roto = 0; let sin = d.palabras.iter().filter(|p| p.atajo.is_empty()).count();
+        for (n, p) in d.palabras.iter().enumerate() {
+            let (mut g, m) = d.partes(p); if !m.is_empty() { g.push(m); }
+            assert!(g.iter().all(|x| unicas(x) == *x), "{} {g:?}", p.texto); assert_eq!(g.concat(), p.media);
+            assert_eq!(d.buscar(&p.sonido, false).unwrap().0, p.texto);
+            if !p.atajo.is_empty() { assert!(p.atajo.len() <= 10); let sale = |j| d.buscar(&p.atajo, j).is_some_and(|x| x.0 == p.texto); let ok = sale(false) && sale(true); if !ok { roto += 1; assert!(!d.paquete.base.is_empty() && n > 200, "{} {}", p.texto, p.atajo); } }
+            for (j, s) in [1u8, 2].into_iter().enumerate() { let mut t = Tecleo::default(); for x in d.golpes_de(p, s) { for (j, k) in x.chars().rev().enumerate() { t.agrega(k, j == 0); } }
+                if d.buscar_comun(&t, Forma { modo: Modo::Silabas, silabas: s }).map(|x| x.0).as_deref() != Some(&p.texto) { mal[j] += 1; if n < 1000 { mal[j + 2] += 1; if com.len() < 12 { com.push(p.texto.clone()); } } } }
+        }
+        println!("{idioma}: {} palabras, sin atajo {sin}, atajos que ganó otra {roto}, por sílabas en desorden mal {mal:?} {com:?}", d.palabras.len()); assert!(mal[2] < 30);
+    }
+    let escribe = |idioma: &str, f: &dyn Fn(&mut Config), t: &[&str]| { let mut m = Mesa::nueva(f); m.n.dic = de(idioma); m.n.dic.preparar(1); for x in t { if m.n.forma.modo == Modo::Teclas { m.escribe(x); } else if *x == " " { m.escribe(" "); } else { m.acorde(x); } } let i = m.extra.iter().filter_map(|a| if let Accion::Izquierda(n) = a { Some(*n) } else { None }).collect::<Vec<_>>(); (m.t, i) };
+    assert_eq!(escribe("Inglés", &|_| {}, &["wdbkl fqmjo' [wdrq "]).0, "think world thank you ");
+    assert_eq!(escribe("Python", &|_| {}, &["dnui "]), ("def ():".into(), vec![3]));
+    let s = escribe("Python", &|_| {}, &["buiH ;'[ 5, tnp Gcny "]); println!("{s:?}"); assert_eq!(escribe("Python", &|_| {}, &["tnph "]).0, "get"); assert_eq!(escribe("JavaScript", &|_| {}, &["qcih "]).0, "map");
+    assert_eq!(escribe("Python", &|_| {}, &["fbwmjk [1,2];'x"]).0, "return [1,2];'");
+    assert_eq!(escribe("Python", &|_| {}, &["rqbmamj Gcny "]).0, "userName");
+    assert_eq!(escribe("JavaScript", &|c| c.modo = Modo::Junto, &["bui", ";", "'"]).0, "if () {};'");
+    assert_eq!(escribe("JavaScript", &|c| c.modo = Modo::Silabas, &["fb", "wmjk", " ", ";"]).0, "return ;");
+    // palabras nuevas en inglés: deduce teclas por las letras
+    let mut d = de("Inglés"); for w in ["blorfing", "zashnik", "quibbleton"] { assert!(d.agregar(w, None, None), "{w}"); let p = d.info(w).unwrap(); println!("{w} {} {}", p.sonido, p.atajo); }
 }

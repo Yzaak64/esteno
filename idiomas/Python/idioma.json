@@ -1,0 +1,562 @@
+{
+ "reglas": "tabla",
+ "base": "Inglés",
+ "auto": false,
+ "frases": false,
+ "signos_libres": true,
+ "nota": "Python: las palabras del lenguaje y fragmentos listos. El resto sale del diccionario inglés.",
+ "etiquetas": {
+  "Q": "M",
+  "W": "T",
+  "E": "P",
+  "R": "L",
+  "T": "G",
+  "A": "S",
+  "S": "K",
+  "D": "D",
+  "F": "R",
+  "G": "N",
+  "X": "B",
+  "C": "A",
+  "V": "O",
+  "B": "I",
+  "N": "E",
+  "M": "U",
+  "J": "-r",
+  "K": "-n",
+  "L": "-k",
+  "O": "-l",
+  "I": "-p",
+  "P": "-t",
+  "U": "-tion",
+  "Y": "-m",
+  "H": "*",
+  "Z": "letras",
+  ";": "-s",
+  "'": "-d"
+ },
+ "dobles": [
+  [
+   "F",
+   "EW"
+  ],
+  [
+   "V",
+   "XQ"
+  ],
+  [
+   "H",
+   "SD"
+  ],
+  [
+   "CH",
+   "WS"
+  ],
+  [
+   "SH",
+   "AD"
+  ],
+  [
+   "TH",
+   "WD"
+  ],
+  [
+   "J",
+   "DT"
+  ],
+  [
+   "W",
+   "FQ"
+  ],
+  [
+   "Y",
+   "RQ"
+  ],
+  [
+   "ei",
+   "CN"
+  ],
+  [
+   "ii",
+   "NB"
+  ],
+  [
+   "ai",
+   "CB"
+  ],
+  [
+   "ou",
+   "VM"
+  ],
+  [
+   "uu",
+   "BM"
+  ],
+  [
+   "au",
+   "CM"
+  ],
+  [
+   "oi",
+   "VB"
+  ],
+  [
+   "-ng",
+   "KY"
+  ],
+  [
+   "-b",
+   "I'"
+  ],
+  [
+   "-g",
+   "L'"
+  ],
+  [
+   "-v",
+   "IY"
+  ],
+  [
+   "-f",
+   "UI"
+  ],
+  [
+   "-th",
+   "UP"
+  ],
+  [
+   "-sh",
+   "UL"
+  ],
+  [
+   "-ch",
+   "UJ"
+  ],
+  [
+   "-j",
+   "U'"
+  ]
+ ],
+ "grafias": [
+  [
+   "tion",
+   "",
+   "U"
+  ],
+  [
+   "sion",
+   "",
+   "U"
+  ],
+  [
+   "igh",
+   "CB"
+  ],
+  [
+   "tch",
+   "WS",
+   "UJ"
+  ],
+  [
+   "sch",
+   "AS",
+   "ULK"
+  ],
+  [
+   "th",
+   "WD",
+   "UP"
+  ],
+  [
+   "sh",
+   "AD",
+   "UL"
+  ],
+  [
+   "ch",
+   "WS",
+   "UJ"
+  ],
+  [
+   "ph",
+   "EW",
+   "UI"
+  ],
+  [
+   "wh",
+   "FQ",
+   ""
+  ],
+  [
+   "ck",
+   "S",
+   "L"
+  ],
+  [
+   "ng",
+   "GT",
+   "KY"
+  ],
+  [
+   "qu",
+   "SFQ",
+   "L"
+  ],
+  [
+   "kn",
+   "G",
+   "K"
+  ],
+  [
+   "wr",
+   "F",
+   "J"
+  ],
+  [
+   "ee",
+   "NB"
+  ],
+  [
+   "ea",
+   "NB"
+  ],
+  [
+   "oo",
+   "BM"
+  ],
+  [
+   "ai",
+   "CN"
+  ],
+  [
+   "ay",
+   "CN"
+  ],
+  [
+   "oa",
+   "VM"
+  ],
+  [
+   "ow",
+   "VM"
+  ],
+  [
+   "ou",
+   "CM"
+  ],
+  [
+   "oi",
+   "VB"
+  ],
+  [
+   "oy",
+   "VB"
+  ],
+  [
+   "au",
+   "V"
+  ],
+  [
+   "aw",
+   "V"
+  ],
+  [
+   "ie",
+   "NB"
+  ],
+  [
+   "ey",
+   "NB"
+  ],
+  [
+   "bb",
+   "X",
+   "I'"
+  ],
+  [
+   "cc",
+   "S",
+   "L"
+  ],
+  [
+   "dd",
+   "D",
+   "'"
+  ],
+  [
+   "ff",
+   "EW",
+   "UI"
+  ],
+  [
+   "gg",
+   "T",
+   "L'"
+  ],
+  [
+   "ll",
+   "R",
+   "O"
+  ],
+  [
+   "mm",
+   "Q",
+   "Y"
+  ],
+  [
+   "nn",
+   "G",
+   "K"
+  ],
+  [
+   "pp",
+   "E",
+   "I"
+  ],
+  [
+   "rr",
+   "F",
+   "J"
+  ],
+  [
+   "ss",
+   "A",
+   ";"
+  ],
+  [
+   "tt",
+   "W",
+   "P"
+  ],
+  [
+   "zz",
+   "A",
+   ";"
+  ],
+  [
+   "a",
+   "C"
+  ],
+  [
+   "e",
+   "N"
+  ],
+  [
+   "i",
+   "B"
+  ],
+  [
+   "o",
+   "V"
+  ],
+  [
+   "u",
+   "M"
+  ],
+  [
+   "b",
+   "X",
+   "I'"
+  ],
+  [
+   "c",
+   "S",
+   "L"
+  ],
+  [
+   "d",
+   "D",
+   "'"
+  ],
+  [
+   "f",
+   "EW",
+   "UI"
+  ],
+  [
+   "g",
+   "T",
+   "L'"
+  ],
+  [
+   "h",
+   "SD",
+   ""
+  ],
+  [
+   "j",
+   "DT",
+   "U'"
+  ],
+  [
+   "k",
+   "S",
+   "L"
+  ],
+  [
+   "l",
+   "R",
+   "O"
+  ],
+  [
+   "m",
+   "Q",
+   "Y"
+  ],
+  [
+   "n",
+   "G",
+   "K"
+  ],
+  [
+   "p",
+   "E",
+   "I"
+  ],
+  [
+   "q",
+   "S",
+   "L"
+  ],
+  [
+   "r",
+   "F",
+   "J"
+  ],
+  [
+   "s",
+   "A",
+   ";"
+  ],
+  [
+   "t",
+   "W",
+   "P"
+  ],
+  [
+   "v",
+   "XQ",
+   "IY"
+  ],
+  [
+   "w",
+   "FQ",
+   ""
+  ],
+  [
+   "x",
+   "SA",
+   "L;"
+  ],
+  [
+   "y",
+   "RQ",
+   "NB"
+  ],
+  [
+   "z",
+   "A",
+   ";"
+  ],
+  [
+   "'",
+   "",
+   ""
+  ]
+ ],
+ "veto": [
+  "sex",
+  "fuck",
+  "shit",
+  "kill",
+  "rape",
+  "dead",
+  "die",
+  "murder",
+  "porn",
+  "drug",
+  "gun",
+  "nazi",
+  "ass",
+  "bitch",
+  "cock",
+  "dick",
+  "cum",
+  "slut",
+  "whore"
+ ],
+ "terminaciones": [],
+ "lecciones": [
+  {
+   "t": "Cómo se escribe código",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "lista",
+   "teoria": [
+    "Usa el teclado de inglés. Cada palabra de Python se escribe como se dice en inglés y sale lista para usar, con sus paréntesis y espacios.",
+    "El cursor queda donde sigue escribir: dentro del paréntesis, por ejemplo.",
+    "Aquí no hay espacio automático. Los signos y números se escriben como siempre, y también [ ; y ' cuando no hay una palabra a medias.",
+    "Para unir palabras: escribe una tras otra. Con Shift en la primera tecla sale mayúscula: userName. Con _ sale user_name."
+   ],
+   "lista": [
+    "return ",
+    "if ",
+    "for ",
+    "in ",
+    "import ",
+    "self.",
+    "print(▮)",
+    "len(▮)",
+    "def ▮():"
+   ]
+  },
+  {
+   "t": "Lo más usado 1",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "atajos",
+   "teoria": [
+    "El atajo quita las vocales y las teclas repetidas."
+   ],
+   "desde": 0,
+   "hasta": 20
+  },
+  {
+   "t": "Lo más usado 2",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "atajos",
+   "teoria": [
+    "Sigue con el siguiente grupo."
+   ],
+   "desde": 20,
+   "hasta": 50
+  },
+  {
+   "t": "Todo el lenguaje",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "atajos",
+   "teoria": [
+    "Las 103 entradas de Python, revueltas."
+   ],
+   "desde": 0,
+   "hasta": 103
+  },
+  {
+   "t": "Deletrear con Z",
+   "nuevas": "",
+   "combos": [],
+   "tipo": "deletrear",
+   "teoria": [
+    "Para nombres propios de tu código: Z y luego las letras normales. Cierra con espacio."
+   ],
+   "lista": [
+    "idx",
+    "tmp",
+    "cfg",
+    "ctx"
+   ]
+  }
+ ]
+}

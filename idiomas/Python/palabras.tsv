@@ -1,0 +1,104 @@
+texto	atajo	golpes
+self.	AOUI	ANOUI
+return 	FWJK	FB/WMJK
+def ▮():	DUI	DNUI
+if 	UI	BUI
+import 	YEJP	BY/EVJP
+for 	EWJ	EWVJ
+in 	K	BK
+from 	EWFY	EWFMY
+None	GK	GMK
+True	WF	WFBM
+False	EWO;	EWVO;
+else:	O;	NO;
+elif 	RUI	N/RBUI
+print(▮)	EFKP	EFBKP
+len(▮)	RK	RNK
+not 	GP	GVP
+and 	K'	MK'
+or 	J	VJ
+is 	B;	B;
+class ▮:	SR;	SRC;
+range(▮)	FKU'	FCNKU'
+str(▮)	AWJ	AWMJ
+int(▮)	KP	BKP
+with 	FQUP	FQBUP
+as 	C;	C;
+try:	WFCB	WFCB
+except 	LAIP	BL/ANIP
+raise 	F;	FCN;
+pass	E;	EC;
+while 	FQO	FQCBO
+break	XFL	XFCNL
+continue	SKWGRQ	SMK/WB/GRQBM
+lambda 	RYD	RCY/DM
+yield 	RQO'	RQNBO'
+assert 	AJP	M/AMJP
+async 	AKL	CN/ABKL
+await 	FQP	M/FQCNP
+global 	TRXO	TRVM/XMO
+finally:	EWGR	EWCB/GM/RNB
+del 	DRP	DB/RNBP
+def __init__(self▮):	BGP	B/GBP
+super().__init__(▮)	AEJ	ABM/EMJ
+if __name__ == "__main__":	QK	QCNK
+open(▮)	EK	VM/EMK
+list(▮)	R;P	RB;P
+dict(▮)	DLP	DBLP
+set(▮)	AP	ANP
+tuple(▮)	WEO	WBM/EMO
+float(▮)	EWRP	EWRVMP
+bool(▮)	XO	XBMO
+input(▮)	KEP	BK/EMP
+enumerate(▮)	GY	NB/GMY
+zip(▮)	AI	ABI
+map(▮)	QI	QCI
+filter(▮)	EWOJ	EWBO/WMJ
+sorted(▮)	AJW'	AVJ/WB'
+sum(▮)	AY	AMY
+min(▮)	QGY	QB/GM/QMY
+max(▮)	QLAY	QCL/AM/QMY
+any(▮)	G	N/GNB
+all(▮)	O	VO
+type(▮)	WI	WCBI
+isinstance(▮)	KAW;	BK/AWMK;
+.append(▮)	EK'	M/ENK'
+.items()	WY;	CB/WMY;
+.keys()	S;	SNB;
+.values()	XQOR;	XQCO/RQBM;
+.join(▮)	DTK	DTVBK
+.split(▮)	AERP	AERBP
+.strip()	AWFI	AWFBI
+.format(▮)	EWJQP	EWVJ/QCP
+.replace(▮)	FER;	FNB/ERCN;
+.lower()	RJ	RVM/MJ
+.upper()	EJ	M/EMJ
+.get(▮)	TP	TNP
+.pop(▮)	EI	EVI
+.sort()	AVJP	AVJP
+.read()	F'	FNB'
+.write(▮)	FP	FCBP
+Exception	LAIU	BL/ANIU
+ValueError	XQORFJ	XQCO/RQBM/N/FMJ
+TypeError	WEFJ	WCB/EN/FMJ
+KeyError	SFJ	SNB/N/FMJ
+*args	JL';	VJL';
+**kwargs	SFQJL';	SFQVJL';
+f"▮"	EWJY	EWVJY
+"""▮"""	DL	DVL
+import os	VMN;	VM/N;
+import sys	A;	AB;
+import json	DTAK	DTCN/AMK
+import re	F	FNB
+import numpy as np	GYE	GMY/ECB
+import pandas as pd	EKD;	ECK/DM;
+@property	EFVJW	EFV/EMJ/WNB
+@staticmethod	AWL	AWC/WBL
+@dataclass	DWSR;	DCN/WM/SRC;
+ == 	SFQO	NB/SFQMO
+ != 	DEWJKP	DB/EWMJ/MKP
+ += 	ER;	ERM;
+ -= 	QG;	QCB/GM;
+ -> 	CF	C/FVM
+ >= 	TFWJ	TFCN/WMJ
+ <= 	R;	RN;

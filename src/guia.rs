@@ -1,11 +1,10 @@
-//! Muestra COMO-FUNCIONA.md dentro del programa. Entiende títulos, listas y tablas; las `teclas` de una tabla se dibujan.
+//! Muestra la guía del idioma dentro del programa. Entiende títulos, listas y tablas; las `teclas` de una tabla se dibujan.
 use crate::practica::ficha;
 use eframe::egui::{self, RichText, Ui};
 
-pub const TEXTO: &str = include_str!("../COMO-FUNCIONA.md");
 pub fn celdas(l: &str) -> Vec<&str> { l.trim().trim_start_matches('|').trim_end_matches('|').split('|').map(str::trim).collect() }
-pub fn mostrar(ui: &mut Ui) {
-    let v: Vec<&str> = TEXTO.lines().collect();
+pub fn mostrar(ui: &mut Ui, texto: &str) {
+    let v: Vec<&str> = texto.lines().collect();
     let mut i = 0;
     while i < v.len() {
         let l = v[i];
